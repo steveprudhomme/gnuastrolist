@@ -2,6 +2,19 @@
 
 [Version française](ROADMAP.md)
 
+## Complete PDFs accessible from GitHub — DOC-PDF
+
+- [ ] DOC-PDF.1 — Prepare reference copies of both PDF manuals in `docs/manual/`.
+      Preserve DITA sources and distinguish these copies from personal reports.
+- [ ] DOC-PDF.2 — Add direct PDF links near the beginning of both README files.
+      Update the illustrated tutorial, publication guide, and change log.
+- [ ] DOC-PDF.3 — Generate manuals from current sources and check content, illustrations,
+      accents, bookmarks, links, and absence of personal paths before publication.
+- [ ] DOC-PDF.4 — Document reconstruction and reference-copy hashes.
+      Check archives and validation, then update the authorised GitHub branch and its PR.
+
+Record the plan locally before editing. Merging into `main` remains a separate step.
+
 ## Direct manual access from the README — DOC-REF
 
 - [x] DOC-REF.1 — Add short manual access near the introduction in both README files.
