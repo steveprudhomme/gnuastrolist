@@ -74,6 +74,20 @@ Le propriétaire demande des pages `man` adaptées à l'outil en ligne de comman
       Générer le roff depuis ces sources et contrôler les divergences.
       Ne pas maintenir un deuxième texte indépendant pour le même manuel.
 
+### PDF du manuel depuis TeX et LaTeX — DOC-P
+
+Le propriétaire demande aussi des PDF issus de TeX/LaTeX si les outils existent.
+TeX Live 2026 et XeLaTeX sont disponibles sur ce poste; aucune installation n'est nécessaire.
+
+- [ ] DOC-P.1 — Générer le LaTeX français et anglais depuis les cartes DITA.
+      Inclure les guides utilisateur et les deux références de commandes.
+- [ ] DOC-P.2 — Réutiliser les schémas versionnés sans recopier le texte du manuel.
+      Documenter les conversions d'images et la reconstruction hors réseau.
+- [ ] DOC-P.3 — Compiler les deux PDF sans shell escape dans le projet local.
+      Vérifier les pages, les commandes et les caractères scientifiques.
+- [ ] DOC-P.4 — Documenter les limites du format PDF et ses contrôles réels.
+      Une compilation réussie ne vaut pas un audit d'accessibilité.
+
 ## Coordonnées au maximum satellitaire retenu — SATPOS
 
 Demande du propriétaire : faciliter le repérage photographique en affichant
