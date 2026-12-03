@@ -13,6 +13,13 @@ Ce projet suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le
 
 ## [Non publié]
 
+### Ajouté — Accès direct au manuel depuis le README (DOC-REF)
+
+- Section de référence près de l'introduction des README français et anglais, avec liens vers le guide, le tutoriel et la publication.
+- Parcours débutant en trois étapes dans le tutoriel, avec le schéma d'aide existant, sans duplication d'image.
+- Guide lisible sur GitHub et PDF générés localement, sans lien vers un fichier local privé.
+- Modification documentaire uniquement : aucun comportement logiciel ni résultat astronomique modifié.
+
 ### Modifié — Publication DITA en quatre formats sans LaTeX (DOC-PUB)
 
 - Sources DITA communes pour les sorties PDF2/FOP, HTML5, pages man et GNU Info, en français et en anglais.

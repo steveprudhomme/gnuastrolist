@@ -10,6 +10,14 @@ It presents results on screen, in text, or in PDF to help prepare observations.
 It does not control the telescope or guarantee precise pointing or successful photographs.
 Calculations do not constitute scientific certification.
 
+## Reference manual
+
+- [Complete user guide](docs/GUIDE_UTILISATEUR.en.md).
+- [Illustrated getting-started tutorial](docs/TUTORIEL.en.md).
+- [Produce the manual as PDF, HTML5, man, and GNU Info](docs/PUBLICATION.en.md).
+
+The guide can be read on GitHub; PDFs are generated locally.
+
 ## See the result in 30 seconds
 
 Authentic text excerpt from a local report, without a fabricated screenshot:

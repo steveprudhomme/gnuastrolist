@@ -1,0 +1,3 @@
+type = "improvement"
+summary = "Ajouter un accès direct au manuel de référence, au tutoriel et aux formats publiables dans les README français et anglais."
+breaking = false

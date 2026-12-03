@@ -4,13 +4,16 @@
 
 ## Accès direct au manuel depuis le README — DOC-REF
 
-- [ ] DOC-REF.1 — Ajouter un accès court au manuel dans les deux README, près de l'introduction.
+- [x] DOC-REF.1 — Ajouter un accès court au manuel dans les deux README, près de l'introduction.
       Relier le guide lisible sur GitHub, le tutoriel et la construction des quatre formats.
-- [ ] DOC-REF.2 — Actualiser le parcours illustré et le journal des changements dans les deux langues.
+- [x] DOC-REF.2 — Actualiser le parcours illustré et le journal des changements dans les deux langues.
       Distinguer le manuel versionné des PDF générés localement, sans lien privé ni lien cassé.
-- [ ] DOC-REF.3 — Reconstruire les rubriques DITA concernées et contrôler liens, langues et sources.
+- [x] DOC-REF.3 — Reconstruire les rubriques DITA concernées et contrôler liens, langues et sources.
 
 Plan à enregistrer dans un commit local avant modification. Aucun changement aux calculs astronomiques.
+
+Preuves locales : plan `488009d`; 33 tests documentaires réussis, un ignoré.
+Les liens, les paires de langue, les rubriques DITA et Ruff sont vérifiés.
 
 ## Publication DITA sans LaTeX — DOC-PUB
 

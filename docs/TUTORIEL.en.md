@@ -24,6 +24,17 @@ The diagram may keep French labels. The reading path and four needs are fully ex
 Older content is being migrated. See the [migration tracker](redaction/MIGRATION.en.md).
 No beginner trial or full accessibility certification is claimed by this translation.
 
+### Open the manual from the README
+
+The help diagram above shows the path: choose a task, read, then check the result.
+
+1. Open the [project README](../README.en.md).
+2. Find the **Reference manual** section.
+3. Choose **Complete user guide**.
+
+Expected result: the user guide is open, with its detailed explanations.
+You can read this guide on GitHub. PDFs are generated locally.
+
 ## Build the manual in four formats
 
 The manual explains how to use the software.

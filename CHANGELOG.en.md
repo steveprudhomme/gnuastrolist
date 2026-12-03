@@ -9,6 +9,13 @@ The versioning tool uses `CHANGELOG.md` and its exact **Non publié** heading, n
 
 ## [Unreleased]
 
+### Added — Direct manual access from the README (DOC-REF)
+
+- Reference section near the French and English README introductions, linking to the guide, tutorial, and publication workflow.
+- Three-step beginner path in the tutorial, using the existing help diagram without duplicating an image.
+- Guide readable on GitHub and PDFs generated locally, without a link to a private local file.
+- Documentation-only change: no software behaviour or astronomical result changed.
+
 ### Changed — Four-format DITA publication without LaTeX (DOC-PUB)
 
 - Shared DITA sources for PDF2/FOP, HTML5, man pages, and GNU Info, in French and English.

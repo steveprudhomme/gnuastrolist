@@ -23,6 +23,17 @@ Pour un problème, commence par le [dépannage par symptôme](DEPANNAGE.md).
 Les anciens contenus sont en migration. Consulte le [suivi](redaction/MIGRATION.md).
 Cette traduction ne prouve ni un essai débutant ni une certification d'accessibilité.
 
+### Ouvrir le manuel depuis le README
+
+Le schéma d'aide ci-dessus montre le parcours : choisir une tâche, lire et vérifier le résultat.
+
+1. Ouvre le [README du projet](../README.md).
+2. Repère la section **Manuel de référence**.
+3. Choisis **Guide utilisateur complet**.
+
+Résultat attendu : le guide utilisateur est ouvert, avec ses explications détaillées.
+Tu peux lire ce guide sur GitHub. Les PDF sont générés localement.
+
 ## Construire le manuel dans quatre formats
 
 Le manuel explique comment utiliser le logiciel.

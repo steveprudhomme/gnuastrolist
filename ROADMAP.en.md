@@ -4,13 +4,16 @@
 
 ## Direct manual access from the README — DOC-REF
 
-- [ ] DOC-REF.1 — Add short manual access near the introduction in both README files.
+- [x] DOC-REF.1 — Add short manual access near the introduction in both README files.
       Link the guide readable on GitHub, the tutorial, and the four-format build instructions.
-- [ ] DOC-REF.2 — Update the illustrated path and change log in both languages.
+- [x] DOC-REF.2 — Update the illustrated path and change log in both languages.
       Distinguish the versioned manual from locally generated PDFs, without private or broken links.
-- [ ] DOC-REF.3 — Rebuild affected DITA topics and check links, language pairs, and sources.
+- [x] DOC-REF.3 — Rebuild affected DITA topics and check links, language pairs, and sources.
 
 Record this plan in a local commit before editing. No change to astronomical calculations.
+
+Local evidence: plan `488009d`; 33 documentation tests passed, one skipped.
+Links, language pairs, DITA topics, and Ruff are checked.
 
 ## DITA publication without LaTeX — DOC-PUB
 
