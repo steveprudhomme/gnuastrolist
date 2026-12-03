@@ -1,5 +1,7 @@
 # Feuille de route
 
+[English](ROADMAP.en.md)
+
 ## Règles de rédaction bilingue et accessible — DOC-R
 
 Demande du propriétaire : appliquer les règles de GNU Rebuild The Sky à
@@ -68,6 +70,9 @@ Le propriétaire demande des pages `man` adaptées à l'outil en ligne de comman
       Ne pas annoncer `man` disponible par défaut dans PowerShell.
 - [ ] DOC-U.4 — Vérifier la couverture des options, les échappements et les liens.
       Distinguer les contrôles statiques d'un rendu avec un outil man installé.
+- [ ] DOC-U.5 — Utiliser des sources DITA 1.3 bilingues pour les pages man.
+      Générer le roff depuis ces sources et contrôler les divergences.
+      Ne pas maintenir un deuxième texte indépendant pour le même manuel.
 
 ## Coordonnées au maximum satellitaire retenu — SATPOS
 
