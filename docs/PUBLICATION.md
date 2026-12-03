@@ -21,6 +21,18 @@ Elles ne valident pas la nouvelle chaîne.
 Les PDF du manuel sont distincts des rapports astronomiques PDF créés par l'application.
 Ce changement documentaire ne remplace pas le moteur des rapports d'observation.
 
+## Lire les PDF de référence
+
+- [Manuel complet en français](manual/fr/GNU-Astrolist-manuel.pdf).
+- [Complete English manual](manual/en/GNU-Astrolist-manual.pdf).
+
+Ces copies publiques de documentation sont versionnées dans `docs/manual/`, après génération DITA/FOP et vérification.
+Elles sont distinctes des sorties complètes et temporaires conservées dans `local/`.
+La reconstruction n'effectue aucune publication automatique sur GitHub.
+Le [guide des copies de référence](manual/README.md) décrit leur reconstruction, leur contrôle et leur copie.
+Les sources Markdown et DITA restent canoniques; ne pas corriger directement les PDF.
+Ces documents ne sont jamais des rapports personnels produits par l'application.
+
 ## Prérequis
 
 - Utiliser Python 3.11 ou plus récent dans l'environnement de développement du projet.
@@ -177,7 +189,9 @@ Cette attente ne signifie pas que la publication a déjà été vérifiée.
 | Intermédiaire Texinfo | `{output}/{lang}/texinfo/gnu-astrolist-{lang}.texi` |
 
 Texinfo reste un intermédiaire de la sortie GNU Info, pas un cinquième format de publication demandé.
-Conserver les sorties et fichiers temporaires dans le projet local, jamais sur un support Seestar.
+Conserver les sorties complètes et fichiers temporaires dans `local/`, jamais sur un support Seestar.
+Seules les deux copies PDF publiques de référence vérifiées sont ensuite copiées dans `docs/manual/`.
+Cette copie explicite ne publie rien à distance.
 Préférer un dossier de sortie neuf pour vérifier une publication complète.
 
 ## Contrôler les sources en intégration continue

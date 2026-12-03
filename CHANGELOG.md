@@ -13,6 +13,14 @@ Ce projet suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le
 
 ## [Non publié]
 
+### Ajouté — PDF complets de référence accessibles depuis le README (DOC-PDF)
+
+- Liens directs vers les manuels PDF français et anglais en tête de la section de référence du README.
+- Copies publiques de documentation sous `docs/manual/`, distinctes des sorties locales complètes et des rapports personnels de l'application.
+- Guide bilingue de reconstruction DITA/FOP, contrôle, copie des deux PDF et identification par empreintes dans le manifeste.
+- Parcours de téléchargement et de lecture dans le tutoriel, sans nouvelle illustration ni modification logicielle.
+- Reconstruction et copie locales ne constituent pas une publication automatique à distance.
+
 ### Ajouté — Accès direct au manuel depuis le README (DOC-REF)
 
 - Section de référence près de l'introduction des README français et anglais, avec liens vers le guide, le tutoriel et la publication.

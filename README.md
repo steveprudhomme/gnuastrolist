@@ -12,11 +12,13 @@ Les calculs ne constituent pas une certification scientifique.
 
 ## Manuel de référence
 
+- **[Manuel complet — PDF français](docs/manual/fr/GNU-Astrolist-manuel.pdf)** · [English PDF](docs/manual/en/GNU-Astrolist-manual.pdf).
 - [Guide utilisateur complet](docs/GUIDE_UTILISATEUR.md).
 - [Tutoriel illustré pour commencer](docs/TUTORIEL.md).
 - [Produire le manuel en PDF, HTML5, man et GNU Info](docs/PUBLICATION.md).
 
-Le guide est consultable sur GitHub; les PDF sont générés localement.
+Les PDF ci-dessus sont des copies de référence versionnées, générées depuis DITA puis vérifiées.
+La reconstruction complète produit ses fichiers dans `local/`; elle ne les publie pas automatiquement.
 
 ## Voir le résultat en 30 secondes
 

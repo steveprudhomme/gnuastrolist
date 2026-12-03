@@ -3,12 +3,12 @@
   "inputs": {
     "AGENTS.en.md": "6358b71f299dae528396c7dac9881901ee08fdbaa086a7801e454f0dd2369092",
     "AGENTS.md": "f7d990304dcfe3d702ccca3873e29a145df1eb00ace9b2a1574237ca48bf1692",
-    "CHANGELOG.en.md": "e8e5b700ae4bd8d4acfeab717ac0cd672b32f4cd7d2a668539ad62e97da93225",
-    "CHANGELOG.md": "f7dad9a05c179216e2e6eb2c9dfd24c9ced0595a02ad7723870bdbea64ef00f4",
+    "CHANGELOG.en.md": "0f348bfdcf18b3468ee3f6e3e92b70496429fe215c30c18a4a4e6fd0e88ce57c",
+    "CHANGELOG.md": "ac41f51839a8a489ced212877f13bf6a92147c8701c138cc35da85e9de76dd20",
     "CODE_OF_CONDUCT.en.md": "c5e9885a29b5481697a3a283b5c3ee7b9e1c7d85bf7b1d998db7ebc6bf0106bf",
     "CODE_OF_CONDUCT.md": "a5b5b11af9fe2deb387a01880378fac757452fec61db7402e506dc2c25e66bbc",
-    "CONTRIBUTING.en.md": "f93d28fca62ff2aea7e888cbf3780e8122928d18f1d376859c03b25391487eb7",
-    "CONTRIBUTING.md": "7c4507f6771feea4041f97e06e38016680fcdbb4ed7164386665780357d40424",
+    "CONTRIBUTING.en.md": "beef9af84f7e73611ea905d65f1b9c8d501424c4997203569e33f53f1bfb0c7b",
+    "CONTRIBUTING.md": "78899cafa88e4caf7224c93fb305e1557f3b9b165bd180a20a64a1c18537c09a",
     "DCO.md": "10a8f28254ff057f03f21fd69b6576fbb53dc36de0a4a32d756dbf1834ea0412",
     "GOVERNANCE.en.md": "39644cb12ec7361ae8aa564a7b3567bc23a5a5620cf1f62ba71d240cbb97f0d8",
     "GOVERNANCE.md": "0543862ad343bba44b78689e475c0815de4cdf81969f7ffe7af688bbea9a7f05",
@@ -19,10 +19,10 @@
     "LICENSE-NOTICE.md": "bc1aa1ba566349adddd21e4673785dcc4b770edbecd651cec7d962b6c923d513",
     "PRIVACY.en.md": "af7cd19375024407c18571fda0f0a1aa7608054888a5356b8f6d6136147c4585",
     "PRIVACY.md": "512de159322751e7a159a74f34c9c16b09a110417271d938b865b18ece770570",
-    "README.en.md": "31a874586ea2c463fb9580e2212319140cbe43d28f7bb0e92f55a9397881c92b",
-    "README.md": "700e3f26c984a15585f539b0f8e4410798ac2fab915f3433114d099a528a7eed",
-    "ROADMAP.en.md": "2333b2a825fd05e2ca9ecfef2b6dfb367d4570a33107cbdecd8842372675805f",
-    "ROADMAP.md": "985b86f73bfa962fb76faef361355f7b5d66b8dff6813a333b78642d4dba2523",
+    "README.en.md": "c3d82138d80224243614b05f9d2d01b81bee0f287f54bbcadef9e2558bedb254",
+    "README.md": "930feb4c943a6dadceb7d095d8371ef26f35cdc2a13f40119f91821d6830bca2",
+    "ROADMAP.en.md": "32906dc6317991dea4decb6d3587863ed18f0e79681a62439f89d3e2bb7f63e1",
+    "ROADMAP.md": "20844a7cc4a2e670da6822b238d84c5734723160c6144fe13035f5fdcf40e972",
     "SECURITY.en.md": "1bb65cafd994dda9139ebca6baef71f734be41a3175ccc743c2a6d6bf53cf109",
     "SECURITY.md": "1a4e3d2f035200b9ef63dc6c0876744883d9f313e72e919323c6a6526a3a2de5",
     "changes/README.en.md": "4c35079da06e9b760b9531212f1733b5443430da7717468f0edc26715b4c5e51",
@@ -57,8 +57,8 @@
     "docs/PARAMETRES.md": "d35679c237d860520f49d1716667e76ed5f9b17b13e5c7cc848418d085bff90a",
     "docs/PERFORMANCES.en.md": "ad48335357bb444ed7b706bc857d54710959ee2dd04bc28b63e2ae21e133910c",
     "docs/PERFORMANCES.md": "90d3b067e8a9e35695871cc4ad51d3383cdedf6759447e65832452f1b8c16778",
-    "docs/PUBLICATION.en.md": "5b631619491df7ae318b0f6cebc1d15310f7852df26f9077bee47df320d0b8a3",
-    "docs/PUBLICATION.md": "6c5895cb3660825efc16b8825449f8081a3f043e1be37049803aff3305d65695",
+    "docs/PUBLICATION.en.md": "61edd7a3ea5392f15d841a1cdf15b88289c21f247a5c65edde14ea382c28366e",
+    "docs/PUBLICATION.md": "9f3f84c10d97078b8662ccecadb0f0e26e136d57ad6eedbc72d6c207fe0a6e76",
     "docs/QUALITE.en.md": "e9b406cd0b93e72989081fc4aaf3d062eb046624b5f00ce0127d3a3f77767a63",
     "docs/QUALITE.md": "2b49a93017d5c6923f0669f6d16840d0b0ffdc4cc5101194a5095a6700904a1c",
     "docs/README.en.md": "b72cb693215122e35ea3ba92746da47ca825bc06fa31da03d9ba1a61ece307dd",
@@ -71,8 +71,8 @@
     "docs/SCIENCE_SATELLITE_REFERENCES.md": "77e927da3f41707da6fd16c49de9f401982a8239b92d9bb2ab57ace911db8a72",
     "docs/SEESTAR.en.md": "433a4c8e9547a516f2eaf0293647170117837d8d1ca025e93a99a25c9596f690",
     "docs/SEESTAR.md": "1c87cc246120178cc9c2e84bd7b092ea35e915ff5db943ed6c238d133d866d8d",
-    "docs/TUTORIEL.en.md": "f9a6467d051f5fb580b734d14bf1243184f15187e9b872d620f0b9e6401fe799",
-    "docs/TUTORIEL.md": "4d94a15eeb668a74312125b812ff5a2e23eca9a275d339c5758a7a1d5f2dbffe",
+    "docs/TUTORIEL.en.md": "bfd83d2089e97708d2a78adaf0763ba4574da2c9e9d9ad4c2aac7d706991be96",
+    "docs/TUTORIEL.md": "4b6d6f113e3196136b6c1b6ef58f6628b635a5fea4ab818bc0bfe132879cb4b8",
     "docs/VALIDATION.en.md": "1580b88200b198b1914bb629715c6529e3d58185f5b80d91919473a2b7ea7f82",
     "docs/VALIDATION.md": "26fd112e249470ab25b7b7fcdac405c5cb3d59fbf00d9726a5d168575905a5b6",
     "docs/VERSIONNAGE.en.md": "a010da4324c41982d32e66a9df3c3949d87124b49c91bd9ca453e377a5fef652",
@@ -91,8 +91,8 @@
     "docs/architecture/decisions/0008-ecc-f-cache-transactions.md": "f4ecf32fae5cfeb74a874a65ec21aa914e141bb3ae6ad676ba222f52ab44d763",
     "docs/architecture/decisions/0009-publication-dita.en.md": "0bfd806a0ff12a099176791a44c3a1e95df7191fa516cff8f8b6b160a0d65c38",
     "docs/architecture/decisions/0009-publication-dita.md": "97826138004464bb7f91f0b780744c02b17ed5d3c61fc923efd973794f485f22",
-    "docs/dita/README.en.md": "95e755c761619ca63dceb9b03b5d017d738d410a02863c69a556a19ad6a26e19",
-    "docs/dita/README.md": "7fddddf2dc8bd1f1bda9687064a456828ecd9c8aadad182c714f97c4c478622d",
+    "docs/dita/README.en.md": "63237780d7e54c98cacb0fe2bc3bd5346c5bbd92cdd6705a0841b14f4cadaf66",
+    "docs/dita/README.md": "f88ff55e87ce6a4d9e52aecf0c9ee214b644f208512baeab7e53ce75ec973e13",
     "docs/images/asteroides.svg": "2c6572b68f1f52efe4ebcb0185ff3d8eb5b6918638f6de93e5ac25ef93b9b0d9",
     "docs/images/bayer-flamsteed.svg": "acc13b8fbea7eb9b6627fd60ac093312649499280a4d87d3c02000dfa90f2b4d",
     "docs/images/cache-ecc-f.svg": "cab3d582e60c1d005ea874d06cdb058df320c774e327636fad8b0450bf497a9e",
@@ -121,6 +121,8 @@
     "docs/images/versionnage.svg": "0efeaef621eaaa544cfa3e7cb6ae7ce3fa67b19dd9ef8d10bdbb03d84d8f7b43",
     "docs/man/README.en.md": "781fdfa4a40932e86aa43468cece178e5a5fc01fdab6e3f8165bb9eb73ab0181",
     "docs/man/README.md": "ca4c0d855ec8aac4bc2e2766fd8ee5c4311c597402148e9b71aa89f20837d364",
+    "docs/manual/en/GNU-Astrolist-manual.pdf": "d4ce0ebe26b3d6f06dc460cb39bc938b632192abd355389e2049f528add94de6",
+    "docs/manual/fr/GNU-Astrolist-manuel.pdf": "b9615f954a88eafc8e886bcf5b49c4c3fde270befaaff9bc247b9124f5a68750",
     "docs/publication/validation.json": "f8c4a4a9c8f7c361d5f29570a41c9aab688a2eeb0b34f6fb5050972b81737ff0",
     "docs/redaction/MIGRATION.en.md": "90b47cab5cbfa40b37ebc96b4fc1395c016662157e88939c1832652f3ba3d6a0",
     "docs/redaction/MIGRATION.md": "1ed6e56ab393a8a9be93a26c457e7a647f3215ca6b6de212d9687004259e57ed",
@@ -166,10 +168,10 @@
   "topics": [
     {
       "source": "README.md",
-      "source_sha256": "700e3f26c984a15585f539b0f8e4410798ac2fab915f3433114d099a528a7eed",
+      "source_sha256": "930feb4c943a6dadceb7d095d8371ef26f35cdc2a13f40119f91821d6830bca2",
       "topic": "fr/README.dita",
       "topic_id": "topic-fr-readme",
-      "topic_sha256": "9a20e413906a1568fff600e3560cd06994f5dbadd3f2d6324678f1e4b43a5082"
+      "topic_sha256": "8c78630cf16c6f70ed8c58c7f9b5bf759c4faf331ce7cff06e1096cb0832109d"
     },
     {
       "source": "INSTALL.md",
@@ -180,10 +182,10 @@
     },
     {
       "source": "docs/TUTORIEL.md",
-      "source_sha256": "4d94a15eeb668a74312125b812ff5a2e23eca9a275d339c5758a7a1d5f2dbffe",
+      "source_sha256": "4b6d6f113e3196136b6c1b6ef58f6628b635a5fea4ab818bc0bfe132879cb4b8",
       "topic": "fr/TUTORIEL.dita",
       "topic_id": "topic-fr-tutoriel",
-      "topic_sha256": "657a2575c1d464854964608553ac9842c4047491c38c006c79dbeceaa606d34d"
+      "topic_sha256": "7a9e491a33a6cdfb267b53ba854e8b1683aad58306e82410ebc2456ceb18dd26"
     },
     {
       "source": "docs/PARAMETRES.md",
@@ -271,10 +273,10 @@
     },
     {
       "source": "README.en.md",
-      "source_sha256": "31a874586ea2c463fb9580e2212319140cbe43d28f7bb0e92f55a9397881c92b",
+      "source_sha256": "c3d82138d80224243614b05f9d2d01b81bee0f287f54bbcadef9e2558bedb254",
       "topic": "en/README.dita",
       "topic_id": "topic-en-readme",
-      "topic_sha256": "51d4a03e637c22e51b0dabcf2984e67073b5bdacab567dcf515bb0cae543bda7"
+      "topic_sha256": "c46afba788bf4f5d53ae12c8a6f34bc5ae498e8802bc099214ecb190b6862b5d"
     },
     {
       "source": "INSTALL.en.md",
@@ -285,10 +287,10 @@
     },
     {
       "source": "docs/TUTORIEL.en.md",
-      "source_sha256": "f9a6467d051f5fb580b734d14bf1243184f15187e9b872d620f0b9e6401fe799",
+      "source_sha256": "bfd83d2089e97708d2a78adaf0763ba4574da2c9e9d9ad4c2aac7d706991be96",
       "topic": "en/TUTORIEL.dita",
       "topic_id": "topic-en-tutoriel",
-      "topic_sha256": "af79e671ef9c30187bab597f7e357f64299191f51f31dbcf8dca7dc560dfceb2"
+      "topic_sha256": "762b60070cdb931bb3fc7f74cb3e291dbfea4f71c13ccfec014c111b5e07bf28"
     },
     {
       "source": "docs/PARAMETRES.en.md",

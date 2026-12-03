@@ -135,4 +135,13 @@ python scripts/publish_manual.py --output local/manual-publication
 Résultat attendu : les quatre formats sont présents pour chaque langue sélectionnée.
 Une attente de résultat ne constitue pas une preuve de génération ou de rendu réussi.
 La publication lit les sources DITA; elle ne régénère ni ne modifie les Markdown.
-Les sorties et fichiers temporaires restent sous `local/`, jamais sur un support Seestar.
+Les sorties complètes, outils, fichiers temporaires et rapports personnels restent sous `local/`, ignoré par Git, jamais sur un support Seestar.
+
+### Exception : deux PDF publics versionnés
+
+Les copies publiques sont le [manuel français](../manual/fr/GNU-Astrolist-manuel.pdf) et le [manuel anglais](../manual/en/GNU-Astrolist-manual.pdf).
+Produire ces copies depuis DITA avec PDF2/FOP, puis les vérifier avant de les versionner sous `docs/manual/`.
+Cette exception ne concerne ni les outils, ni les sorties complètes, ni les rapports personnels.
+Le [guide des copies publiques](../manual/README.md) explique leur préparation.
+Le [manifeste des empreintes](../manual/manifest.json) décrit les fichiers de référence.
+Ces empreintes ne constituent pas une certification.

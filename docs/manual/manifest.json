@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "status": "verified",
+  "generation_date": "2026-12-03",
+  "application_version": "0.11.0",
+  "pipeline": "DITA 1.3 / DITA-OT 4.4.2 / PDF2 / Apache FOP 2.11",
+  "generation_command": "python scripts/publish_manual.py --output local/manual-reference-build",
+  "files": [
+    {
+      "language": "fr",
+      "path": "docs/manual/fr/GNU-Astrolist-manuel.pdf",
+      "sha256": "b9615f954a88eafc8e886bcf5b49c4c3fde270befaaff9bc247b9124f5a68750",
+      "size_bytes": 416489,
+      "pages": 83,
+      "privacy_checks": [
+        "Extracted text",
+        "Document metadata and XMP",
+        "Annotation URLs"
+      ],
+      "validation": {
+        "pages": 83,
+        "top_level_bookmarks": 14,
+        "internal_links": 93,
+        "sample_resolved_link": {
+          "source_page": 2,
+          "target_page": 3
+        },
+        "replacement_characters": 0,
+        "svg_illustration_headings_checked": 26
+      },
+      "source_dita_sha256": {
+        "docs/publication/fr/NOTICE.dita": "55819744bf4ca9c9a4e01f9982bb95a8077de847831ef3719c6278cc4ac19c8f",
+        "docs/dita/fr/TUTORIEL.dita": "7a9e491a33a6cdfb267b53ba854e8b1683aad58306e82410ebc2456ceb18dd26",
+        "docs/dita/fr/INSTALL.dita": "f6ec5ef59a3226d0620f81467202e9d4c7dc154d21e3e0349d15a605715ae10f",
+        "docs/dita/fr/SEESTAR.dita": "53385ece5fe6f673491752015aaa56419a854877bdf93a6956b6d6c14bcad187",
+        "docs/dita/fr/CATALOG_UPDATES.dita": "dbce7825303e841f9397f2c4caef3640cbf1b9cab56a4987dc6bf950b311560f",
+        "docs/dita/fr/CACHE.dita": "d9810500387b598cf7c04b0f588b1cf42015eb4cd1171e6f3b9d201185582520",
+        "docs/dita/fr/EXPORTS.dita": "e63234619c0f76cce9a79ddbee1947b97eaa75395c60646bc1a32e4015be92e9",
+        "docs/dita/fr/PARAMETRES.dita": "043d2903822e2f2927d3c6e887f8b59676d6c9edc00dbf619db0212768cf742b",
+        "docs/dita/fr/SATELLITES.dita": "b4a1b14d77dacb54ae56b21944955c371baefda896b56ef8300934687d49e59a",
+        "docs/dita/fr/ASTEROIDS.dita": "4b46ffb9b164c4f1b2687270a976b6e66164ea323c162a743b6dfa1efceec6eb",
+        "docs/dita/fr/COMETS.dita": "065fe0c74bfc6e630d4eb289e0b2e0a3882957fb453992dff73c27fb1841311f",
+        "docs/dita/fr/GUIDE_UTILISATEUR.dita": "b049c17a545894d52632470cf16db329e5f8f72dff97a6779624a649ee324ba2",
+        "docs/dita/fr/README.dita": "8c78630cf16c6f70ed8c58c7f9b5bf759c4faf331ce7cff06e1096cb0832109d",
+        "docs/dita/fr/METEO.dita": "47329b4a316e34607c7977bc6acd610bddff77c93439ebdd482f0dc7fafd560d",
+        "docs/dita/fr/ARCHITECTURE.dita": "ac9c94aa4fcb7c211210656f02949b8a86ad95ea193594c4a62fdd3726a661b1",
+        "docs/dita/fr/DEPANNAGE.dita": "d9f456eed17857311b885b97a49433e2a9cc2eb68364c773083fa8a4e1e20ad7",
+        "docs/man/fr/gnu-astrolist.dita": "14bb3ad885c25b6846a472165404bc0bdbd813621b497c42301d7e61ff220f96",
+        "docs/man/fr/gnu-astrolist-cache.dita": "7a1e97f248202f71e28ad929673d25df3a734f6f1743127c6f7fe34dd1528bac"
+      }
+    },
+    {
+      "language": "en",
+      "path": "docs/manual/en/GNU-Astrolist-manual.pdf",
+      "sha256": "d4ce0ebe26b3d6f06dc460cb39bc938b632192abd355389e2049f528add94de6",
+      "size_bytes": 400651,
+      "pages": 79,
+      "privacy_checks": [
+        "Extracted text",
+        "Document metadata and XMP",
+        "Annotation URLs"
+      ],
+      "validation": {
+        "pages": 79,
+        "top_level_bookmarks": 14,
+        "internal_links": 94,
+        "sample_resolved_link": {
+          "source_page": 2,
+          "target_page": 3
+        },
+        "replacement_characters": 0,
+        "svg_illustration_headings_checked": 26
+      },
+      "source_dita_sha256": {
+        "docs/publication/en/NOTICE.dita": "fff9020fe65f0811be00e8aebbd66b62758a0019f7035204f08998ea59230f72",
+        "docs/dita/en/TUTORIEL.dita": "762b60070cdb931bb3fc7f74cb3e291dbfea4f71c13ccfec014c111b5e07bf28",
+        "docs/dita/en/INSTALL.dita": "7a8e526f474856dab290ee9a2d8866732aed01594d3c8a1d2704417aef2538b4",
+        "docs/dita/en/SEESTAR.dita": "b1c99e4220873b556c1001c8c84a71789a1c0611b7f0e86b01c9e12348d801b3",
+        "docs/dita/en/CATALOG_UPDATES.dita": "820982b2d795022b8ed14de09bd84e266313528838115de66b7bc9f9778a1482",
+        "docs/dita/en/CACHE.dita": "d04f61d5e43fac33c03252eb73edbe5d55ab7a3de438d22ee609557a04e8ea80",
+        "docs/dita/en/EXPORTS.dita": "4fc4d6a757aebc86c5670de42b38fb1ef0a756ad2df94a65bde1212263c9abb1",
+        "docs/dita/en/PARAMETRES.dita": "179700cff548d58a83423c272ca2b232f756694f1d78282280026a55aa6bc376",
+        "docs/dita/en/SATELLITES.dita": "3a8c85723d472551c0ae82521e7274379e395c94c3985a6e3c702ba482f97bf7",
+        "docs/dita/en/ASTEROIDS.dita": "91e295d260873eed8376189ff7215025caea8cf6459197230679a5286af79fcf",
+        "docs/dita/en/COMETS.dita": "47711c8112ad00dfe7d848baf628cd44b51a7d866c6923c1bd61610bfc94045e",
+        "docs/dita/en/GUIDE_UTILISATEUR.dita": "914c8b5c3d4bfd12c9038e12bcb8a0fa183d70753e341180afff8b81a0f768e1",
+        "docs/dita/en/README.dita": "c46afba788bf4f5d53ae12c8a6f34bc5ae498e8802bc099214ecb190b6862b5d",
+        "docs/dita/en/METEO.dita": "f65c284a8861071c8007ba94b7b9ec346efff5983a45578c5c45f0e00647685c",
+        "docs/dita/en/ARCHITECTURE.dita": "97488ff9000dc2c125f1fefe3c3a8fcd71b68dda1286db7b1395f3fa439f293b",
+        "docs/dita/en/DEPANNAGE.dita": "8e4fd28ca58d30be4317cefec18db407816531b8f9381621ddc0759929423479",
+        "docs/man/en/gnu-astrolist.dita": "44f08e5b327e9d627e004c3db984ce47b16c5f61d3b770476a92a1c59d33e523",
+        "docs/man/en/gnu-astrolist-cache.dita": "3a4e163c2693fb497dfc69144406e72104e16a74b57d3cbc6f2b74eab4a7a870"
+      }
+    }
+  ],
+  "limits": [
+    "No beginner trial or complete accessibility audit.",
+    "Reference PDFs are generated copies; edit the canonical sources."
+  ]
+}

@@ -5,6 +5,7 @@
 import argparse
 import csv
 import gzip
+import hashlib
 import io
 import json
 import tarfile
@@ -89,6 +90,9 @@ def main() -> None:
                              'scripts/check_documentation.py',
                              'docs/GUIDE_UTILISATEUR.md', 'docs/GUIDE_UTILISATEUR.en.md',
                              'docs/PUBLICATION.md', 'docs/PUBLICATION.en.md',
+                             'docs/manual/fr/GNU-Astrolist-manuel.pdf',
+                             'docs/manual/en/GNU-Astrolist-manual.pdf',
+                             'docs/manual/manifest.json',
                              'docs/publication/manual-fr.ditamap',
                              'docs/publication/manual-en.ditamap',
                              'docs/publication/fr/NOTICE.dita',
@@ -104,6 +108,16 @@ def main() -> None:
                              'scripts/run_texi2any_wsl.py'):
                 assert any(k.endswith('/' + resource) for k in files), (path, resource)
             assert any(k.endswith('/tests/data/asteroid_horizons.json') for k in files), path
+            manifests = [v for k, v in files.items() if k.endswith('/docs/manual/manifest.json')]
+            references = json.loads(manifests[0])['files']
+            assert {item['path'] for item in references} == {
+                'docs/manual/fr/GNU-Astrolist-manuel.pdf',
+                'docs/manual/en/GNU-Astrolist-manual.pdf',
+            }, path
+            for item in references:
+                contents = [v for k, v in files.items() if k.endswith('/' + item['path'])]
+                assert len(contents) == 1 and contents[0].startswith(b'%PDF-'), (path, item['path'])
+                assert hashlib.sha256(contents[0]).hexdigest() == item['sha256'], (path, item['path'])
             assert any(k.endswith('/tests/data/comet_horizons.json') for k in files), path
             for image in ('caldwell-parcours.svg', 'validation-locale.svg', 'ngc-selection.svg',
                           'multiple-catalogues.svg', 'seestar-lecture-seule.svg',

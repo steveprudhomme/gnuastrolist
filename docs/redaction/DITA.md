@@ -78,8 +78,15 @@ python scripts/publish_manual.py --output local/manual-publication
 ```
 
 Résultat attendu : les quatre formats sont produits pour les langues choisies.
-Conserver les sorties et fichiers temporaires sous `local/`, hors des supports et archives Seestar.
+Conserver les sorties complètes, outils, fichiers temporaires et rapports personnels sous `local/`, ignoré par Git.
+Ne jamais les placer sur les supports ou archives Seestar.
 Cette procédure ne vaut pas autorisation d'installer un service ou de publier sur Internet.
+
+Deux copies PDF publiques du manuel font exception : [français](../manual/fr/GNU-Astrolist-manuel.pdf) et [anglais](../manual/en/GNU-Astrolist-manual.pdf).
+Produire ces copies depuis DITA avec PDF2/FOP, puis les vérifier avant de les versionner sous `docs/manual/`.
+Cette exception ne s'étend pas aux rapports personnels ni aux autres sorties de publication.
+Le [guide des copies publiques](../manual/README.md) et le [manifeste des empreintes](../manual/manifest.json) documentent ces fichiers.
+Une empreinte ne prouve aucune conformité ni accessibilité.
 
 ## Validation de grammaire et limites des preuves
 

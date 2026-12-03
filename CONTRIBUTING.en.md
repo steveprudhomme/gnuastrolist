@@ -107,7 +107,21 @@ python scripts/publish_manual.py --output local/manual-publication --tools local
 ```
 
 Both languages are selected by default. `--language fr` or `--language en` restricts publication to one language.
-The script neither downloads nor installs tools. Keep tools and outputs in the local project, outside Seestar storage.
+The script neither downloads nor installs tools.
+Keep tools, complete outputs, and personal reports under Git-ignored `local/`, outside Seestar storage.
 Do not edit generated outputs directly.
 Record tool versions, inspected files, and limits for each language and format.
 Earlier LaTeX evidence remains historical. It does not prove success of the new workflow.
+
+### Exception: public PDF copies
+
+Only the two public manual PDF copies are exceptions to ignored local outputs:
+
+- [French manual](docs/manual/fr/GNU-Astrolist-manuel.pdf).
+- [English manual](docs/manual/en/GNU-Astrolist-manual.pdf).
+
+Produce these copies from DITA with PDF2/FOP, then check them before versioning them under `docs/manual/`.
+They contain no personal report.
+The [public-copy guide](docs/manual/README.en.md) describes their preparation.
+The [hash manifest](docs/manual/manifest.json) lets readers verify their files.
+A hash identifies content; it certifies neither accessibility nor conformance.

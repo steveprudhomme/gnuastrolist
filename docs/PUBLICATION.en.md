@@ -21,6 +21,18 @@ They do not validate the new workflow.
 Manual PDFs are separate from the astronomical PDF reports created by the application.
 This documentation change does not replace the observing-report engine.
 
+## Read reference PDFs
+
+- [Complete French manual](manual/fr/GNU-Astrolist-manuel.pdf).
+- [Complete English manual](manual/en/GNU-Astrolist-manual.pdf).
+
+These public documentation copies are versioned under `docs/manual/`, after DITA/FOP generation and checks.
+They are separate from full outputs and temporary files kept under `local/`.
+Reconstruction performs no automatic GitHub publication.
+The [reference-copy guide](manual/README.en.md) describes reconstruction, checks, and copying.
+Markdown and DITA sources remain canonical; do not edit PDFs directly.
+These documents are never personal reports produced by the application.
+
 ## Prerequisites
 
 - Use Python 3.11 or newer in the project's development environment.
@@ -177,7 +189,9 @@ This expectation does not mean publication has already been verified.
 | Intermediate Texinfo | `{output}/{lang}/texinfo/gnu-astrolist-{lang}.texi` |
 
 Texinfo remains an intermediate for GNU Info, not a fifth requested publication format.
-Keep outputs and temporary files in the local project, never on Seestar storage.
+Keep full outputs and temporary files under `local/`, never on Seestar storage.
+Only the two checked public reference PDFs are then copied under `docs/manual/`.
+This explicit copy publishes nothing remotely.
 Prefer a fresh output folder when checking complete publication.
 
 ## Check sources in continuous integration

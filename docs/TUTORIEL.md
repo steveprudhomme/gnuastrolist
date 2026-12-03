@@ -32,7 +32,16 @@ Le schéma d'aide ci-dessus montre le parcours : choisir une tâche, lire et vé
 3. Choisis **Guide utilisateur complet**.
 
 Résultat attendu : le guide utilisateur est ouvert, avec ses explications détaillées.
-Tu peux lire ce guide sur GitHub. Les PDF sont générés localement.
+Tu peux aussi lire une copie PDF complète depuis le README.
+
+1. Dans le README, repère **Manuel de référence**.
+2. Choisis **Manuel complet — PDF français**.
+3. Utilise le bouton de téléchargement de GitHub pour enregistrer le PDF sur ton ordinateur.
+4. Ouvre le fichier téléchargé dans ton lecteur PDF.
+
+Résultat attendu : le manuel PDF complet est ouvert.
+Cette copie de référence est versionnée et vérifiée.
+La reconstruction complète reste dans `local/`. Elle ne publie pas automatiquement ses fichiers sur GitHub.
 
 ## Construire le manuel dans quatre formats
 

@@ -33,7 +33,16 @@ The help diagram above shows the path: choose a task, read, then check the resul
 3. Choose **Complete user guide**.
 
 Expected result: the user guide is open, with its detailed explanations.
-You can read this guide on GitHub. PDFs are generated locally.
+You can also read a complete PDF copy from the README.
+
+1. In the README, find **Reference manual**.
+2. Choose **Complete manual — English PDF**.
+3. Use GitHub's download button to save the PDF on your computer.
+4. Open the downloaded file in your PDF reader.
+
+Expected result: the complete PDF manual is open.
+This reference copy is versioned and checked.
+Full reconstruction stays under `local/`. It does not publish its files to GitHub automatically.
 
 ## Build the manual in four formats
 

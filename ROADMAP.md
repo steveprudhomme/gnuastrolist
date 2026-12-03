@@ -4,16 +4,22 @@
 
 ## PDF complets accessibles depuis GitHub — DOC-PDF
 
-- [ ] DOC-PDF.1 — Préparer des copies de référence des deux manuels PDF dans `docs/manual/`.
+- [x] DOC-PDF.1 — Préparer des copies de référence des deux manuels PDF dans `docs/manual/`.
       Préserver les sources DITA et distinguer ces copies des rapports personnels.
-- [ ] DOC-PDF.2 — Ajouter les liens PDF directs près du début des deux README.
+- [x] DOC-PDF.2 — Ajouter les liens PDF directs près du début des deux README.
       Actualiser le tutoriel illustré, la publication et le journal des changements.
-- [ ] DOC-PDF.3 — Générer les manuels depuis les sources à jour et vérifier contenu, illustrations,
+- [x] DOC-PDF.3 — Générer les manuels depuis les sources à jour et vérifier contenu, illustrations,
       accents, signets, liens et absence de chemins personnels avant leur publication.
-- [ ] DOC-PDF.4 — Documenter la reconstruction et les empreintes des copies de référence.
+- [x] DOC-PDF.4 — Documenter la reconstruction et les empreintes des copies de référence.
       Vérifier les archives et les contrôles, puis actualiser la branche GitHub autorisée et sa PR.
 
 Plan à enregistrer localement avant modification. La fusion avec `main` reste une étape distincte.
+
+Preuves DOC-PDF : plan `a2bee22`; 33 tests documentaires réussis et un ignoré.
+Les 42 XML passent la grammaire officielle DITA 1.3 Base RELAX NG.
+Les copies vérifiées comptent 83 pages FR et 79 pages EN, avec 26 illustrations distinctes chacune.
+Le texte, les métadonnées et les URL ont été contrôlés pour les chemins personnels.
+Les empreintes et contrôles sont consignés dans [le manifeste des PDF](docs/manual/manifest.json).
 
 ## Accès direct au manuel depuis le README — DOC-REF
 

@@ -113,7 +113,21 @@ python scripts/publish_manual.py --output local/manual-publication --tools local
 ```
 
 Les deux langues sont sélectionnées par défaut. `--language fr` ou `--language en` limite la publication à une langue.
-Le script ne télécharge ni n'installe d'outil. Garder outils et sorties dans le projet local, hors des supports Seestar.
+Le script ne télécharge ni n'installe d'outil.
+Garder les outils, sorties complètes et rapports personnels sous `local/`, ignoré par Git, hors des supports Seestar.
 Ne pas modifier directement les sorties générées.
 Consigner les versions d'outils, les fichiers inspectés et les limites par langue et format.
 Les anciennes preuves LaTeX restent historiques. Elles ne prouvent pas la réussite de la nouvelle chaîne.
+
+### Exception : copies PDF publiques
+
+Seules les deux copies PDF publiques du manuel font exception aux sorties locales ignorées :
+
+- [Manuel français](docs/manual/fr/GNU-Astrolist-manuel.pdf).
+- [English manual](docs/manual/en/GNU-Astrolist-manual.pdf).
+
+Produire ces copies depuis DITA avec PDF2/FOP, puis les vérifier avant de les versionner sous `docs/manual/`.
+Elles ne contiennent aucun rapport personnel.
+Le [guide des copies publiques](docs/manual/README.md) décrit leur préparation.
+Le [manifeste des empreintes](docs/manual/manifest.json) permet de vérifier leurs fichiers.
+Une empreinte identifie le contenu; elle ne certifie ni accessibilité ni conformité.

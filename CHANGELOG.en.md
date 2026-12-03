@@ -9,6 +9,14 @@ The versioning tool uses `CHANGELOG.md` and its exact **Non publié** heading, n
 
 ## [Unreleased]
 
+### Added — Complete reference PDFs accessible from the README (DOC-PDF)
+
+- Direct links to French and English PDF manuals at the start of the README reference section.
+- Public documentation copies under `docs/manual/`, separate from full local outputs and personal application reports.
+- Bilingual guide to DITA/FOP reconstruction, checking, copying both PDFs, and identifying them through manifest hashes.
+- Download and reading path in the tutorial, without a new illustration or software change.
+- Local reconstruction and copying do not constitute automatic remote publication.
+
 ### Added — Direct manual access from the README (DOC-REF)
 
 - Reference section near the French and English README introductions, linking to the guide, tutorial, and publication workflow.

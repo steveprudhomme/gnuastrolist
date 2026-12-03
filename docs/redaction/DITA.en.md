@@ -78,8 +78,15 @@ python scripts/publish_manual.py --output local/manual-publication
 ```
 
 Expected result: all four formats are produced for the selected languages.
-Keep outputs and temporary files under `local/`, outside Seestar storage and archives.
+Keep complete outputs, tools, temporary files, and personal reports under Git-ignored `local/`.
+Never place them on Seestar storage or archives.
 This procedure does not authorise service installation or Internet publication.
+
+Two public manual PDF copies are exceptions: [French](../manual/fr/GNU-Astrolist-manuel.pdf) and [English](../manual/en/GNU-Astrolist-manual.pdf).
+Produce these copies from DITA with PDF2/FOP, then check them before versioning them under `docs/manual/`.
+This exception does not extend to personal reports or other publication outputs.
+The [public-copy guide](../manual/README.en.md) and [hash manifest](../manual/manifest.json) document these files.
+A hash proves neither conformance nor accessibility.
 
 ## Grammar validation and limits of evidence
 
