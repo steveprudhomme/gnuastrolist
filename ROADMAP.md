@@ -43,6 +43,19 @@ Elles ne présentent pas une interface anglaise comme déjà livrée.
 La revue ISO formelle, les essais débutants et les audits de chaque format
 ne peuvent pas être déclarés réussis par une simple traduction.
 
+### Manuel structuré OASIS DITA 1.3 — DOC-D
+
+Le propriétaire ajoute explicitement OASIS DITA 1.3 au manuel.
+Diátaxis organise les besoins; DITA structure les rubriques et leur assemblage.
+
+- [ ] DOC-D.1 — Ajouter les règles DITA au mandat et à la charte bilingue.
+- [ ] DOC-D.2 — Produire des rubriques françaises et anglaises et leurs cartes.
+      Relier les rubriques aux sources documentaires, sans divergence silencieuse.
+- [ ] DOC-D.3 — Documenter la reconstruction et les limites de la validation.
+      Distinguer XML bien formé et conformité à la grammaire DITA 1.3.
+- [ ] DOC-D.4 — Tester les cartes, identifiants, liens et rubriques produites.
+      Vérifier les grammaires officielles si disponibles, sans installer de service.
+
 ## Coordonnées au maximum satellitaire retenu — SATPOS
 
 Demande du propriétaire : faciliter le repérage photographique en affichant
