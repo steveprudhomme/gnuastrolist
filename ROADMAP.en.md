@@ -2,6 +2,16 @@
 
 [Version française](ROADMAP.md)
 
+## Direct manual access from the README — DOC-REF
+
+- [ ] DOC-REF.1 — Add short manual access near the introduction in both README files.
+      Link the guide readable on GitHub, the tutorial, and the four-format build instructions.
+- [ ] DOC-REF.2 — Update the illustrated path and change log in both languages.
+      Distinguish the versioned manual from locally generated PDFs, without private or broken links.
+- [ ] DOC-REF.3 — Rebuild affected DITA topics and check links, language pairs, and sources.
+
+Record this plan in a local commit before editing. No change to astronomical calculations.
+
 ## DITA publication without LaTeX — DOC-PUB
 
 Owner's request: publish both languages from the same DITA topics as PDF, HTML5,
