@@ -39,7 +39,7 @@ dev = [
   "setuptools>=77,<90",
   "wheel>=0.45,<1",
   "pytest-cov>=6,<8",
-  "mypy>=1.15,<2",
+  "mypy>=1.15,<3",
   "pip-audit>=2.9,<3",
   "filelock>=4.2.1,<5",
   "uv==0.13.9",
