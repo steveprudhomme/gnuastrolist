@@ -1,5 +1,30 @@
 # Feuille de route
 
+## Règles de rédaction bilingue et accessible — DOC-R
+
+Demande du propriétaire : appliquer les règles de GNU Rebuild The Sky à
+toute la documentation. Le tutoriel GNU Astrolist reste accessible dès 10 ans.
+Ce plan est enregistré avant les modifications. Travail local uniquement.
+
+- [ ] DOC-R.1 — Inscrire la portée bilingue dans les consignes persistantes.
+      Couvrir guides, README, notes, formulaires, aide et messages d'erreur.
+- [ ] DOC-R.2 — Confier la charte française et anglaise à un agent de
+      documentation. Préciser les références, les règles et les preuves exigées.
+- [ ] DOC-R.3 — Examiner le ZIP sans exécuter son script. Documenter les
+      ressources, leur provenance et les limites de redistribution.
+- [ ] DOC-R.4 — Relier la charte aux points d'entrée, à la contribution,
+      au modèle de PR et au tutoriel illustré. Préparer une liste de contrôle.
+- [ ] DOC-R.5 — Vérifier liens, cohérence et limites des affirmations.
+      Conserver les preuves locales sans annoncer de conformité formelle.
+- [ ] DOC-R.6 — Inventorier les contenus existants à réviser et à traduire.
+      Suivre séparément la migration, les essais débutants et les revues
+      d'accessibilité. Ne pas déclarer ces travaux terminés par la seule charte.
+
+Les cibles sont WCAG 2.2 AA avec le critère 3.1.5 AAA, CAN-ASC-3.1:2025,
+les repères scolaires du Québec, Simple French et ASD-STE100 édition 9.
+Diátaxis organise les parcours; le dépannage reste accessible par symptôme.
+La revue formelle ISO/IEC/IEEE 26514:2022 reste ouverte sans texte intégral.
+
 ## Coordonnées au maximum satellitaire retenu — SATPOS
 
 Demande du propriétaire : faciliter le repérage photographique en affichant
