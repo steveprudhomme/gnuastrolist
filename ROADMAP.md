@@ -88,6 +88,17 @@ TeX Live 2026 et XeLaTeX sont disponibles sur ce poste; aucune installation n'es
 - [ ] DOC-P.4 — Documenter les limites du format PDF et ses contrôles réels.
       Une compilation réussie ne vaut pas un audit d'accessibilité.
 
+### README à présentation graduée — DOC-V
+
+Le propriétaire demande une porte d'entrée compréhensible en moins de 30 secondes.
+
+- [ ] DOC-V.1 — Présenter mission, périmètre et licence dès l'ouverture.
+- [ ] DOC-V.2 — Montrer une sortie réelle, les fonctions livrées, les prérequis
+      et un démarrage rapide reproductible. Identifier les fonctions seulement prévues.
+- [ ] DOC-V.3 — Indiquer maturité, limites, cadence et canaux existants sans les inventer.
+- [ ] DOC-V.4 — Déplacer la référence détaillée vers le manuel sans perdre de contenu.
+      Maintenir les liens français/anglais, les sources DITA et les exports PDF.
+
 ## Coordonnées au maximum satellitaire retenu — SATPOS
 
 Demande du propriétaire : faciliter le repérage photographique en affichant
