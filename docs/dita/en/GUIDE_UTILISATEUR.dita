@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA 1.3 Base Topic//EN" "basetopic.dtd">
-<topic id="topic-en-guide_utilisateur" xml:lang="en"><title>GNU Astrolist user guide</title><prolog><metadata><othermeta name="source" content="docs/GUIDE_UTILISATEUR.en.md" /><othermeta name="source-sha256" content="e0b06671c608362218c4cea96161cbbd7067cf11492bc0692daf6b2599593966" /></metadata></prolog><body><p><xref href="README.dita#topic-en-readme" format="dita">Project home</xref> · <xref href="../fr/GUIDE_UTILISATEUR.dita#topic-fr-guide_utilisateur" format="dita">Version française</xref></p><p>This guide preserves the detailed reference previously in the README.
+<topic id="topic-en-guide_utilisateur" xml:lang="en"><title>GNU Astrolist user guide</title><prolog><metadata><othermeta name="source" content="docs/GUIDE_UTILISATEUR.en.md" /><othermeta name="source-sha256" content="072c90d4fad173c8629859373b63e469440bde0d66f898ff6790a07c4436383d" /></metadata></prolog><body><p><xref href="README.dita#topic-en-readme" format="dita">Project home</xref> · <xref href="../fr/GUIDE_UTILISATEUR.dita#topic-fr-guide_utilisateur" format="dita">Version française</xref></p><p>This guide preserves the detailed reference previously in the README.
 Run commands from the project root on the computer.</p><p>Read the <xref href="../../man/README.en.md" format="markdown" scope="local">command man pages</xref> or the
 <xref href="../README.en.md" format="markdown" scope="local">structured DITA 1.3 manual</xref>.
-The <xref href="../../latex/README.en.md" format="markdown" scope="local">PDF manual</xref> is built with LaTeX from the same content.</p><p><xref href="../fr/GUIDE_UTILISATEUR.dita#topic-fr-guide_utilisateur" format="dita">Version française</xref></p><p>To start without knowing the program, follow the <xref href="TUTORIEL.dita#topic-en-tutoriel" format="dita">illustrated step-by-step tutorial</xref>, written for readers from age 10.</p><p>GNU Astrolist is a free-software command-line prototype for preparing an astronomical observing session.
+The <xref href="../../PUBLICATION.en.md" format="markdown" scope="local">four-format publication process</xref> uses the same DITA topics for PDF, HTML5, man, and GNU Info.
+PDF uses DITA Open Toolkit PDF2 and Apache FOP, without LaTeX.
+With local tools configured, publish into a new directory:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">python scripts/publish_manual.py --output local/manual-publication
+</pre><p>The 18 topics per language contain 15 general guides, two commands, and a rights and limitations notice.
+Editorial Markdown is rebuilt into DITA by <ph outputclass="code">scripts/build_dita_manual.py</ph>.
+Command topics and DITA notices are edited directly in both languages.
+<ph outputclass="code">scripts/manual_sources.py</ph> assembles publication maps; publication never regenerates Markdown.
+Consult the publication guide for prerequisites, outputs, and checks.
+Expected final evidence will be <ph outputclass="code">docs/publication/validation.json</ph>; no complete validation is claimed here.</p><p><xref href="../fr/GUIDE_UTILISATEUR.dita#topic-fr-guide_utilisateur" format="dita">Version française</xref></p><p>To start without knowing the program, follow the <xref href="TUTORIEL.dita#topic-en-tutoriel" format="dita">illustrated step-by-step tutorial</xref>, written for readers from age 10.</p><p>GNU Astrolist is a free-software command-line prototype for preparing an astronomical observing session.
 It calculates object altitudes at the start and end of a time interval.
 It selects objects that cross the field of view, then sorts them by the stated magnitude.
 <ph outputclass="strong">Magnitude</ph> describes brightness: smaller numbers mean brighter objects.

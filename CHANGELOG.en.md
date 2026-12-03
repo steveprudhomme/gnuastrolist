@@ -9,6 +9,18 @@ The versioning tool uses `CHANGELOG.md` and its exact **Non publié** heading, n
 
 ## [Unreleased]
 
+### Changed — Four-format DITA publication without LaTeX (DOC-PUB)
+
+- Shared DITA sources for PDF2/FOP, HTML5, man pages, and GNU Info, in French and English.
+- Maps assembling 18 topics per language, including a `NOTICE` topic, without copying text between formats.
+- Former `build_manual_tex.py` retained as a compatibility wrapper; current publication no longer uses LaTeX.
+- Local portable tools prepared with explicit authorisation, without automatic installation by the publication command.
+- Reconstruction guide and output checks kept separate from official grammar validation of the 42 XML documents.
+- Record dated 3 December 2026: trials of all four formats in both languages; PDF, Info, and man opened during these trials.
+- Publication evidence and XML checks are distinguished in the [validation record](docs/publication/validation.json).
+  Final generation after content freeze has its own record; no final result is inferred from the trials.
+- DOC-P notes below retain the history of the former LaTeX workflow, now replaced.
+
 ### Added — PDF manual from DITA and LaTeX (DOC-P)
 
 - LaTeX generated from DITA maps, then French and English PDF manuals produced.

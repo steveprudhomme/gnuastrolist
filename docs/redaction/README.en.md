@@ -119,8 +119,15 @@ It presents the mission, licence, and an example, then points to the manual.
 
 The manual also uses [OASIS DITA 1.3](DITA.en.md).
 Diátaxis organises reader needs. DITA structures the manual topics and maps.
+The [manual publication workflow](../PUBLICATION.en.md) produces PDF, HTML5, man pages, and GNU Info from the same topics.
+PDF2/FOP and HTML5 use DITA-OT. GNU Info uses Texinfo, without LaTeX.
 The man pages use canonical DITA sources, followed by a roff export.
-Do not edit their generated `.1` files directly.
+Do not edit generated files directly.
+After Markdown guide changes, rebuild DITA topics and publication maps.
+Source checking without rendering tools does not prove success of the four outputs.
+Record generation, inspection, and accessibility separately for each format and language.
+Preserve earlier evidence as historical records.
+Portable tools need explicit authorisation; no script installs them automatically.
 Update both languages and their links in the same change.
 Check files against the official grammars before claiming DITA validation.
 

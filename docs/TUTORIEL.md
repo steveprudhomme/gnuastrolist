@@ -23,6 +23,93 @@ Pour un problème, commence par le [dépannage par symptôme](DEPANNAGE.md).
 Les anciens contenus sont en migration. Consulte le [suivi](redaction/MIGRATION.md).
 Cette traduction ne prouve ni un essai débutant ni une certification d'accessibilité.
 
+## Construire le manuel dans quatre formats
+
+Le manuel explique comment utiliser le logiciel.
+**Construire** le manuel veut dire transformer ses sources en fichiers à lire.
+Les sources **DITA** rangent les textes, les images et les liens dans des rubriques.
+La même commande prépare le français (`fr`) et l’anglais (`en`).
+Elle écrit sur ton ordinateur. Elle ne publie rien sur Internet.
+
+![Schéma synthétique : les sources DITA deviennent un PDF, un site HTML5, des pages man et un fichier GNU Info](images/publication-dita.svg)
+
+Ce dessin est un schéma synthétique, pas une capture ni une preuve de construction réussie.
+Les sources DITA vont vers quatre formats.
+DITA Open Toolkit utilise PDF2 et Apache FOP pour le PDF, puis HTML5 pour les pages du navigateur.
+Une autre transformation prépare les pages `man` des commandes.
+La branche Texinfo produit GNU Info, un manuel que l’on parcourt avec un lecteur spécial.
+Tous ces fichiers vont dans un dossier neuf du projet, sur l’ordinateur.
+Les libellés du dessin sont en français et en anglais.
+
+### 1. Préparer avec une personne aidante
+
+Prérequis : une personne aidante a déjà configuré les outils de publication.
+Ils comprennent Python, DITA Open Toolkit, sa transformation PDF2 avec Apache FOP, sa transformation HTML5 et les outils Texinfo.
+Ce parcours ne les installe pas.
+Les réglages détaillés sont dans le [guide de publication du manuel DITA](dita/README.md).
+
+1. Ouvre PowerShell dans le dossier du projet, sur l’ordinateur.
+2. Demande à la personne aidante de confirmer que les outils sont prêts.
+3. Vérifie que le dossier `local` existe dans le projet.
+4. Vérifie que `local/manual-publication` n’existe pas encore.
+
+Ne lance jamais cette commande depuis le disque des photos ou une archive Seestar.
+Ne choisis jamais ce disque comme destination.
+Le dossier de sortie doit être neuf. Ne le crée pas à la main.
+Si ce nom existe déjà, demande un autre dossier neuf à la personne aidante.
+Conserve tes fichiers existants.
+
+### 2. Lancer une seule commande
+
+1. Copie cette commande dans PowerShell :
+
+   ```powershell
+   python scripts/publish_manual.py --output local/manual-publication
+   ```
+
+2. Attends la fin de la commande.
+3. Si une erreur apparaît, demande de l’aide avec le message affiché.
+
+N’annonce pas une réussite lorsque la commande échoue.
+Résultat attendu après une construction réussie : les fichiers suivants existent dans le projet.
+Chaque chemin part du dossier du projet.
+
+| Format | Français | Anglais |
+| --- | --- | --- |
+| PDF à lire | `local/manual-publication/fr/pdf/manual-fr.pdf` | `local/manual-publication/en/pdf/manual-en.pdf` |
+| HTML5 pour le navigateur | `local/manual-publication/fr/html5/index.html` | `local/manual-publication/en/html5/index.html` |
+| Page man de la commande principale | `local/manual-publication/fr/man/man1/gnu-astrolist.1` | `local/manual-publication/en/man/man1/gnu-astrolist.1` |
+| Page man du cache | `local/manual-publication/fr/man/man1/gnu-astrolist-cache.1` | `local/manual-publication/en/man/man1/gnu-astrolist-cache.1` |
+| GNU Info | `local/manual-publication/fr/info/gnu-astrolist-fr.info` | `local/manual-publication/en/info/gnu-astrolist-en.info` |
+
+### 3. Lire les fichiers
+
+Le **PDF** garde une présentation par pages.
+**HTML5** se lit dans un navigateur, comme une page Web locale.
+Les pages **man** expliquent les commandes dans un lecteur de manuels.
+**GNU Info** permet de parcourir un manuel avec des menus et des renvois.
+Un renvoi mène à une autre partie du manuel.
+
+1. Ouvre `local/manual-publication/fr/pdf/manual-fr.pdf` dans ton lecteur PDF.
+2. Vérifie que tu peux lire le titre et une page du manuel français.
+3. Ouvre `local/manual-publication/fr/html5/index.html` dans ton navigateur.
+4. Suis un lien vers une rubrique du manuel français.
+5. Ouvre `local/manual-publication/en/pdf/manual-en.pdf` dans ton lecteur PDF.
+6. Vérifie que le titre et les explications sont en anglais.
+7. Ouvre `local/manual-publication/en/html5/index.html` dans ton navigateur.
+8. Suis un lien vers une rubrique du manuel anglais.
+
+Les exemples anglais gardent les vraies commandes et les libellés français du logiciel.
+Ils ne livrent pas une interface anglaise.
+Pour `man` et GNU Info, demande de l’aide pour choisir les lecteurs adaptés à ton ordinateur.
+Les commandes de lecture sont dans le [guide de publication](dita/README.md).
+Ne renomme pas simplement un fichier `.1` ou `.info` en PDF.
+
+Ces étapes décrivent des vérifications à faire, pas une démonstration déjà réussie.
+La présence des fichiers ne prouve ni un audit d’accessibilité ni un essai avec un lecteur débutant.
+Les anciens résultats LaTeX, lorsqu’ils sont cités dans l’historique, restent des résultats de cette ancienne chaîne.
+Ils ne valident pas cette nouvelle construction.
+
 ## Les prochaines améliorations avec ECC
 
 ECC donne des méthodes pour préparer, tester et vérifier les changements du logiciel.

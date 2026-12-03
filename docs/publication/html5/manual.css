@@ -1,0 +1,29 @@
+/* SPDX-FileCopyrightText: 2026 Steve Prud'Homme */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+* { box-sizing: border-box; }
+body { margin: 0; color: #172b3a; background: #fff; font: 1.05rem/1.55 system-ui, sans-serif; }
+body:has(> nav.toc) { display: grid; grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr); align-items: start; }
+nav.toc { padding: 1.2rem; background: #eef3f7; position: sticky; top: 0; max-height: 100vh; overflow: auto; }
+nav.toc ul { padding-left: 1.2rem; }
+nav.toc li { margin: .35rem 0; }
+nav.toc .active > a { font-weight: 700; }
+main { max-width: 88ch; min-width: 0; padding: 1.5rem 2rem; }
+body > h1, body > ul { margin: 1.5rem; }
+h1, h2, h3 { line-height: 1.25; color: #153c56; }
+h2, h3 { margin-top: 1.7em; }
+a { color: #0056a6; text-decoration: underline; overflow-wrap: anywhere; }
+a:focus-visible { outline: 3px solid #ba5000; outline-offset: 3px; }
+img, svg { max-width: 100%; height: auto; }
+img { display: block; margin: 1rem 0; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f0f4f7; padding: 1rem; border-radius: .3rem; font-size: .9rem; line-height: 1.45; }
+code, .ph.code { font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.ph.strong { font-weight: 700; }
+.ph.emphasis { font-style: italic; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+th, td { padding: .45rem; border: 1px solid #687a88; overflow-wrap: anywhere; vertical-align: top; }
+th { background: #eef3f7; text-align: left; }
+@media (max-width: 50rem) {
+  body:has(> nav.toc) { display: block; }
+  nav.toc { position: static; max-height: none; }
+  main { padding: 1rem; }
+}

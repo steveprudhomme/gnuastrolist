@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA 1.3 Base Topic//EN" "basetopic.dtd">
-<topic id="topic-en-architecture" xml:lang="en"><title>Architecture</title><prolog><metadata><othermeta name="source" content="docs/ARCHITECTURE.en.md" /><othermeta name="source-sha256" content="e2a874a12819063ccba976af85157c6dcf0648c3ce7804bba78e46dea795674a" /></metadata></prolog><body><p><xref href="../fr/ARCHITECTURE.dita#topic-fr-architecture" format="dita">Version française</xref></p><p>Architecture describes how the program's responsibilities are separated.
+<topic id="topic-en-architecture" xml:lang="en"><title>Architecture</title><prolog><metadata><othermeta name="source" content="docs/ARCHITECTURE.en.md" /><othermeta name="source-sha256" content="522c1abd78c81fb5c80d092b32c9f07c3d9d7384a1cc47ce7c74951fd9456790" /></metadata></prolog><body><p><xref href="../fr/ARCHITECTURE.dita#topic-fr-architecture" format="dita">Version française</xref></p><p>Architecture describes how the program's responsibilities are separated.
 The package uses a <ph outputclass="code">src/</ph> layout and exposes <ph outputclass="code">gnu-astrolist</ph> and <ph outputclass="code">python -m gnu_astrolist</ph>.
 <ph outputclass="code">cli.py</ph> validates arguments and protects destinations. CLI means command-line interface.
 <ph outputclass="code">application.py</ph> coordinates components through a testable service:</p><pre xml:space="preserve" outputclass="codeblock language-text">arguments → application + time_utils + models → catalog → visibility → ReportData
@@ -74,4 +74,14 @@ CelesTrak rules apply before publication in the protected cache: minimum delays,
 An ADR records the context, choice, and consequences of an architectural decision.</p><p>ALTMAX only adds a limit to the shared field.
 The CLI and service validate the same bounds in <ph outputclass="code">FieldOfView</ph>.
 Engines continue to call <ph outputclass="code">contains()</ph>; renderers read effective bounds, with a common public note about partial inclusion.
-No new orbit calculation or hardware driver is introduced.</p></body></topic>
+No new orbit calculation or hardware driver is introduced.</p><section id="s-publish-the-manual-in-four-formats" outputclass="heading-level-2"><title>Publish the manual in four formats</title><p>Each <ph outputclass="code">docs/publication/manual-{lang}.ditamap</ph> map assembles 18 topics: 15 general topics, two commands, and one notice.
+Markdown guides feed generated general topics; commands and notices are edited directly in DITA.
+<ph outputclass="code">scripts/publish_manual.py</ph> publishes PDF, HTML5, <ph outputclass="code">man</ph>, and GNU Info from this shared assembly without LaTeX.
+DITA-OT 4.4.2 uses PDF2 with Apache FOP 2.11 for PDF and HTML5 for the Web.
+The internal renderer produces <ph outputclass="code">man</ph> pages; Texinfo conversion and GNU Texinfo 7.1 produce Info.
+Output requires a new directory under <ph outputclass="code">local/</ph>; tools use snapshots to preserve inputs.
+Incomplete publication returns a non-zero code, without automatic installation or USB access.
+The former name <ph outputclass="code">build_manual_tex.py</ph> remains a wrapper, subject to PDF verification.
+Astronomical ReportLab reports remain separate and the current version remains <ph outputclass="code">0.11.0</ph>.
+See <xref href="../../architecture/decisions/0009-publication-dita.en.md" format="markdown" scope="local">decision 0009</xref> and the <xref href="../../PUBLICATION.en.md" format="markdown" scope="local">publication guide</xref>.
+The <xref href="../../redaction/README.en.md" format="markdown" scope="local">bilingual charter</xref> remains mandatory; final evidence is recorded separately.</p></section></body></topic>

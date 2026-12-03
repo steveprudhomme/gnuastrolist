@@ -1,14 +1,14 @@
 {
   "dita_version": "1.3 Base Edition",
   "inputs": {
-    "AGENTS.en.md": "2000c6b9eb9178d52f6d7c1c247c4ccd7ffaaf66bb8fc61f6447761289272a53",
-    "AGENTS.md": "e013d8ec47e192c29ee37ca738924c7565cb5b1eb6885c5df10302ffdba25e27",
-    "CHANGELOG.en.md": "4da3e0e17e857795ac715bc9c2560161ff8aeeb597b80c71072747fe6e05ebd9",
-    "CHANGELOG.md": "b3662cefecc5b1b62f874db6a1158c013c7e0d08ccfd3056108c3d4028c53076",
+    "AGENTS.en.md": "6358b71f299dae528396c7dac9881901ee08fdbaa086a7801e454f0dd2369092",
+    "AGENTS.md": "f7d990304dcfe3d702ccca3873e29a145df1eb00ace9b2a1574237ca48bf1692",
+    "CHANGELOG.en.md": "f89762961206fdfb5b3097499ea433b3baca56adbc78399202997b0911e16394",
+    "CHANGELOG.md": "58aa44768e9bb98d86952d7858fd17379501870b223bb410047eba170d45088d",
     "CODE_OF_CONDUCT.en.md": "c5e9885a29b5481697a3a283b5c3ee7b9e1c7d85bf7b1d998db7ebc6bf0106bf",
     "CODE_OF_CONDUCT.md": "a5b5b11af9fe2deb387a01880378fac757452fec61db7402e506dc2c25e66bbc",
-    "CONTRIBUTING.en.md": "4df3466de31511099f9fd2d6639ce02ba0f22a919115dbf071da06567ee19f8e",
-    "CONTRIBUTING.md": "bfe4e310f77021936cba08696738c95772438770d22c0a32f9f37742d7eb6727",
+    "CONTRIBUTING.en.md": "f93d28fca62ff2aea7e888cbf3780e8122928d18f1d376859c03b25391487eb7",
+    "CONTRIBUTING.md": "7c4507f6771feea4041f97e06e38016680fcdbb4ed7164386665780357d40424",
     "DCO.md": "10a8f28254ff057f03f21fd69b6576fbb53dc36de0a4a32d756dbf1834ea0412",
     "GOVERNANCE.en.md": "39644cb12ec7361ae8aa564a7b3567bc23a5a5620cf1f62ba71d240cbb97f0d8",
     "GOVERNANCE.md": "0543862ad343bba44b78689e475c0815de4cdf81969f7ffe7af688bbea9a7f05",
@@ -19,18 +19,18 @@
     "LICENSE-NOTICE.md": "bc1aa1ba566349adddd21e4673785dcc4b770edbecd651cec7d962b6c923d513",
     "PRIVACY.en.md": "af7cd19375024407c18571fda0f0a1aa7608054888a5356b8f6d6136147c4585",
     "PRIVACY.md": "512de159322751e7a159a74f34c9c16b09a110417271d938b865b18ece770570",
-    "README.en.md": "5656db82247d21294c1dd77cdc529b0c621c17ae54574e5aefd2ba390aa998c6",
-    "README.md": "939fcb3351340e1e4e06f3f18bd5b7c71258759d8d60d9be56c1288a576d7e08",
-    "ROADMAP.en.md": "e3f79a63859a7faf41fcf2436114b21e64a8a9ab02e8b6abb92d1798d89deb71",
-    "ROADMAP.md": "eec2a6f50b8e4f77b8b2243762defb24f26f30bd09c2f53469d6bf1929f70fd7",
+    "README.en.md": "f4abf112aab7ee2c997e8a2fcb830b6c0d3b2cff4e662ed1c8185a6be3dd7b52",
+    "README.md": "5f97fb96399033f311e8f1d85999e5df5d96ff55d531383b699349a317ab3727",
+    "ROADMAP.en.md": "305d29323534f8b97bf9fa1755870a44936014d0ec885f20a52d102544acdc21",
+    "ROADMAP.md": "b8b246798531944bd7aed6935bd8d9a6b5ad02fb6d1751484bdfd71e90ede0e8",
     "SECURITY.en.md": "1bb65cafd994dda9139ebca6baef71f734be41a3175ccc743c2a6d6bf53cf109",
     "SECURITY.md": "1a4e3d2f035200b9ef63dc6c0876744883d9f313e72e919323c6a6526a3a2de5",
     "changes/README.en.md": "4c35079da06e9b760b9531212f1733b5443430da7717468f0edc26715b4c5e51",
     "changes/README.md": "821bc31f631bdf47cce72a63061b960feac1b9d53d08b3281962bff0ea53c749",
     "docs/APPLICATION.en.md": "532cfbe39ef460021d8bbe2dbd211b02001960ee4065f6942a3c2889b6df8be2",
     "docs/APPLICATION.md": "26520b1f27a3bee6695d5693fe8bd3019b575e766c63d36ff72d633d85deb852",
-    "docs/ARCHITECTURE.en.md": "e2a874a12819063ccba976af85157c6dcf0648c3ce7804bba78e46dea795674a",
-    "docs/ARCHITECTURE.md": "830894ccffafa3adf5c42a13b89312329658f20a01b526f498ddfbc2bdf07c8a",
+    "docs/ARCHITECTURE.en.md": "522c1abd78c81fb5c80d092b32c9f07c3d9d7384a1cc47ce7c74951fd9456790",
+    "docs/ARCHITECTURE.md": "7fb35a2746e757cbb1a708369ee00c40651c2c6eb3d24caa679fe6e189e3d62e",
     "docs/ASTEROIDS.en.md": "832c451d632b2e96999fa20b2b6c7e1458d950d583781885d241280af1b6b99d",
     "docs/ASTEROIDS.md": "b12acb6aa44ef42e3833513f609c7e18fdfcb162f1a641f7ba0c0c75058870c8",
     "docs/CACHE.en.md": "1facf2c0caa659e4eddcd716ee33d08b5ed1dd6a2e537b759d5dc9904f649652",
@@ -47,8 +47,8 @@
     "docs/EXPORTS.md": "66c54b4ab24892fc5aa93aa1cc140ff0a5ecddcc33dd4b2ee55a4e1008a1084e",
     "docs/GOUVERNANCE_VERIFIEE.en.md": "d700eed2574c446d8ce1180aa13f90a4a61784d3ac052ca9df513eec5f911e3f",
     "docs/GOUVERNANCE_VERIFIEE.md": "c866aa520fa76aebd7f15be42331c8903806a1e8c04e9d585ba79648fa6dc018",
-    "docs/GUIDE_UTILISATEUR.en.md": "e0b06671c608362218c4cea96161cbbd7067cf11492bc0692daf6b2599593966",
-    "docs/GUIDE_UTILISATEUR.md": "5a4025aabf450a4b6e52a68f2aa9c0edaa8dfe0c95f9e085a7a5c4873c22340f",
+    "docs/GUIDE_UTILISATEUR.en.md": "072c90d4fad173c8629859373b63e469440bde0d66f898ff6790a07c4436383d",
+    "docs/GUIDE_UTILISATEUR.md": "235cc997f8c2d6ed61a0e4365663269ff3a15289298cceb5430f1d89b951cd1f",
     "docs/LIVRAISON_REPRODUCTIBLE.en.md": "2f45ff94ad8853b830623a6d974c3102dc1ac30a02cd5a0e45772c2b5e5517cc",
     "docs/LIVRAISON_REPRODUCTIBLE.md": "061260ce20fc64aeb91c190c86f91eda3b4642eac7f26dfe83f34865a003de8e",
     "docs/METEO.en.md": "6b9948fe9d7f85b63516931e4d36dc68170293ad5e8298aac3c5a64060c4c20c",
@@ -57,10 +57,12 @@
     "docs/PARAMETRES.md": "d35679c237d860520f49d1716667e76ed5f9b17b13e5c7cc848418d085bff90a",
     "docs/PERFORMANCES.en.md": "ad48335357bb444ed7b706bc857d54710959ee2dd04bc28b63e2ae21e133910c",
     "docs/PERFORMANCES.md": "90d3b067e8a9e35695871cc4ad51d3383cdedf6759447e65832452f1b8c16778",
+    "docs/PUBLICATION.en.md": "5b631619491df7ae318b0f6cebc1d15310f7852df26f9077bee47df320d0b8a3",
+    "docs/PUBLICATION.md": "6c5895cb3660825efc16b8825449f8081a3f043e1be37049803aff3305d65695",
     "docs/QUALITE.en.md": "e9b406cd0b93e72989081fc4aaf3d062eb046624b5f00ce0127d3a3f77767a63",
     "docs/QUALITE.md": "2b49a93017d5c6923f0669f6d16840d0b0ffdc4cc5101194a5095a6700904a1c",
-    "docs/README.en.md": "1edefe0e911dc25d79ffb061471435fde52d063a3a50abe42d6de2599eae565e",
-    "docs/README.md": "f91011e55509152a63f677bc9e04eda2f34f1fc4eab19a170daad98d90224fce",
+    "docs/README.en.md": "b72cb693215122e35ea3ba92746da47ca825bc06fa31da03d9ba1a61ece307dd",
+    "docs/README.md": "432ba8ca555f188d7ef4a7773cad38837b7202a2692daf9313daa2c36da8fe17",
     "docs/RELEASE.en.md": "0dd466980c0d032693611eff2e74c70863d8d2bce34e3ec0840106f832da53f7",
     "docs/RELEASE.md": "687d42c68936adfcfc783be3aac2244a61060f7b4ea4022714431f661dc943c5",
     "docs/SATELLITES.en.md": "ae362c64cbef1083f49e468e68141744f940c3221d7525ce399b3823f91ce94b",
@@ -69,10 +71,10 @@
     "docs/SCIENCE_SATELLITE_REFERENCES.md": "77e927da3f41707da6fd16c49de9f401982a8239b92d9bb2ab57ace911db8a72",
     "docs/SEESTAR.en.md": "433a4c8e9547a516f2eaf0293647170117837d8d1ca025e93a99a25c9596f690",
     "docs/SEESTAR.md": "1c87cc246120178cc9c2e84bd7b092ea35e915ff5db943ed6c238d133d866d8d",
-    "docs/TUTORIEL.en.md": "41bd1728bdbe46426045ddc361fe7f2e746c333a0ed85a11a35917acf64441dc",
-    "docs/TUTORIEL.md": "e9e91f0cb2368e05aa89967c0604d4e6237f99f09e03546b13b743eaf2c4875f",
-    "docs/VALIDATION.en.md": "f705627df30e15307b0742409be388f236eef3119e007e0895121e06bb31cc5e",
-    "docs/VALIDATION.md": "34f674790f6b38a687376a0d3faaf39868c5435d7cb05137e8d1ace41967f626",
+    "docs/TUTORIEL.en.md": "dfb735deb66550b4e8ed14d0f38ffe8f09aca726286455665f79f17cef4580aa",
+    "docs/TUTORIEL.md": "a309d8eb556c646007d2defb9116db78234fd388e38c16b07baa42e47ae36dfd",
+    "docs/VALIDATION.en.md": "1580b88200b198b1914bb629715c6529e3d58185f5b80d91919473a2b7ea7f82",
+    "docs/VALIDATION.md": "26fd112e249470ab25b7b7fcdac405c5cb3d59fbf00d9726a5d168575905a5b6",
     "docs/VERSIONNAGE.en.md": "a010da4324c41982d32e66a9df3c3949d87124b49c91bd9ca453e377a5fef652",
     "docs/VERSIONNAGE.md": "8c21a4519b5344de8cbedcfe8167db3ecd476ef86499d07a7c0428b38d6c7ea8",
     "docs/architecture/decisions/0002-selection-multiple.en.md": "6685a21bafcb120964eb1952ef662b0569db178becb5d4a9b570e7b123d55837",
@@ -87,8 +89,10 @@
     "docs/architecture/decisions/0007-service-application-rapport.md": "e604b075f4564c54f8ec550abc0327e4839c33c7c095c60c8cf4800bb8b707d9",
     "docs/architecture/decisions/0008-ecc-f-cache-transactions.en.md": "1f5e32c59db084aa5f3b47724197afed821b61fb5aa4181e4fae6511fa653144",
     "docs/architecture/decisions/0008-ecc-f-cache-transactions.md": "f4ecf32fae5cfeb74a874a65ec21aa914e141bb3ae6ad676ba222f52ab44d763",
-    "docs/dita/README.en.md": "b87d7aedf0919aeddf7c0c68100f547e5554b557048261209382a0705b19aabd",
-    "docs/dita/README.md": "2d09686b4dc72351357029a4740750e342e9691e7c778cdb945c343764615d87",
+    "docs/architecture/decisions/0009-publication-dita.en.md": "0bfd806a0ff12a099176791a44c3a1e95df7191fa516cff8f8b6b160a0d65c38",
+    "docs/architecture/decisions/0009-publication-dita.md": "97826138004464bb7f91f0b780744c02b17ed5d3c61fc923efd973794f485f22",
+    "docs/dita/README.en.md": "95e755c761619ca63dceb9b03b5d017d738d410a02863c69a556a19ad6a26e19",
+    "docs/dita/README.md": "7fddddf2dc8bd1f1bda9687064a456828ecd9c8aadad182c714f97c4c478622d",
     "docs/images/asteroides.svg": "2c6572b68f1f52efe4ebcb0185ff3d8eb5b6918638f6de93e5ac25ef93b9b0d9",
     "docs/images/bayer-flamsteed.svg": "acc13b8fbea7eb9b6627fd60ac093312649499280a4d87d3c02000dfa90f2b4d",
     "docs/images/cache-ecc-f.svg": "cab3d582e60c1d005ea874d06cdb058df320c774e327636fad8b0450bf497a9e",
@@ -96,7 +100,7 @@
     "docs/images/catalogues-mise-a-jour.svg": "c00fb289f92416956bd4e312d0b2df0c5ae9cfe38ee78e73683ffdceb9107214",
     "docs/images/cometes-sources.svg": "f074fcba5dc5aeaca1f4754f3e110a8b8808cdb94e2c4ad288285e4e82597f71",
     "docs/images/documentation-bilingue.svg": "6e8c04b34b3dd58f9028f11bdf1ba50a5e05ba47bad85ad64df33a1d61648a2b",
-    "docs/images/ecc-g-application.svg": "2ccfe7d6dfd59c4df75816409cde16540c16b1278fad0b1eace258c97f603d84",
+    "docs/images/ecc-g-application.svg": "09c1b8c916a2a282d454a7acc0ea51756cb07ea3432c579df90ebb2284283bb3",
     "docs/images/ecc-h-reference.svg": "9eb22b5ae4302b6bc612927f29aeef5a8994723896f6556e39ab76157c58b282",
     "docs/images/environnement-ecc-d.svg": "aff398be8243042ec5f404892850eafb9b809fde90a4d43995048152ccf9d48d",
     "docs/images/exports-proteges-ecc-a.svg": "c067458c44f48a87384cdb74387e543218a1c5ab79dbbc7c95e5da984d777a8f",
@@ -108,20 +112,20 @@
     "docs/images/plafond-hauteur.svg": "2d406fca7cc3566b43b197742ffedd192184119fdc5ef9420961a05fcf3a2064",
     "docs/images/pratiques-ecc-i.svg": "57b3ca9fd1b7942e29604db20d76c99bb4f44854196fdf4694dfba32bc86b9c7",
     "docs/images/premiers-pas.svg": "802bca111d5fac23807a2d084f9c08f788e2e89125674232a97ac61eed7ea0e2",
+    "docs/images/publication-dita.svg": "20f4421508a4e60cb6003a4554e6147bfe64d7d2d0e5167171a357a45cffc7c7",
     "docs/images/qualite-ecc-e.svg": "5bf1bf46a1d274c62c154adf5b317fc9725375186e5ee1306a6c188ab8e43747",
     "docs/images/satellite-position.svg": "a3f4a3c5f1e8c68859c7257e87481141aec4efaa2026ea9af8b57bb1fdc7f22c",
     "docs/images/satellites-identites.svg": "4cddc67a07128f9217857729c13498b2c7eba94929b7e8cddb4ca7bd59aad801",
     "docs/images/seestar-lecture-seule.svg": "84a7cd756b17ed8a6b136a2988070c571d11eb3d1ffe936202cdb9b6d04708b7",
     "docs/images/validation-locale.svg": "4b892461bc7263e46aad8ac6bf935f4098613ff83649b0f86d49fd7beb51fac8",
     "docs/images/versionnage.svg": "0efeaef621eaaa544cfa3e7cb6ae7ce3fa67b19dd9ef8d10bdbb03d84d8f7b43",
-    "docs/latex/README.en.md": "924a585cb078dd60e124d1c94312682754e0b5c8825ab4621cb1a1eaaf08f03c",
-    "docs/latex/README.md": "dc3fc437c59d1e896641a485eea48fb2575311687f98c0d1f47945ba0eda945a",
-    "docs/man/README.en.md": "a24ac61cf97de6d5aa45e6953e46899024c84abe7a031daa901e10559cb180ff",
-    "docs/man/README.md": "2096af1d6c73fef31789cb62ba02b0233c2459196877af168a7b49ad86e1405a",
+    "docs/man/README.en.md": "781fdfa4a40932e86aa43468cece178e5a5fc01fdab6e3f8165bb9eb73ab0181",
+    "docs/man/README.md": "ca4c0d855ec8aac4bc2e2766fd8ee5c4311c597402148e9b71aa89f20837d364",
+    "docs/publication/validation.json": "f8c4a4a9c8f7c361d5f29570a41c9aab688a2eeb0b34f6fb5050972b81737ff0",
     "docs/redaction/MIGRATION.en.md": "90b47cab5cbfa40b37ebc96b4fc1395c016662157e88939c1832652f3ba3d6a0",
     "docs/redaction/MIGRATION.md": "1ed6e56ab393a8a9be93a26c457e7a647f3215ca6b6de212d9687004259e57ed",
-    "docs/redaction/README.en.md": "487cbb94baec699d4e0ed1e4ad8e7c95e3bd1ee3524acc67ec22ea9e8f3bd0d6",
-    "docs/redaction/README.md": "a114dbe85df0d23a8f9ea76b6d9fe9e47a8534adb207a1068301f0acf75e9256",
+    "docs/redaction/README.en.md": "7ad236c99141d7d44edcde026dd6f70217df684b8f1a849557cc1224f8e282a3",
+    "docs/redaction/README.md": "fc155e9a04f94e9a394f2ceddff6364567d5dfbfd6a68a7e81a415f10ab5d6e4",
     "requirements/README.en.md": "d2bf73dea0f5cb0f56b4f43036668b4bdf15df64f37bb2b5cc39bfdf322721e7",
     "requirements/README.md": "97a3ca9588bc3e68c4097405d42a740b25e297f215b66623d2af8152cbd57471",
     "src/gnu_astrolist/data/ASTEROID_SOURCE.md": "1a89a33db17d6cb61db71ac76275f2893265dd7ea5dad6698c62b252a988e6cc",
@@ -162,10 +166,10 @@
   "topics": [
     {
       "source": "README.md",
-      "source_sha256": "939fcb3351340e1e4e06f3f18bd5b7c71258759d8d60d9be56c1288a576d7e08",
+      "source_sha256": "5f97fb96399033f311e8f1d85999e5df5d96ff55d531383b699349a317ab3727",
       "topic": "fr/README.dita",
       "topic_id": "topic-fr-readme",
-      "topic_sha256": "8112dd03fe785ef167afe009c66c7268001929a8729bd5543decaa91123c2a4e"
+      "topic_sha256": "07ca23edcc27e725e2880a17ff7a9a730666207a617fa2283b1752a0a249b82d"
     },
     {
       "source": "INSTALL.md",
@@ -176,10 +180,10 @@
     },
     {
       "source": "docs/TUTORIEL.md",
-      "source_sha256": "e9e91f0cb2368e05aa89967c0604d4e6237f99f09e03546b13b743eaf2c4875f",
+      "source_sha256": "a309d8eb556c646007d2defb9116db78234fd388e38c16b07baa42e47ae36dfd",
       "topic": "fr/TUTORIEL.dita",
       "topic_id": "topic-fr-tutoriel",
-      "topic_sha256": "79a840b079a3efd055c3084a57eb68307577adfb402d22cc6fb1590e7466b02a"
+      "topic_sha256": "65c75fb4b3c30ed059befdfcf4e4314a051c8a62c0235798a7e7bedf55574ec8"
     },
     {
       "source": "docs/PARAMETRES.md",
@@ -246,10 +250,10 @@
     },
     {
       "source": "docs/ARCHITECTURE.md",
-      "source_sha256": "830894ccffafa3adf5c42a13b89312329658f20a01b526f498ddfbc2bdf07c8a",
+      "source_sha256": "7fb35a2746e757cbb1a708369ee00c40651c2c6eb3d24caa679fe6e189e3d62e",
       "topic": "fr/ARCHITECTURE.dita",
       "topic_id": "topic-fr-architecture",
-      "topic_sha256": "ca2a9529e72faf82e6e47652cfd6ef68e9550571f467ff54e7c75ba1d3d73f4e"
+      "topic_sha256": "ac9c94aa4fcb7c211210656f02949b8a86ad95ea193594c4a62fdd3726a661b1"
     },
     {
       "source": "docs/DEPANNAGE.md",
@@ -260,17 +264,17 @@
     },
     {
       "source": "docs/GUIDE_UTILISATEUR.md",
-      "source_sha256": "5a4025aabf450a4b6e52a68f2aa9c0edaa8dfe0c95f9e085a7a5c4873c22340f",
+      "source_sha256": "235cc997f8c2d6ed61a0e4365663269ff3a15289298cceb5430f1d89b951cd1f",
       "topic": "fr/GUIDE_UTILISATEUR.dita",
       "topic_id": "topic-fr-guide_utilisateur",
-      "topic_sha256": "237c2fc013b0c0588942f1725f3131b1a53c99d08ce4ca43fd98b41d9493af1d"
+      "topic_sha256": "b049c17a545894d52632470cf16db329e5f8f72dff97a6779624a649ee324ba2"
     },
     {
       "source": "README.en.md",
-      "source_sha256": "5656db82247d21294c1dd77cdc529b0c621c17ae54574e5aefd2ba390aa998c6",
+      "source_sha256": "f4abf112aab7ee2c997e8a2fcb830b6c0d3b2cff4e662ed1c8185a6be3dd7b52",
       "topic": "en/README.dita",
       "topic_id": "topic-en-readme",
-      "topic_sha256": "d8ebcbdb855772343afcecc1b6b2e2dec4b82821e6996ad8d0f21393ba384ffd"
+      "topic_sha256": "487bf3fa4fa4f9547736058620b27a1c8a58c67111c3c8a2944f395cfcd9fc93"
     },
     {
       "source": "INSTALL.en.md",
@@ -281,10 +285,10 @@
     },
     {
       "source": "docs/TUTORIEL.en.md",
-      "source_sha256": "41bd1728bdbe46426045ddc361fe7f2e746c333a0ed85a11a35917acf64441dc",
+      "source_sha256": "dfb735deb66550b4e8ed14d0f38ffe8f09aca726286455665f79f17cef4580aa",
       "topic": "en/TUTORIEL.dita",
       "topic_id": "topic-en-tutoriel",
-      "topic_sha256": "09747b0b1aaee345ae8c9afd6ddcaf2cab547ef585759b828ecc12d2d6ffd981"
+      "topic_sha256": "3d8d4385de1fefc92d6c080fea52390dfe8765d9ee660e9ea864dca2ced73c86"
     },
     {
       "source": "docs/PARAMETRES.en.md",
@@ -351,10 +355,10 @@
     },
     {
       "source": "docs/ARCHITECTURE.en.md",
-      "source_sha256": "e2a874a12819063ccba976af85157c6dcf0648c3ce7804bba78e46dea795674a",
+      "source_sha256": "522c1abd78c81fb5c80d092b32c9f07c3d9d7384a1cc47ce7c74951fd9456790",
       "topic": "en/ARCHITECTURE.dita",
       "topic_id": "topic-en-architecture",
-      "topic_sha256": "2cb0f3b7201fdae342af22e108089e7733cb896e2a4150e776f0d9d813c12206"
+      "topic_sha256": "97488ff9000dc2c125f1fefe3c3a8fcd71b68dda1286db7b1395f3fa439f293b"
     },
     {
       "source": "docs/DEPANNAGE.en.md",
@@ -365,10 +369,10 @@
     },
     {
       "source": "docs/GUIDE_UTILISATEUR.en.md",
-      "source_sha256": "e0b06671c608362218c4cea96161cbbd7067cf11492bc0692daf6b2599593966",
+      "source_sha256": "072c90d4fad173c8629859373b63e469440bde0d66f898ff6790a07c4436383d",
       "topic": "en/GUIDE_UTILISATEUR.dita",
       "topic_id": "topic-en-guide_utilisateur",
-      "topic_sha256": "44d5d3ec62156583714a3845c1653f218c736d523dbc1f59d680a20671f57d25"
+      "topic_sha256": "914c8b5c3d4bfd12c9038e12bcb8a0fa183d70753e341180afff8b81a0f768e1"
     }
   ]
 }

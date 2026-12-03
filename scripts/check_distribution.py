@@ -88,11 +88,20 @@ def main() -> None:
                              'scripts/build_dita_manual.py', 'scripts/build_man_pages.py',
                              'scripts/check_documentation.py',
                              'docs/GUIDE_UTILISATEUR.md', 'docs/GUIDE_UTILISATEUR.en.md',
-                             'docs/latex/manuel-fr.tex', 'docs/latex/manuel-en.tex',
-                             'docs/latex/manifest.json', 'docs/latex/assets/sources.json',
-                             'docs/latex/assets/documentation-bilingue.png',
+                             'docs/PUBLICATION.md', 'docs/PUBLICATION.en.md',
+                             'docs/publication/manual-fr.ditamap',
+                             'docs/publication/manual-en.ditamap',
+                             'docs/publication/fr/NOTICE.dita',
+                             'docs/publication/en/NOTICE.dita',
+                             'docs/publication/pdf/catalog.xml',
+                             'docs/publication/pdf/fo/attrs/custom.xsl',
+                             'docs/publication/html5/manual.css',
+                             'docs/publication/tools.example.json',
                              'docs/man/manual-fr.ditamap', 'docs/man/manual-en.ditamap',
-                             'scripts/build_manual_tex.py', 'scripts/build_manual_images.cjs'):
+                             'scripts/publish_manual.py', 'scripts/manual_sources.py',
+                             'scripts/build_publication_maps.py', 'scripts/build_manual_info.py',
+                             'scripts/check_manual_outputs.py', 'scripts/validate_manual_grammar.py',
+                             'scripts/run_texi2any_wsl.py'):
                 assert any(k.endswith('/' + resource) for k in files), (path, resource)
             assert any(k.endswith('/tests/data/asteroid_horizons.json') for k in files), path
             assert any(k.endswith('/tests/data/comet_horizons.json') for k in files), path

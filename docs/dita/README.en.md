@@ -4,11 +4,17 @@
 
 ## Purpose of this export
 
-French and English Markdown files remain the canonical sources.
+French and English Markdown files remain canonical sources for the 30 general topics.
 The script produces a structured XML manual using DITA 1.3 Base Edition.
 One generic `topic` corresponds to each source document.
-One `map` assembles the topics for each language.
+One general `map` assembles the 15 topics for each language.
 Do not correct generated files by hand.
+
+The four command topics under `docs/man` are DITA sources edited directly.
+The two `docs/publication/{fr,en}/NOTICE.dita` notices are also edited directly.
+They preserve the manual's warnings, rights, and useful references.
+Publication maps assemble this content without copying its text.
+They assemble 18 topics per language: 15 general topics, two commands, and one notice.
 
 ## Prepare the environment
 
@@ -93,12 +99,40 @@ Sources remain intact; no real Seestar storage is used.
 The internal XML check does not validate the official grammar.
 Grammar validation uses local OASIS RELAX NG schemas without network access.
 Its scope includes 30 general topics and their two maps.
-The four command topics and two maps produced separately bring this total to 38 XML files.
-Results are recorded in the [validation record dated 3 December 2026](validation.json).
+The four command topics and two separately produced maps brought this historical total to 38 XML files.
+Those historical results are recorded in the [validation record dated 3 December 2026](validation.json).
 This record is the evidence for the files checked and results obtained.
+The current scope contains 42 XML files: 30 general topics, four commands, two notices, and six maps.
+The two publication maps and their notices add four files to the historical scope.
+Final evidence for the new publication will be recorded in `docs/publication/validation.json` after checking.
+The historical record does not automatically validate these additions or the four published formats.
 It is not a declaration of overall project conformance.
 The lxml DTD attempt reached its entity amplification limit in the complex grammar.
 This validator refusal is neither successful DTD validation nor a demonstrated XML defect.
 Declarations target `basetopic.dtd` and `basemap.dtd` with their DITA 1.3 Base public identifiers.
 See [the DITA policy and its limits](../redaction/DITA.en.md).
 Well-formed XML proves neither complete conformance, accessibility, nor a successful beginner trial.
+
+## Publish four formats from the same topics
+
+The [publication procedure](../PUBLICATION.en.md) describes local tools and their limitations.
+PDF uses PDF2 and Apache FOP; HTML5 uses DITA Open Toolkit.
+Command DITA also produces man pages; Texinfo is an intermediate for GNU Info.
+The current pipeline does not use LaTeX.
+
+After rebuilding general Markdown, assemble the maps:
+
+```powershell
+python scripts/manual_sources.py
+```
+
+With tools configured, publish into a new directory:
+
+```powershell
+python scripts/publish_manual.py --output local/manual-publication
+```
+
+Expected result: all four formats are present for each selected language.
+An expected result is not evidence of successful generation or rendering.
+Publication reads DITA sources; it neither regenerates nor modifies Markdown.
+Outputs and temporary files stay under `local/`, never on Seestar storage.

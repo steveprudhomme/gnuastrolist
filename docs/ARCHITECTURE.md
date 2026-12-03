@@ -121,3 +121,17 @@ ALTMAX ajoute seulement une limite au champ partagé : la CLI et le service
 valident les mêmes bornes dans `FieldOfView`. Les moteurs continuent à appeler
 `contains()`; les rendus lisent les bornes effectives, avec une note publique
 commune sur l'inclusion partielle. Aucun nouveau calcul d'orbite ou pilote matériel.
+
+## Publication du manuel dans quatre formats
+
+Chaque carte `docs/publication/manual-{lang}.ditamap` assemble 18 rubriques : 15 générales, deux commandes et une notice.
+Les guides Markdown alimentent les rubriques générales générées; les commandes et notices sont éditées directement en DITA.
+`scripts/publish_manual.py` publie PDF, HTML5, `man` et GNU Info depuis cet assemblage commun, sans LaTeX.
+DITA-OT 4.4.2 utilise PDF2 avec Apache FOP 2.11 pour le PDF et HTML5 pour le Web.
+Le rendu interne produit les pages `man`; la conversion Texinfo et GNU Texinfo 7.1 produisent Info.
+La sortie exige un nouveau dossier sous `local/`; les outils utilisent des instantanés pour préserver les entrées.
+Une publication incomplète renvoie un code non nul, sans installation automatique ni accès USB.
+L'ancien nom `build_manual_tex.py` reste un relais, soumis à vérification du PDF.
+Les rapports astronomiques ReportLab restent distincts et le numéro courant reste `0.11.0`.
+Voir la [décision 0009](architecture/decisions/0009-publication-dita.md) et le [guide de publication](PUBLICATION.md).
+La [charte bilingue](redaction/README.md) reste obligatoire; les preuves finales sont consignées séparément.

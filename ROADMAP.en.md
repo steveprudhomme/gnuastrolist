@@ -8,23 +8,53 @@ Owner's request: publish both languages from the same DITA topics as PDF, HTML5,
 man pages, and GNU Info. Local portable tools are authorised.
 Record this plan in a commit before implementation.
 
-- [ ] DOC-PUB.1 — Compare the previous LaTeX manual with DITA topics and preserve
+- [x] DOC-PUB.1 — Compare the previous LaTeX manual with DITA topics and preserve
       useful procedures, examples, tables, illustrations, descriptions, and references.
-- [ ] DOC-PUB.2 — Create one publication map per language and one build command.
+- [x] DOC-PUB.2 — Create one publication map per language and one build command.
       Use DITA Open Toolkit PDF2 with Apache FOP and HTML5, without LaTeX.
-- [ ] DOC-PUB.3 — Reuse command topics for roff and generate Texinfo, then GNU Info,
+- [x] DOC-PUB.3 — Reuse command topics for roff and generate Texinfo, then GNU Info,
       preserving Top, menus, hierarchy, cross-references, and image descriptions.
-- [ ] DOC-PUB.4 — Test output refusals, generator failures, and topic changes.
+- [x] DOC-PUB.4 — Test output refusals, generator failures, and topic changes.
       Incomplete publication must fail explicitly.
-- [ ] DOC-PUB.5 — Generate in a fresh directory; check XML and the DITA grammar
+- [x] DOC-PUB.5 — Generate in a fresh directory; check XML and the DITA grammar
       separately, open PDF/HTML/man/Info, and record checks for each language.
-- [ ] DOC-PUB.6 — After checking the new PDF, remove only the manual's LaTeX
+- [x] DOC-PUB.6 — After checking the new PDF, remove only the manual's LaTeX
       pipeline. Preserve other uses, if any, and historical validation records.
-- [ ] DOC-PUB.7 — Update contribution, publication, instructions, Markdown, CI,
+- [x] DOC-PUB.7 — Update contribution, publication, instructions, Markdown, CI,
       and the illustrated age-10 tutorial. Run pytest, Ruff, and applicable checks; commit locally.
 
 Keep tools in `local/`, without system changes or remote publication.
 Seestar archives remain read-only sources and are not used here.
+
+## DOC-PUB — DITA publication without LaTeX, 3 December 2026
+
+Plan recorded before code: `ba4f2ba`. The 18 topics in each language feed all four formats.
+Notices retain scientific limits, rights, and the font licence.
+The previous LaTeX chapters contained no independent editorial content to transfer.
+The manual's LaTeX engine and files are removed; the previous command name remains a forwarding entry point.
+Astronomical reports and calculations remain unchanged. No real Seestar storage is used.
+
+### Application and publication tests
+
+Python 3.11.9 and 3.13.6: 909 tests passed, 12 skipped, and 15 warnings per environment.
+Coverage: 90.51%; global and critical floors pass.
+After the final HTML styles, all 45 targeted tests pass in each environment, with one skipped.
+Ruff, typing of the two configured modules, links, and the targeted secret check pass.
+
+### Generated documents and readers
+
+All 42 XML files pass the official DITA 1.3 Base RELAX NG grammars.
+PDF2/FOP produces 82 French pages and 78 English pages.
+Pages, accents, bookmarks, internal links, and 26 distinct illustrations per language are checked.
+Local links are checked in all 19 HTML pages for each language.
+The sampled paths work offline, with keyboard navigation and a 390-pixel screen width.
+GNU Info opens Top, a menu entry, and a cross-reference in each language.
+The four man pages open with man-db without warnings.
+Results, files, and hashes are in the [versioned report](docs/publication/validation.json).
+
+Beginner trials, complete accessibility audits, and formal ISO review remain open.
+External supplementary links are not followed during the offline HTML trial.
+No push, PR, GitHub setting change, or external scientific validation is performed.
 
 ## Bilingual and accessible writing rules — DOC-R
 

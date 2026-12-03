@@ -89,3 +89,31 @@ Identifier les exemples synthétiques; ne pas fabriquer de captures.
 Vérifier les deux langues avec les mêmes exemples, unités et résultats attendus.
 Consigner les essais débutants et contrôles d'accessibilité manquants.
 Ne pas annoncer de conformité non vérifiée.
+
+## Reconstruire la publication du manuel
+
+Suivre le [guide de publication](docs/PUBLICATION.md) pour PDF, HTML5, pages man et GNU Info.
+La chaîne utilise DITA-OT PDF2/FOP et HTML5, puis Texinfo pour GNU Info, sans LaTeX.
+Java 17 ou plus récent est requis pour cette chaîne DITA-OT.
+Les rubriques DITA canoniques des commandes alimentent aussi les pages man.
+
+Si un guide Markdown change :
+
+1. Mettre à jour ses versions française et anglaise.
+2. Exécuter `python scripts/build_dita_manual.py`.
+3. Exécuter `python scripts/build_publication_maps.py`.
+4. Exécuter `python scripts/publish_manual.py --check-sources`.
+
+Le dernier contrôle ne nécessite pas les outils de rendu. Il convient à la CI, sans prouver une publication réussie.
+Pour les rendus, configurer les outils portables avec `docs/publication/tools.example.json` et `local/manual-tools.json`.
+La commande commune est :
+
+```powershell
+python scripts/publish_manual.py --output local/manual-publication --tools local/manual-tools.json
+```
+
+Les deux langues sont sélectionnées par défaut. `--language fr` ou `--language en` limite la publication à une langue.
+Le script ne télécharge ni n'installe d'outil. Garder outils et sorties dans le projet local, hors des supports Seestar.
+Ne pas modifier directement les sorties générées.
+Consigner les versions d'outils, les fichiers inspectés et les limites par langue et format.
+Les anciennes preuves LaTeX restent historiques. Elles ne prouvent pas la réussite de la nouvelle chaîne.

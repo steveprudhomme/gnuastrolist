@@ -55,8 +55,16 @@ If a criterion does not apply, explain why. Do not mark it as passed.
 - [ ] DITA exports match their canonical sources.
 - [ ] The man pages are reconstructed from their DITA sources.
 - [ ] Man options and examples match the current commands.
-- [ ] LaTeX sources match the same DITA topics.
-- [ ] PDFs have been compiled and inspected, with limits recorded.
+- [ ] Publication maps assemble general guides and commands in both languages.
+- [ ] Local tool paths and versions are recorded, without automatic installation.
+- [ ] `python scripts/publish_manual.py --check-sources` is checked separately from actual rendering.
+- [ ] PDF2/FOP PDFs have been generated and inspected, with limits recorded.
+- [ ] HTML5 outputs have checked links, navigation, and image alternatives.
+- [ ] GNU Info outputs have a checked Top node, menus, hierarchy, and cross-references.
+- [ ] Text descriptions of images remain usable in man and Info.
+- [ ] All four formats preserve commands, examples, tables, and limits from the same sources.
+- [ ] Each record identifies the language, format, tools, date, and checks actually performed.
+- [ ] Earlier validations are not presented as evidence for the new workflow without LaTeX.
 - [ ] OASIS grammar validation is kept separate from basic XML checking.
 
 A topic change requires reconstruction of the affected formats.

@@ -2,7 +2,7 @@ include LICENSE *.md .editorconfig .gitattributes
 include versioning.toml
 recursive-include changes *.toml *.md
 recursive-include .github *.yml *.md
-recursive-include docs *.md *.svg *.png *.json *.dita *.ditamap *.1 *.tex
+recursive-include docs *.md *.svg *.png *.json *.dita *.ditamap *.1 *.xsl *.xml *.css *.info *.texi
 recursive-include scripts *.py *.cjs
 recursive-include requirements *.txt *.md
 recursive-include tests *.py *.json *.txt

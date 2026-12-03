@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" role="img" aria-labelledby="title description">
+  <title id="title">Publication du manuel DITA / Publishing the DITA manual</title>
+  <desc id="description">Schéma synthétique, pas une capture. Les sources DITA françaises et anglaises deviennent PDF par PDF2 et Apache FOP, HTML5 par DITA Open Toolkit, pages man par transformation et GNU Info par Texinfo. Tous les fichiers vont dans un dossier neuf sur l’ordinateur, jamais sur le disque des photos. Synthetic diagram, not a screenshot. French and English DITA sources become PDF through PDF2 and Apache FOP, HTML5 through DITA Open Toolkit, man pages through transformation, and GNU Info through Texinfo. All files go into a new folder on the computer, never the photo disk.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#25475d"/></marker>
+  </defs>
+  <rect width="1120" height="620" rx="18" fill="#f4f7fa"/>
+  <g font-family="Arial, sans-serif" fill="#183347">
+    <text x="35" y="43" font-size="27" font-weight="bold">Un manuel, quatre formats / One manual, four formats</text>
+    <text x="35" y="76" font-size="20">Schéma synthétique / Synthetic diagram</text>
+    <rect x="30" y="213" width="260" height="135" rx="14" fill="#dcebf5" stroke="#25475d" stroke-width="2"/>
+    <text x="160" y="252" text-anchor="middle" font-size="25" font-weight="bold">Sources DITA</text>
+    <text x="160" y="282" text-anchor="middle" font-size="21">DITA sources</text>
+    <text x="160" y="317" text-anchor="middle" font-size="20">Français / English</text>
+    <g fill="none" stroke="#25475d" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M290 255H325V154H360"/>
+      <path d="M290 272H335V256H360"/>
+      <path d="M290 291H335V358H360"/>
+      <path d="M290 310H325V460H360"/>
+      <path d="M720 154H775"/><path d="M720 256H775"/>
+      <path d="M720 358H775"/><path d="M720 460H775"/>
+    </g>
+    <g fill="#fff" stroke="#25475d" stroke-width="2">
+      <rect x="365" y="112" width="355" height="84" rx="12"/>
+      <rect x="365" y="214" width="355" height="84" rx="12"/>
+      <rect x="365" y="316" width="355" height="84" rx="12"/>
+      <rect x="365" y="418" width="355" height="84" rx="12"/>
+    </g>
+    <g text-anchor="middle" font-size="22">
+      <text x="542" y="145">DITA Open Toolkit</text>
+      <text x="542" y="176">PDF2 + Apache FOP</text>
+      <text x="542" y="247">DITA Open Toolkit</text>
+      <text x="542" y="278">HTML5</text>
+      <text x="542" y="349">Transformation</text>
+      <text x="542" y="380">Commandes / Commands</text>
+      <text x="542" y="451">Texinfo</text>
+      <text x="542" y="482">Manuel navigable / Navigation</text>
+    </g>
+    <g fill="#dfefdf" stroke="#25475d" stroke-width="2">
+      <rect x="780" y="112" width="305" height="84" rx="12"/>
+      <rect x="780" y="214" width="305" height="84" rx="12"/>
+      <rect x="780" y="316" width="305" height="84" rx="12"/>
+      <rect x="780" y="418" width="305" height="84" rx="12"/>
+    </g>
+    <g text-anchor="middle" font-size="23">
+      <text x="932" y="146" font-weight="bold">PDF</text>
+      <text x="932" y="177">Lecteur PDF / PDF reader</text>
+      <text x="932" y="248" font-weight="bold">HTML5</text>
+      <text x="932" y="279">Navigateur / Browser</text>
+      <text x="932" y="350" font-weight="bold">man</text>
+      <text x="932" y="381">Lecteur man / man reader</text>
+      <text x="932" y="452" font-weight="bold">GNU Info</text>
+      <text x="932" y="483">Lecteur Info / Info reader</text>
+    </g>
+    <text x="35" y="552" font-size="22" font-weight="bold">Dossier neuf sur l’ordinateur / New folder on the computer</text>
+    <text x="35" y="586" font-size="21">Jamais sur le disque des photos / Never on the photo disk</text>
+  </g>
+</svg>

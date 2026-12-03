@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
 <title id="title">ECC-G : du choix de l’observation au rapport</title>
 <desc id="desc">Schéma synthétique. La CLI vérifie les paramètres et orchestre les actualisations. Le service appelle les modules métier puis produit un objet de rapport partagé. Les rendus texte et PDF utilisent les formats communs. Le contexte IERS est restauré à la sortie.</desc>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#245c75"/></marker></defs>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#245c75"/></marker></defs>
 <rect width="1000" height="430" fill="#f5f8fb"/>
 <g font-family="sans-serif" fill="#18344a" text-anchor="middle">
 <text x="500" y="35" font-size="22" font-weight="bold">ECC-G — schéma synthétique des responsabilités</text>

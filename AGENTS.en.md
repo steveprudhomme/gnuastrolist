@@ -47,4 +47,13 @@ Distinguish well-formed XML, official grammar validation, and editorial review.
 Do not claim that DITA validation proves WCAG or ISO compliance.
 
 Keep the main README short and progressive. Follow [the README rules](docs/redaction/README_FORMAT.en.md).
-Preserve detailed reference content in the manual. Generate man and PDF outputs from their DITA sources.
+Preserve detailed reference content in the manual.
+Apply the [four-format publication workflow](docs/PUBLICATION.en.md) from the same DITA topics.
+Produce PDF with DITA-OT PDF2/FOP, HTML5, man pages, and GNU Info, without LaTeX.
+Keep Markdown guides and command DITA topics as their designated canonical sources.
+Rebuild general topics and publication maps after guide changes.
+Do not edit generated outputs directly or copy their text between formats.
+Use `python scripts/publish_manual.py --check-sources` for CI checking without rendering tools.
+Distinguish this check from actual generation and record evidence for each language and format.
+The workflow neither downloads nor installs tools automatically.
+Explicit authorisation can permit portable preparation in `local/`; it does not authorise system changes.

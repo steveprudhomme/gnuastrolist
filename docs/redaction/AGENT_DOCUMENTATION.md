@@ -38,9 +38,15 @@ Vérifier les identifiants, les liens, les alternatives aux images et les deux p
 Séparer XML bien formé, validation par grammaire officielle et revue éditoriale.
 Une validation DITA ne prouve pas la conformité WCAG ou ISO.
 
-Générer les pages `man` depuis leurs sources DITA.
-Générer le LaTeX et les PDF depuis les mêmes rubriques documentaires.
-Ne pas recopier manuellement le texte entre ces formats.
+Suivre la [publication PDF, HTML5, man et GNU Info](../PUBLICATION.md).
+PDF2/FOP et HTML5 utilisent DITA-OT avec Java 17 ou plus récent.
+GNU Info utilise Texinfo et `texi2any --info`, sans LaTeX.
+Conserver les rubriques de commandes DITA comme sources canoniques des pages `man`.
+Après modification des guides, reconstruire les rubriques générales, puis les cartes de publication.
+Ne pas recopier manuellement le texte entre formats ni modifier les sorties générées.
+Le contrôle `--check-sources` ne nécessite aucun outil de rendu et ne prouve pas une génération réussie.
+Consigner séparément les résultats PDF, HTML5, man et Info pour chaque langue.
+Conserver les anciennes validations avec leur date et leur portée historiques.
 Pour le README principal, suivre [la présentation graduée](README_FORMAT.md).
 Conserver la référence détaillée dans le manuel et vérifier les liens après déplacement.
 

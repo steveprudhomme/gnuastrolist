@@ -55,8 +55,16 @@ Si un critère ne s'applique pas, expliquer pourquoi. Ne pas le marquer « réus
 - [ ] Les exports DITA correspondent aux sources canoniques.
 - [ ] Les pages `man` sont reconstruites depuis leurs sources DITA.
 - [ ] Les options et exemples `man` correspondent aux commandes actuelles.
-- [ ] Les sources LaTeX correspondent aux mêmes rubriques DITA.
-- [ ] Les PDF ont été compilés et inspectés, avec leurs limites consignées.
+- [ ] Les cartes de publication assemblent guides généraux et commandes dans les deux langues.
+- [ ] Les chemins d’outils locaux et leurs versions sont consignés, sans installation automatique.
+- [ ] `python scripts/publish_manual.py --check-sources` est vérifié séparément des rendus réels.
+- [ ] Les PDF PDF2/FOP ont été générés et inspectés, avec leurs limites consignées.
+- [ ] Les sorties HTML5 ont des liens, une navigation et des alternatives aux images vérifiés.
+- [ ] Les sorties GNU Info ont un nœud Top, des menus, une hiérarchie et des renvois vérifiés.
+- [ ] Les descriptions textuelles des images restent utilisables dans man et Info.
+- [ ] Les quatre formats préservent commandes, exemples, tableaux et limites des mêmes sources.
+- [ ] Chaque preuve identifie la langue, le format, les outils, la date et les contrôles réellement effectués.
+- [ ] Les anciennes validations ne sont pas présentées comme preuves de la nouvelle chaîne sans LaTeX.
 - [ ] La validation par grammaire OASIS est distinguée du simple contrôle XML.
 
 Une modification des rubriques exige une nouvelle reconstruction des formats concernés.

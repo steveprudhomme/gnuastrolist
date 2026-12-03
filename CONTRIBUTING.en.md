@@ -83,3 +83,31 @@ Identify synthetic examples; do not fabricate screenshots.
 Check both languages with the same examples, units, and expected results.
 Record missing beginner trials and accessibility checks.
 Do not claim unverified conformance.
+
+## Rebuild the manual publication
+
+Follow the [publication guide](docs/PUBLICATION.en.md) for PDF, HTML5, man pages, and GNU Info.
+The workflow uses DITA-OT PDF2/FOP and HTML5, then Texinfo for GNU Info, without LaTeX.
+Java 17 or newer is required for this DITA-OT workflow.
+Canonical command DITA topics also feed the man pages.
+
+If a Markdown guide changes:
+
+1. Update its French and English versions.
+2. Run `python scripts/build_dita_manual.py`.
+3. Run `python scripts/build_publication_maps.py`.
+4. Run `python scripts/publish_manual.py --check-sources`.
+
+The last check needs no rendering tools. It is suitable for CI without proving successful publication.
+For rendering, configure portable tools using `docs/publication/tools.example.json` and `local/manual-tools.json`.
+The common command is:
+
+```powershell
+python scripts/publish_manual.py --output local/manual-publication --tools local/manual-tools.json
+```
+
+Both languages are selected by default. `--language fr` or `--language en` restricts publication to one language.
+The script neither downloads nor installs tools. Keep tools and outputs in the local project, outside Seestar storage.
+Do not edit generated outputs directly.
+Record tool versions, inspected files, and limits for each language and format.
+Earlier LaTeX evidence remains historical. It does not prove success of the new workflow.

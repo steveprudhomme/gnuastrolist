@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA 1.3 Base Topic//EN" "basetopic.dtd">
-<topic id="topic-fr-architecture" xml:lang="fr-CA"><title>Architecture</title><prolog><metadata><othermeta name="source" content="docs/ARCHITECTURE.md" /><othermeta name="source-sha256" content="830894ccffafa3adf5c42a13b89312329658f20a01b526f498ddfbc2bdf07c8a" /></metadata></prolog><body><p><xref href="../en/ARCHITECTURE.dita#topic-en-architecture" format="dita">English version</xref></p><p>Architecture décrit la répartition des responsabilités du programme.
+<topic id="topic-fr-architecture" xml:lang="fr-CA"><title>Architecture</title><prolog><metadata><othermeta name="source" content="docs/ARCHITECTURE.md" /><othermeta name="source-sha256" content="7fb35a2746e757cbb1a708369ee00c40651c2c6eb3d24caa679fe6e189e3d62e" /></metadata></prolog><body><p><xref href="../en/ARCHITECTURE.dita#topic-en-architecture" format="dita">English version</xref></p><p>Architecture décrit la répartition des responsabilités du programme.
 CLI désigne l’interface en ligne de commande. La magnitude mesure la luminosité; V désigne la bande photométrique visuelle.
 IERS fournit les données d’orientation terrestre. UTC est la référence temporelle commune utilisée en interne.
 Une grille temporelle est une suite d’instants de calcul. Une empreinte est un identifiant calculé du contenu d’un fichier.
@@ -82,4 +82,14 @@ arrêt sur statut non 200) s'appliquent avant publication dans le cache protég�
 La <xref href="../../architecture/decisions/0005-satellites-registres.md" format="markdown" scope="local">décision 0005</xref> décrit les limites.</p><p>ECC-G : voir <xref href="../../APPLICATION.md" format="markdown" scope="local">APPLICATION.md</xref> et l’<xref href="../../architecture/decisions/0007-service-application-rapport.md" format="markdown" scope="local">ADR 0007</xref>.</p><p>ALTMAX ajoute seulement une limite au champ partagé : la CLI et le service
 valident les mêmes bornes dans <ph outputclass="code">FieldOfView</ph>. Les moteurs continuent à appeler
 <ph outputclass="code">contains()</ph>; les rendus lisent les bornes effectives, avec une note publique
-commune sur l'inclusion partielle. Aucun nouveau calcul d'orbite ou pilote matériel.</p></body></topic>
+commune sur l'inclusion partielle. Aucun nouveau calcul d'orbite ou pilote matériel.</p><section id="s-publication-du-manuel-dans-quatre-formats" outputclass="heading-level-2"><title>Publication du manuel dans quatre formats</title><p>Chaque carte <ph outputclass="code">docs/publication/manual-{lang}.ditamap</ph> assemble 18 rubriques : 15 générales, deux commandes et une notice.
+Les guides Markdown alimentent les rubriques générales générées; les commandes et notices sont éditées directement en DITA.
+<ph outputclass="code">scripts/publish_manual.py</ph> publie PDF, HTML5, <ph outputclass="code">man</ph> et GNU Info depuis cet assemblage commun, sans LaTeX.
+DITA-OT 4.4.2 utilise PDF2 avec Apache FOP 2.11 pour le PDF et HTML5 pour le Web.
+Le rendu interne produit les pages <ph outputclass="code">man</ph>; la conversion Texinfo et GNU Texinfo 7.1 produisent Info.
+La sortie exige un nouveau dossier sous <ph outputclass="code">local/</ph>; les outils utilisent des instantanés pour préserver les entrées.
+Une publication incomplète renvoie un code non nul, sans installation automatique ni accès USB.
+L'ancien nom <ph outputclass="code">build_manual_tex.py</ph> reste un relais, soumis à vérification du PDF.
+Les rapports astronomiques ReportLab restent distincts et le numéro courant reste <ph outputclass="code">0.11.0</ph>.
+Voir la <xref href="../../architecture/decisions/0009-publication-dita.md" format="markdown" scope="local">décision 0009</xref> et le <xref href="../../PUBLICATION.md" format="markdown" scope="local">guide de publication</xref>.
+La <xref href="../../redaction/README.md" format="markdown" scope="local">charte bilingue</xref> reste obligatoire; les preuves finales sont consignées séparément.</p></section></body></topic>

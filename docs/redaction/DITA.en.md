@@ -7,7 +7,8 @@
 DITA means Darwin Information Typing Architecture.
 This OASIS standard structures XML topics and their assembly in maps.
 GNU Astrolist uses DITA 1.3 Base Edition for a bilingual manual export.
-Markdown files remain the canonical editorial sources.
+Markdown files remain canonical editorial sources for the 30 general topics.
+The four command topics and two notices are DITA sources edited directly.
 The export can be rebuilt offline from the locked development environment.
 That environment includes `markdown-it-py`; the generator performs no automatic installation.
 
@@ -15,17 +16,20 @@ That environment includes `markdown-it-py`; the generator performs no automatic 
 
 The project uses only generic `topic` and `map` elements.
 This choice keeps each guide complete without claiming to rewrite it as a specialised procedure.
-The maps group 15 topics per language according to the four Diátaxis needs.
+General maps group 15 topics per language according to the four Diátaxis needs.
 A fifth group gives access to troubleshooting by symptom.
 Groups carry explicit `outputclass` attributes.
 The short README introduces the project in the explanation group.
 The detailed `GUIDE_UTILISATEUR.md` document and its translation join the reference group.
 These attributes create no DITA `task`, `concept`, or `reference` specialisation.
 French uses `xml:lang="fr-CA"`; English uses `xml:lang="en"`.
+Publication maps add two command topics and one notice per language.
+They therefore assemble 18 topics per language without duplicating their text.
+Notices preserve the manual's warnings, rights, and useful references.
 
 ## Traceability and reconstruction
 
-The manifest connects each topic to its Markdown source and SHA-256 hash.
+The general-topic manifest connects each topic to its Markdown source and SHA-256 hash.
 It keeps hashes of referenced local resources and the parser version.
 For UTF-8 `.md`, `.svg`, `.json`, `.py`, `.txt`, and `LICENSE` text, hashes use LF line endings.
 Normalisation does not modify sources; CRLF copies produce the same export.
@@ -55,6 +59,28 @@ The generator documentation specifies these limits.
 A bilingual change must be followed by reconstruction of both languages.
 Plain-language and accessibility rules still apply to the sources.
 
+## Common publication for four formats
+
+The [publication procedure](../PUBLICATION.en.md) describes PDF, HTML5, man pages, and GNU Info.
+DITA Open Toolkit PDF2 and Apache FOP produce PDF, without LaTeX.
+DITA Open Toolkit produces HTML5; roff and Texinfo use the same topics.
+Texinfo is an intermediate for GNU Info, not an independent editorial source.
+
+General guides pass from Markdown to DITA through `scripts/build_dita_manual.py`.
+Commands under `docs/man` and notices under `docs/publication` are edited directly in DITA.
+`scripts/manual_sources.py` assembles maps shared by all four formats.
+The publication command never regenerates Markdown.
+
+With local tools configured, publish into a new directory:
+
+```powershell
+python scripts/publish_manual.py --output local/manual-publication
+```
+
+Expected result: all four formats are produced for the selected languages.
+Keep outputs and temporary files under `local/`, outside Seestar storage and archives.
+This procedure does not authorise service installation or Internet publication.
+
 ## Grammar validation and limits of evidence
 
 DOCTYPE declarations name the official DITA 1.3 Base Topic and Base Map DTDs.
@@ -64,9 +90,13 @@ Its internal XML check verifies XML structure, identifiers, and generated refere
 This check is not equivalent to grammar validation.
 Grammar validation uses the OASIS RELAX NG schemas `basetopic.rng` and `basemap.rng`.
 It covers 30 general topics and two general maps.
-With four command topics and two command maps, the scope contains 38 XML files.
-Evidence is recorded in the [record dated 3 December 2026](../dita/validation.json).
+With four command topics and two command maps, the historical scope contained 38 XML files.
+Historical evidence is recorded in the [record dated 3 December 2026](../dita/validation.json).
 This record identifies checked files and results; it does not declare overall project conformance.
+The current scope contains 42 XML files: 30 general topics, four commands, two notices, and six maps.
+The two publication maps and two notices extend the historical scope.
+The versioned `docs/publication/validation.json` file will provide final evidence after this new pipeline is checked.
+No result still awaiting verification is declared successful here.
 The lxml DTD trial reached the validator's entity amplification limit without establishing an XML defect.
 No successful DTD validation is claimed.
 Successful grammar validation proves neither suitable instructions nor scientific reliability.

@@ -12,7 +12,18 @@
 - To solve a problem, choose the [observed symptom](DEPANNAGE.en.md).
 
 The [DITA 1.3 manual](dita/README.en.md) assembles French and English topics.
-The [PDF manual and its LaTeX sources](latex/README.en.md) use those same topics.
+The [manual publication process](PUBLICATION.en.md) produces PDF, HTML5, man pages, and GNU Info from the same DITA topics.
+PDF uses DITA Open Toolkit PDF2 and Apache FOP, without LaTeX.
+With local tools configured, use a new output directory:
+
+```powershell
+python scripts/publish_manual.py --output local/manual-publication
+```
+
+Publication maps assemble 18 topics per language, including commands and the rights and limitations notice.
+The command never rewrites Markdown sources.
+The expected final evidence will be recorded in `docs/publication/validation.json` after checks.
+Historical checks do not prove full validation of this new pipeline.
 The [writing charter](redaction/README.en.md) applies to all project text.
 The [migration record](redaction/MIGRATION.en.md) separates revisions from checks that remain open.
 

@@ -110,3 +110,17 @@ ALTMAX only adds a limit to the shared field.
 The CLI and service validate the same bounds in `FieldOfView`.
 Engines continue to call `contains()`; renderers read effective bounds, with a common public note about partial inclusion.
 No new orbit calculation or hardware driver is introduced.
+
+## Publish the manual in four formats
+
+Each `docs/publication/manual-{lang}.ditamap` map assembles 18 topics: 15 general topics, two commands, and one notice.
+Markdown guides feed generated general topics; commands and notices are edited directly in DITA.
+`scripts/publish_manual.py` publishes PDF, HTML5, `man`, and GNU Info from this shared assembly without LaTeX.
+DITA-OT 4.4.2 uses PDF2 with Apache FOP 2.11 for PDF and HTML5 for the Web.
+The internal renderer produces `man` pages; Texinfo conversion and GNU Texinfo 7.1 produce Info.
+Output requires a new directory under `local/`; tools use snapshots to preserve inputs.
+Incomplete publication returns a non-zero code, without automatic installation or USB access.
+The former name `build_manual_tex.py` remains a wrapper, subject to PDF verification.
+Astronomical ReportLab reports remain separate and the current version remains `0.11.0`.
+See [decision 0009](architecture/decisions/0009-publication-dita.en.md) and the [publication guide](PUBLICATION.en.md).
+The [bilingual charter](redaction/README.en.md) remains mandatory; final evidence is recorded separately.

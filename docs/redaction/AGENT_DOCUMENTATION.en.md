@@ -38,9 +38,15 @@ Check identifiers, links, image alternatives, and both language paths.
 Separate well-formed XML, official grammar validation, and editorial review.
 DITA validation does not prove WCAG or ISO compliance.
 
-Generate man pages from their DITA sources.
-Generate LaTeX and PDF files from the same documentation topics.
-Do not copy text manually between these formats.
+Follow the [PDF, HTML5, man, and GNU Info publication workflow](../PUBLICATION.en.md).
+PDF2/FOP and HTML5 use DITA-OT with Java 17 or newer.
+GNU Info uses Texinfo and `texi2any --info`, without LaTeX.
+Keep command DITA topics as the canonical sources for man pages.
+After guide changes, rebuild general topics, then publication maps.
+Do not copy text manually between formats or edit generated outputs.
+The `--check-sources` check needs no rendering tools and proves no successful generation.
+Record PDF, HTML5, man, and Info results separately for each language.
+Keep earlier validations with their historical dates and scope.
 For the main README, follow [progressive presentation](README_FORMAT.en.md).
 Keep the complete reference in the manual and check links after moving content.
 

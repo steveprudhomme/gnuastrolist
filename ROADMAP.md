@@ -8,23 +8,53 @@ Demande du propriétaire : publier les deux langues depuis les mêmes rubriques 
 en PDF, HTML5, pages man et GNU Info. Les outils portables locaux sont autorisés.
 Ce plan doit être enregistré dans un commit avant l'implémentation.
 
-- [ ] DOC-PUB.1 — Comparer l'ancien manuel LaTeX aux rubriques DITA et préserver
+- [x] DOC-PUB.1 — Comparer l'ancien manuel LaTeX aux rubriques DITA et préserver
       procédures, exemples, tableaux, illustrations, descriptions et références utiles.
-- [ ] DOC-PUB.2 — Créer une carte de publication par langue et une commande unique.
+- [x] DOC-PUB.2 — Créer une carte de publication par langue et une commande unique.
       Employer PDF2 avec Apache FOP et HTML5 de DITA Open Toolkit, sans LaTeX.
-- [ ] DOC-PUB.3 — Réutiliser les rubriques de commandes pour le roff et générer
+- [x] DOC-PUB.3 — Réutiliser les rubriques de commandes pour le roff et générer
       Texinfo puis GNU Info avec Top, menus, hiérarchie, renvois et descriptions d'images.
-- [ ] DOC-PUB.4 — Tester les refus de sortie, les erreurs de générateur et les
+- [x] DOC-PUB.4 — Tester les refus de sortie, les erreurs de générateur et les
       modifications de rubrique. Une publication incomplète doit échouer explicitement.
-- [ ] DOC-PUB.5 — Générer dans un dossier neuf; vérifier XML et grammaire DITA
+- [x] DOC-PUB.5 — Générer dans un dossier neuf; vérifier XML et grammaire DITA
       séparément, ouvrir PDF/HTML/man/Info et consigner les contrôles par langue.
-- [ ] DOC-PUB.6 — Après vérification du nouveau PDF, retirer uniquement la chaîne
+- [x] DOC-PUB.6 — Après vérification du nouveau PDF, retirer uniquement la chaîne
       LaTeX du manuel. Préserver les autres usages éventuels et les anciens résultats historiques.
-- [ ] DOC-PUB.7 — Actualiser contribution, publication, consignes, MD, CI et tutoriel
+- [x] DOC-PUB.7 — Actualiser contribution, publication, consignes, MD, CI et tutoriel
       illustré dès 10 ans. Exécuter pytest, Ruff et les contrôles applicables; commit local.
 
 Les outils restent dans `local/`, sans modification système ni publication distante.
 Les archives Seestar restent sources en lecture seule et ne sont pas utilisées ici.
+
+## DOC-PUB — Publication DITA sans LaTeX, 3 décembre 2026
+
+Plan enregistré avant code : `ba4f2ba`. Les 18 rubriques de chaque langue alimentent les quatre formats.
+Les notices conservent les limites scientifiques, les droits et la licence des polices.
+Les anciens chapitres LaTeX n'avaient pas de contenu éditorial indépendant à transférer.
+Le moteur et les fichiers LaTeX du manuel sont retirés; l'ancien nom de commande reste un relais.
+Les rapports astronomiques et leurs calculs restent inchangés. Aucun support Seestar réel n'est utilisé.
+
+### Tests applicatifs et de publication
+
+Python 3.11.9 et 3.13.6 : 909 tests réussis, 12 ignorés et 15 avertissements par environnement.
+Couverture : 90,51 %; les planchers globaux et critiques passent.
+Après les derniers styles HTML, les 45 tests ciblés passent dans chaque environnement, avec un ignoré.
+Ruff, le typage des deux modules configurés, les liens et la recherche ciblée de secrets passent.
+
+### Documents générés et lecteurs
+
+Les 42 XML passent les grammaires officielles RELAX NG DITA 1.3 Base.
+PDF2/FOP produit 82 pages françaises et 78 pages anglaises.
+Les pages, accents, signets, liens internes et 26 illustrations distinctes par langue sont contrôlés.
+Les liens locaux des 19 pages HTML de chaque langue sont vérifiés.
+Les parcours essayés fonctionnent hors ligne, au clavier et sur 390 pixels de largeur.
+GNU Info ouvre Top, une entrée de menu et un renvoi dans chaque langue.
+Les quatre pages man s'ouvrent avec man-db sans avertissement.
+Les résultats, fichiers et empreintes sont dans [le bilan versionné](docs/publication/validation.json).
+
+Les essais débutants, les audits complets d'accessibilité et la revue ISO formelle restent ouverts.
+Les liens externes complémentaires ne sont pas suivis pendant l'essai HTML hors ligne.
+Aucun push, PR, réglage GitHub ou validation scientifique externe n'est réalisé.
 
 ## Règles de rédaction bilingue et accessible — DOC-R
 

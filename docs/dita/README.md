@@ -4,11 +4,17 @@
 
 ## Rôle de cet export
 
-Les Markdown français et anglais restent les sources canoniques.
+Les Markdown français et anglais restent les sources canoniques des 30 rubriques générales.
 Le script produit un manuel structuré en XML DITA 1.3 Base Edition.
 Une rubrique générique `topic` correspond à chaque document source.
-Une carte `map` assemble les rubriques de chaque langue.
+Une carte générale `map` assemble les 15 rubriques de chaque langue.
 Les fichiers générés ne doivent pas être corrigés à la main.
+
+Les quatre rubriques de commandes sous `docs/man` sont des sources DITA révisées directement.
+Les deux notices `docs/publication/{fr,en}/NOTICE.dita` sont également révisées directement.
+Elles conservent les avertissements, les droits et les références utiles du manuel.
+Les cartes de publication réunissent ces contenus sans recopier leur texte.
+Elles assemblent 18 rubriques par langue : 15 générales, deux commandes et une notice.
 
 ## Préparer l'environnement
 
@@ -93,12 +99,40 @@ Les sources restent intactes; aucun support Seestar réel n'est utilisé.
 Le contrôle XML interne ne valide pas la grammaire officielle.
 La validation de grammaire utilise les schémas RELAX NG OASIS locaux, sans réseau.
 Son périmètre comprend 30 rubriques générales et leurs deux cartes.
-Les quatre rubriques et deux cartes des commandes, produites séparément, portent ce total à 38 fichiers XML.
-Les résultats sont consignés dans le [relevé de validation du 3 décembre 2026](validation.json).
+Les quatre rubriques et deux cartes des commandes portaient ce total historique à 38 fichiers XML.
+Ces résultats historiques sont consignés dans le [relevé de validation du 3 décembre 2026](validation.json).
 Ce relevé fait foi pour les fichiers contrôlés et les résultats obtenus.
+Le périmètre actuel compte 42 fichiers XML : 30 rubriques générales, quatre commandes, deux notices et six cartes.
+Les deux cartes de publication et leurs notices ajoutent quatre fichiers au périmètre historique.
+La preuve finale de la nouvelle publication sera consignée dans `docs/publication/validation.json` après vérification.
+Le relevé historique ne valide pas automatiquement ces ajouts ni les quatre formats publiés.
 Il ne constitue pas une déclaration de conformité globale du projet.
 La tentative DTD avec lxml a atteint sa limite d'amplification d'entités dans la grammaire complexe.
 Ce refus du validateur n'est pas une validation DTD réussie ni un défaut XML démontré.
 Les déclarations ciblent `basetopic.dtd` et `basemap.dtd` avec leurs identifiants publics DITA 1.3 Base.
 Voir [la politique DITA et ses limites](../redaction/DITA.md).
 Un XML bien formé ne prouve ni conformité complète, ni accessibilité, ni essai débutant réussi.
+
+## Publier les quatre formats depuis les mêmes rubriques
+
+La [procédure de publication](../PUBLICATION.md) décrit les outils locaux et leurs limites.
+Le PDF utilise PDF2 et Apache FOP; HTML5 utilise DITA Open Toolkit.
+Les commandes DITA produisent aussi les pages man; Texinfo sert d'intermédiaire vers GNU Info.
+La chaîne actuelle n'utilise pas LaTeX.
+
+Après reconstruction des Markdown généraux, assembler les cartes :
+
+```powershell
+python scripts/manual_sources.py
+```
+
+Avec les outils configurés, publier dans un dossier neuf :
+
+```powershell
+python scripts/publish_manual.py --output local/manual-publication
+```
+
+Résultat attendu : les quatre formats sont présents pour chaque langue sélectionnée.
+Une attente de résultat ne constitue pas une preuve de génération ou de rendu réussi.
+La publication lit les sources DITA; elle ne régénère ni ne modifie les Markdown.
+Les sorties et fichiers temporaires restent sous `local/`, jamais sur un support Seestar.

@@ -13,6 +13,18 @@ Ce projet suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le
 
 ## [Non publié]
 
+### Modifié — Publication DITA en quatre formats sans LaTeX (DOC-PUB)
+
+- Sources DITA communes pour les sorties PDF2/FOP, HTML5, pages man et GNU Info, en français et en anglais.
+- Cartes assemblant 18 rubriques par langue, dont une notice `NOTICE`, sans recopier le texte entre formats.
+- Ancien `build_manual_tex.py` conservé comme relais de compatibilité; la publication actuelle ne passe plus par LaTeX.
+- Outils portables locaux préparés avec autorisation explicite, sans installation automatique par la commande de publication.
+- Guide de reconstruction et contrôle des sorties, distincts de la validation des 42 documents XML par grammaires officielles.
+- Bilan du 3 décembre 2026 : essais des quatre formats dans les deux langues; PDF, Info et man ouverts pendant ces essais.
+- Preuves de publication et de contrôle XML à distinguer dans le [relevé de validation](docs/publication/validation.json).
+  La génération finale après gel fait l'objet de son propre relevé; aucun résultat final n'est déduit des essais.
+- Les notes DOC-P ci-dessous conservent l'historique de l'ancienne chaîne LaTeX, désormais remplacée.
+
 ### Ajouté — Manuel PDF depuis DITA et LaTeX (DOC-P)
 
 - Génération du LaTeX depuis les cartes DITA, puis des manuels PDF français et anglais.

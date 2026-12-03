@@ -7,7 +7,20 @@ Run commands from the project root on the computer.
 
 Read the [command man pages](man/README.en.md) or the
 [structured DITA 1.3 manual](dita/README.en.md).
-The [PDF manual](latex/README.en.md) is built with LaTeX from the same content.
+The [four-format publication process](PUBLICATION.en.md) uses the same DITA topics for PDF, HTML5, man, and GNU Info.
+PDF uses DITA Open Toolkit PDF2 and Apache FOP, without LaTeX.
+With local tools configured, publish into a new directory:
+
+```powershell
+python scripts/publish_manual.py --output local/manual-publication
+```
+
+The 18 topics per language contain 15 general guides, two commands, and a rights and limitations notice.
+Editorial Markdown is rebuilt into DITA by `scripts/build_dita_manual.py`.
+Command topics and DITA notices are edited directly in both languages.
+`scripts/manual_sources.py` assembles publication maps; publication never regenerates Markdown.
+Consult the publication guide for prerequisites, outputs, and checks.
+Expected final evidence will be `docs/publication/validation.json`; no complete validation is claimed here.
 
 [Version française](GUIDE_UTILISATEUR.md)
 

@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA 1.3 Base Topic//EN" "basetopic.dtd">
-<topic id="topic-fr-guide_utilisateur" xml:lang="fr-CA"><title>Guide utilisateur de GNU Astrolist</title><prolog><metadata><othermeta name="source" content="docs/GUIDE_UTILISATEUR.md" /><othermeta name="source-sha256" content="5a4025aabf450a4b6e52a68f2aa9c0edaa8dfe0c95f9e085a7a5c4873c22340f" /></metadata></prolog><body><p><xref href="README.dita#topic-fr-readme" format="dita">Accueil du projet</xref> · <xref href="../en/GUIDE_UTILISATEUR.dita#topic-en-guide_utilisateur" format="dita">English version</xref></p><p>Ce guide conserve la référence détaillée auparavant présente dans le README.
+<topic id="topic-fr-guide_utilisateur" xml:lang="fr-CA"><title>Guide utilisateur de GNU Astrolist</title><prolog><metadata><othermeta name="source" content="docs/GUIDE_UTILISATEUR.md" /><othermeta name="source-sha256" content="235cc997f8c2d6ed61a0e4365663269ff3a15289298cceb5430f1d89b951cd1f" /></metadata></prolog><body><p><xref href="README.dita#topic-fr-readme" format="dita">Accueil du projet</xref> · <xref href="../en/GUIDE_UTILISATEUR.dita#topic-en-guide_utilisateur" format="dita">English version</xref></p><p>Ce guide conserve la référence détaillée auparavant présente dans le README.
 Les commandes se lancent depuis la racine du projet, sur l’ordinateur.</p><p>Consulter <xref href="../../man/README.md" format="markdown" scope="local">les pages man des commandes</xref> ou le
 <xref href="../README.md" format="markdown" scope="local">manuel structuré DITA 1.3</xref>.
-La <xref href="../../latex/README.md" format="markdown" scope="local">version PDF du manuel</xref> est construite avec LaTeX depuis les mêmes contenus.</p><p><xref href="../en/GUIDE_UTILISATEUR.dita#topic-en-guide_utilisateur" format="dita">English version</xref></p><p>La <xref href="../../redaction/README.md" format="markdown" scope="local">charte bilingue de rédaction</xref> s'applique aux modifications documentaires.
+La <xref href="../../PUBLICATION.md" format="markdown" scope="local">publication en quatre formats</xref> utilise les mêmes rubriques DITA pour PDF, HTML5, man et GNU Info.
+Le PDF passe par PDF2 de DITA Open Toolkit et Apache FOP, sans LaTeX.
+Avec les outils locaux configurés, publier dans un dossier neuf :</p><pre xml:space="preserve" outputclass="codeblock language-powershell">python scripts/publish_manual.py --output local/manual-publication
+</pre><p>Les 18 rubriques par langue comprennent les 15 guides généraux, les deux commandes et une notice de droits et limites.
+Les Markdown éditoriaux sont reconstruits en DITA par <ph outputclass="code">scripts/build_dita_manual.py</ph>.
+Les rubriques des commandes et les notices DITA se révisent directement dans leurs deux langues.
+<ph outputclass="code">scripts/manual_sources.py</ph> assemble les cartes de publication; la publication ne régénère jamais les Markdown.
+Consulter le guide de publication pour les prérequis, les sorties et les contrôles.
+La preuve finale attendue sera <ph outputclass="code">docs/publication/validation.json</ph>; aucune validation complète n'est annoncée ici.</p><p><xref href="../en/GUIDE_UTILISATEUR.dita#topic-en-guide_utilisateur" format="dita">English version</xref></p><p>La <xref href="../../redaction/README.md" format="markdown" scope="local">charte bilingue de rédaction</xref> s'applique aux modifications documentaires.
 Le <xref href="../../redaction/MIGRATION.md" format="markdown" scope="local">suivi de migration</xref> indique le travail et les contrôles restants.
 L'interface du logiciel reste actuellement en français.
 Les règles d'accessibilité et de lecture sont des cibles, sans conformité globale WCAG, ISO ou STE revendiquée.

@@ -19,6 +19,25 @@ La traduction anglaise ne livre pas une interface anglaise.
 Les exemples de commandes restent identiques dans les deux langues.
 Les libellés actuels de diagnostic sont conservés puis expliqués.
 
+## Publier avec le manuel complet
+
+La [publication commune](../PUBLICATION.md) produit PDF, HTML5, pages man et GNU Info depuis les mêmes rubriques DITA.
+PDF2 et Apache FOP produisent le PDF; la chaîne actuelle n'utilise pas LaTeX.
+Les cartes communes assemblent 18 rubriques par langue : 15 générales, deux commandes et une notice de droits et limites.
+
+Avec les outils locaux configurés, publier dans un nouveau sous-dossier de `local/` :
+
+```powershell
+python scripts/publish_manual.py --output local/manual-publication
+```
+
+La publication inclut les deux pages man dans chaque langue choisie.
+Elle ne régénère ni ne modifie les sources Markdown.
+Les guides généraux passent d'abord par `scripts/build_dita_manual.py`; `scripts/manual_sources.py` assemble les cartes de publication.
+Les commandes et les notices restent des sources DITA révisées directement dans les deux langues.
+La preuve finale attendue sera consignée dans `docs/publication/validation.json` après vérification.
+Les rendus man historiques décrits ci-dessous ne prouvent pas la validation complète des quatre formats.
+
 ## Modifier la source DITA, puis générer le roff
 
 DITA est un format XML qui structure les rubriques du manuel.

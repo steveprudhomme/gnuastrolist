@@ -101,11 +101,14 @@ For Linux or step-by-step help, follow [installation](INSTALL.en.md) or the [tut
 | Prepare a session and understand limits | [Complete user guide](docs/GUIDE_UTILISATEUR.en.md). |
 | Solve a problem | [Troubleshooting by symptom](docs/DEPANNAGE.en.md). |
 | Check an option | [Command man pages](docs/man/README.en.md). |
-| Read or rebuild the manual | [DITA 1.3 sources](docs/dita/README.en.md) and [PDFs built with LaTeX](docs/latex/README.en.md). |
+| Read or rebuild the manual | [PDF, HTML5, man, and GNU Info publication](docs/PUBLICATION.en.md), from [DITA 1.3 sources](docs/dita/README.en.md). |
 | Find other guides | [Documentation index](docs/README.en.md). |
 | Write or translate | [Bilingual charter](docs/redaction/README.en.md) and [migration tracker](docs/redaction/MIGRATION.en.md). |
 
-DITA structures manual topics. LaTeX typesets its PDF versions.
+DITA structures manual topics. DITA-OT produces PDF2/FOP and HTML5; the same sources feed man and GNU Info.
+Publication needs no LaTeX. The [record dated 3 December 2026](docs/publication/validation.json) distinguishes trials, checks, and final generation.
+Trials produced all four formats in French and English; PDF, Info, and man were opened.
+XML checks and final generation after content freeze must be distinguished from these trials.
 English documentation explains current French labels; it does not provide an English interface.
 Accessibility targets do not constitute a claim of overall conformance.
 

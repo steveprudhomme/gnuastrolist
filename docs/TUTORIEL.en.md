@@ -24,6 +24,93 @@ The diagram may keep French labels. The reading path and four needs are fully ex
 Older content is being migrated. See the [migration tracker](redaction/MIGRATION.en.md).
 No beginner trial or full accessibility certification is claimed by this translation.
 
+## Build the manual in four formats
+
+The manual explains how to use the software.
+**Building** the manual means transforming its sources into files you can read.
+**DITA** sources organise text, images, and links into topics.
+The same command prepares French (`fr`) and English (`en`).
+It writes to your computer. It publishes nothing on the Internet.
+
+![Synthetic diagram: DITA sources become a PDF, an HTML5 site, man pages, and a GNU Info file](images/publication-dita.svg)
+
+This is a synthetic diagram, not a screenshot or evidence of a successful build.
+DITA sources lead to four formats.
+DITA Open Toolkit uses PDF2 with Apache FOP for PDF, then HTML5 for browser pages.
+Another transformation prepares command `man` pages.
+The Texinfo branch produces GNU Info, a manual you navigate with a special reader.
+All these files go into a new project folder on the computer.
+Diagram labels are in French and English.
+
+### 1. Prepare with a helper
+
+Prerequisite: a helper has already configured the publishing tools.
+These include Python, DITA Open Toolkit, its PDF2 transformation with Apache FOP, its HTML5 transformation, and Texinfo tools.
+This path does not install them.
+Detailed settings are in the [DITA manual publishing guide](dita/README.en.md).
+
+1. Open PowerShell in the project folder on the computer.
+2. Ask your helper to confirm that the tools are ready.
+3. Check that `local` exists in the project.
+4. Check that `local/manual-publication` does not exist yet.
+
+Never run this command from the photo disk or a Seestar archive.
+Never choose that disk as the destination.
+The output folder must be new. Do not create it by hand.
+If that name already exists, ask your helper for another new folder.
+Keep your existing files.
+
+### 2. Run one command
+
+1. Copy this command into PowerShell:
+
+   ```powershell
+   python scripts/publish_manual.py --output local/manual-publication
+   ```
+
+2. Wait for the command to finish.
+3. If an error appears, ask for help with the displayed message.
+
+Do not announce success when the command fails.
+Expected result after a successful build: the following files exist in the project.
+Each path starts at the project folder.
+
+| Format | French | English |
+| --- | --- | --- |
+| PDF to read | `local/manual-publication/fr/pdf/manual-fr.pdf` | `local/manual-publication/en/pdf/manual-en.pdf` |
+| HTML5 for the browser | `local/manual-publication/fr/html5/index.html` | `local/manual-publication/en/html5/index.html` |
+| Main command's man page | `local/manual-publication/fr/man/man1/gnu-astrolist.1` | `local/manual-publication/en/man/man1/gnu-astrolist.1` |
+| Cache command's man page | `local/manual-publication/fr/man/man1/gnu-astrolist-cache.1` | `local/manual-publication/en/man/man1/gnu-astrolist-cache.1` |
+| GNU Info | `local/manual-publication/fr/info/gnu-astrolist-fr.info` | `local/manual-publication/en/info/gnu-astrolist-en.info` |
+
+### 3. Read the files
+
+**PDF** keeps a page-based layout.
+**HTML5** opens in a browser, like a local Web page.
+**man** pages explain commands in a manual reader.
+**GNU Info** lets you navigate a manual using menus and cross-references.
+A cross-reference leads to another part of the manual.
+
+1. Open `local/manual-publication/fr/pdf/manual-fr.pdf` in your PDF reader.
+2. Check that you can read the title and a page of the French manual.
+3. Open `local/manual-publication/fr/html5/index.html` in your browser.
+4. Follow a link to a French manual topic.
+5. Open `local/manual-publication/en/pdf/manual-en.pdf` in your PDF reader.
+6. Check that the title and explanations are in English.
+7. Open `local/manual-publication/en/html5/index.html` in your browser.
+8. Follow a link to an English manual topic.
+
+English examples retain the software's actual commands and French labels.
+They do not provide an English interface.
+For `man` and GNU Info, ask for help choosing suitable readers for your computer.
+Reading commands are in the [publishing guide](dita/README.en.md).
+Do not simply rename a `.1` or `.info` file to PDF.
+
+These steps describe checks to perform, not a demonstration already completed successfully.
+File presence proves neither an accessibility audit nor a trial with a beginner.
+Older LaTeX results, where cited in the history, remain results from that earlier pipeline.
+They do not validate this new build.
+
 ## Next improvements with ECC
 
 ECC provides methods to prepare, test, and check software changes.

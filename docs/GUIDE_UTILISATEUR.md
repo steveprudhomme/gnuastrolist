@@ -7,7 +7,20 @@ Les commandes se lancent depuis la racine du projet, sur l’ordinateur.
 
 Consulter [les pages man des commandes](man/README.md) ou le
 [manuel structuré DITA 1.3](dita/README.md).
-La [version PDF du manuel](latex/README.md) est construite avec LaTeX depuis les mêmes contenus.
+La [publication en quatre formats](PUBLICATION.md) utilise les mêmes rubriques DITA pour PDF, HTML5, man et GNU Info.
+Le PDF passe par PDF2 de DITA Open Toolkit et Apache FOP, sans LaTeX.
+Avec les outils locaux configurés, publier dans un dossier neuf :
+
+```powershell
+python scripts/publish_manual.py --output local/manual-publication
+```
+
+Les 18 rubriques par langue comprennent les 15 guides généraux, les deux commandes et une notice de droits et limites.
+Les Markdown éditoriaux sont reconstruits en DITA par `scripts/build_dita_manual.py`.
+Les rubriques des commandes et les notices DITA se révisent directement dans leurs deux langues.
+`scripts/manual_sources.py` assemble les cartes de publication; la publication ne régénère jamais les Markdown.
+Consulter le guide de publication pour les prérequis, les sorties et les contrôles.
+La preuve finale attendue sera `docs/publication/validation.json`; aucune validation complète n'est annoncée ici.
 
 [English version](GUIDE_UTILISATEUR.en.md)
 

@@ -12,7 +12,18 @@
 - Pour résoudre un problème, choisir [le symptôme observé](DEPANNAGE.md).
 
 Le [manuel DITA 1.3](dita/README.md) assemble les rubriques françaises et anglaises.
-Le [manuel PDF et ses sources LaTeX](latex/README.md) utilisent ces mêmes rubriques.
+La [publication du manuel](PUBLICATION.md) produit PDF, HTML5, pages man et GNU Info depuis les mêmes rubriques DITA.
+Le PDF utilise PDF2 de DITA Open Toolkit et Apache FOP, sans LaTeX.
+Avec les outils locaux configurés, utiliser un dossier de sortie neuf :
+
+```powershell
+python scripts/publish_manual.py --output local/manual-publication
+```
+
+Les cartes de publication réunissent 18 rubriques par langue, dont les commandes et la notice de droits et limites.
+La commande ne réécrit jamais les sources Markdown.
+La preuve finale attendue sera consignée dans `docs/publication/validation.json` après les vérifications.
+Les contrôles historiques ne prouvent pas la validation complète de cette nouvelle chaîne.
 La [charte de rédaction](redaction/README.md) s'applique à tous les textes du projet.
 Le [suivi de migration](redaction/MIGRATION.md) distingue les révisions des vérifications encore ouvertes.
 

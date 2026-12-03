@@ -63,4 +63,12 @@ Une validation DITA ne prouve pas la conformité WCAG ou ISO.
 
 Le README principal suit [la présentation graduée](docs/redaction/README_FORMAT.md).
 Conserver la référence détaillée dans le manuel, avec les liens français et anglais.
-Générer les pages man et les PDF depuis les sources DITA prévues, sans recopier leur texte.
+Appliquer la [publication en quatre formats](docs/PUBLICATION.md) depuis les mêmes rubriques DITA.
+Produire PDF avec DITA-OT PDF2/FOP, HTML5, pages man et GNU Info, sans LaTeX.
+Conserver les guides Markdown et les rubriques de commandes DITA comme sources canoniques prévues.
+Reconstruire les rubriques générales et les cartes de publication après modification des guides.
+Ne pas modifier directement les sorties générées ni recopier leur texte entre formats.
+Utiliser `python scripts/publish_manual.py --check-sources` pour le contrôle CI sans outils de rendu.
+Distinguer ce contrôle des générations réelles et consigner les preuves par langue et format.
+La chaîne ne télécharge ni n’installe automatiquement ses outils.
+Une autorisation explicite peut permettre leur préparation portable dans `local/`; elle n’autorise pas de modification système.

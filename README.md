@@ -100,11 +100,14 @@ Pour Linux ou une aide pas à pas, suivre [INSTALL.md](INSTALL.md) ou le [tutori
 | Préparer une séance et connaître les limites | [Guide utilisateur complet](docs/GUIDE_UTILISATEUR.md). |
 | Résoudre un problème | [Dépannage par symptôme](docs/DEPANNAGE.md). |
 | Vérifier une option | [Pages man des commandes](docs/man/README.md). |
-| Lire ou reconstruire le manuel | [Sources DITA 1.3](docs/dita/README.md) et [PDF issus de LaTeX](docs/latex/README.md). |
+| Lire ou reconstruire le manuel | [Publication PDF, HTML5, man et GNU Info](docs/PUBLICATION.md), depuis les [sources DITA 1.3](docs/dita/README.md). |
 | Trouver les autres guides | [Index documentaire](docs/README.md). |
 | Rédiger ou traduire | [Charte bilingue](docs/redaction/README.md) et [suivi de migration](docs/redaction/MIGRATION.md). |
 
-DITA structure les rubriques du manuel. LaTeX compose ses versions PDF.
+DITA structure les rubriques du manuel. DITA-OT produit PDF2/FOP et HTML5; les mêmes sources alimentent man et GNU Info.
+La publication ne nécessite pas LaTeX. Le [bilan du 3 décembre 2026](docs/publication/validation.json) distingue essais, contrôles et génération finale.
+Les essais ont produit les quatre formats en français et en anglais; PDF, Info et man ont été ouverts.
+Les contrôles XML et la génération finale après gel doivent être distingués de ces essais.
 La documentation anglaise explique les libellés français actuels; elle ne livre pas une interface anglaise.
 Les objectifs d’accessibilité ne constituent pas une déclaration de conformité globale.
 

@@ -1,3 +1,3 @@
 type = "improvement"
-summary = "Réviser et traduire la documentation, adopter une charte accessible et un README progressif, générer les manuels man et LaTeX/PDF depuis DITA 1.3."
+summary = "Réviser et traduire la documentation, adopter une charte accessible et un README progressif, structurer les manuels bilingues avec DITA 1.3."
 breaking = false

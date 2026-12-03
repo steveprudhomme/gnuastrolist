@@ -9,6 +9,37 @@ A wheel is a Python installation archive; an sdist is a source archive.
 IERS tables describe Earth orientation. ERFA supplies astronomical calculation routines.
 Synthetic tests use constructed examples, not real observations.
 
+## DOC-PUB — DITA publication without LaTeX, 3 December 2026
+
+Plan recorded before code: `ba4f2ba`. The 18 topics in each language feed all four formats.
+Notices retain scientific limits, rights, and the font licence.
+The previous LaTeX chapters contained no independent editorial content to transfer.
+The manual's LaTeX engine and files are removed; the previous command name remains a forwarding entry point.
+Astronomical reports and calculations remain unchanged. No real Seestar storage is used.
+
+### Application and publication tests
+
+Python 3.11.9 and 3.13.6: 909 tests passed, 12 skipped, and 15 warnings per environment.
+Coverage: 90.51%; global and critical floors pass.
+After the final HTML styles, all 45 targeted tests pass in each environment, with one skipped.
+Ruff, typing of the two configured modules, links, and the targeted secret check pass.
+
+### Generated documents and readers
+
+All 42 XML files pass the official DITA 1.3 Base RELAX NG grammars.
+PDF2/FOP produces 82 French pages and 78 English pages.
+Pages, accents, bookmarks, internal links, and 26 distinct illustrations per language are checked.
+Local links are checked in all 19 HTML pages for each language.
+The sampled paths work offline, with keyboard navigation and a 390-pixel screen width.
+GNU Info opens Top, a menu entry, and a cross-reference in each language.
+The four man pages open with man-db without warnings.
+Results, files, and hashes are in the [versioned report](publication/validation.json).
+
+Beginner trials, complete accessibility audits, and formal ISO review remain open.
+External supplementary links are not followed during the offline HTML trial.
+No push, PR, GitHub setting change, or external scientific validation is performed.
+
+
 ## DOC-R to DOC-V — Local evidence, 3 December 2026
 
 Plans recorded before implementation: `03dee68`, `9229cdd`, `23dfec3`,
