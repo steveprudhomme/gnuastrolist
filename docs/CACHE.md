@@ -1,16 +1,19 @@
 # ECC-F — Cache local, concurrence et rétention
 
+[English version](CACHE.en.md)
+
 Le cache contient des copies reconstruites des catalogues et leur provenance.
 Une **génération** est un dossier qui réunit une copie, ses métadonnées et les
 réponses sources disponibles. Les fichiers livrés avec le logiciel restent intacts.
 
 ## Deux commandes en même temps
 
+Un verrou empêche plusieurs programmes coopérants de modifier le cache en même temps.
 Les actualisations `if-stale` et `force` prennent le même verrou exclusif dans
-le cache, nommé `.catalog.lock`. Le verrou couvre lecture des générations,
-lecture et autorisation de l'état fournisseur, requêtes, reconstruction et
-activation. L'appel général et l'appel spécialisé satellites partagent ce
-verrou. Un appel imbriqué dans le même thread peut le reprendre sans se bloquer.
+le cache, nommé `.catalog.lock`. Il couvre la lecture des générations et la lecture puis l'autorisation de l'état fournisseur.
+Il couvre aussi les requêtes, la reconstruction et l'activation. L'appel général et l'appel spécialisé satellites partagent ce
+verrou. Un thread est un fil d'exécution dans un processus.
+Un appel imbriqué dans le même thread peut reprendre ce verrou sans se bloquer.
 Deux caches distincts sont indépendants entre processus. Dans un même
 processus, les transactions partagent aussi le contexte astronomique global.
 
@@ -63,8 +66,8 @@ débris forment une seule famille GP/SATCAT. Une copie corrompue plus récente
 ne remplace pas la dernière bonne copie dans ce compte. La date de récupération
 validée détermine l'ordre, puis le nom départage les égalités.
 
-Les validations contrôlent notamment SHA-256, schéma, date, effectif et contenu
-avec les parseurs existants. Les contrôles de population et la jointure
+Les validations contrôlent notamment SHA-256, schéma, date, effectif et contenu avec les parseurs existants.
+SHA-256 est une empreinte d'intégrité. Le schéma définit la structure attendue des données. Les contrôles de population et la jointure
 NORAD/COSPAR restent applicables. Les réponses brutes présentes sont également
 vérifiées. Seules les sources SATCAT sans nom de brut et identiques aux
 métadonnées du paquet peuvent ne pas avoir de réponse brute locale. Une réponse
@@ -78,8 +81,8 @@ valides à garder, pas une limite qui justifierait de perdre le dernier repli.
 
 ## Chemins refusés et application
 
-La commande n'accepte que les dossiers de génération nommés par les écrivains
-du cache : famille connue, horodatage et identifiant hexadécimal. Dans chaque
+Les écrivains sont les composants qui enregistrent les générations.
+La commande n'accepte que les dossiers de génération nommés par les écrivains du cache : famille connue, horodatage et identifiant hexadécimal. Dans chaque
 génération, seuls les artefacts attendus, métadonnées et réponses sources déclarées
 avec noms dérivés de leurs requêtes sont reconnus. Les fichiers auxiliaires
 connus des générateurs HYG et Messier sont admis.
@@ -142,7 +145,8 @@ La couverture des deux nouveaux modules est de 90 % (rétention 91 %, verrou
 ## Ordre des verrous dans un même processus
 
 La CLI, les actualisations directes et la rétention appliquée acquièrent le
-contexte d'application avant le verrou du cache. La validation des catalogues
+contexte d'application avant le verrou du cache.
+CLI désigne l'interface en ligne de commande. La validation des catalogues
 peut ainsi reprendre son contexte sans attente circulaire avec un autre thread.
 Deux régressions concurrentes vérifient actualisation directe et rétention;
 les modes never/offline conservent leur retour sans verrou de cache.

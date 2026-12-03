@@ -1,5 +1,11 @@
 # Provenance du catalogue embarqué
 
+[English version](CATALOG_SOURCE.en.md)
+
+Cette notice décrit le catalogue des étoiles variables. Une étoile variable change de luminosité.
+Une magnitude mesure la luminosité : une valeur plus petite indique un objet plus brillant.
+Une empreinte SHA-256 permet de vérifier le contenu d'un fichier.
+
 - Catalogue : General Catalogue of Variable Stars, GCVS 5.1
 - Auteurs : N. N. Samus, E. V. Kazarovets, O. V. Durlevich, N. N. Kireeva et E. N. Pastukhova
 - Référence : *Astronomy Reports*, 61, 80 (2017), bibcode `2017ARep...61...80S`
@@ -15,19 +21,20 @@
 
 Le script `scripts/build_catalog.py` conserve les entrées galactiques qui :
 
-1. possèdent des coordonnées équatoriales J2000 complètes;
-2. possèdent une magnitude maximale numérique;
-3. utilisent la bande principale `V` du GCVS;
-4. ne sont pas marquées comme inexistantes, dupliquées ou remplacées.
+- possèdent des coordonnées équatoriales J2000 complètes;
+- possèdent une magnitude maximale numérique;
+- utilisent la bande principale `V` du GCVS;
+- ne sont pas marquées comme inexistantes, dupliquées ou remplacées.
 
-Le fichier résultant contient 21 212 lignes. Les colonnes conservées sont le
-nom, l'ascension droite, la déclinaison, le type de variabilité, les magnitudes
-maximale et minimale disponibles, le symbole éventuel de limite et la bande.
+Les coordonnées équatoriales repèrent un objet par deux angles : l'ascension droite et la déclinaison. J2000 désigne leur référence.
+
+Le fichier résultant contient 21 212 lignes. Les colonnes conservées comprennent le nom, l'ascension droite, la déclinaison et le type de variabilité.
+Elles comprennent aussi les magnitudes maximale et minimale disponibles, le symbole éventuel de limite et la bande.
 
 La documentation du GCVS précise que le code `V` recouvre les magnitudes
 visuelles, photovisuelles ou Johnson V. Une magnitude minimale peut être omise
 du fichier dérivé lorsque le champ du GCVS représente une amplitude ou une
-autre bande photométrique.
+autre bande photométrique. Une amplitude décrit l'importance d'une variation de luminosité.
 
 ## Attribution et conditions
 

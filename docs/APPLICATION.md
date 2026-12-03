@@ -1,5 +1,7 @@
 # Service d’application et rapport partagé — ECC-G
 
+[English version](APPLICATION.en.md)
+
 Ce guide décrit une séparation interne. Les commandes et options restent les
 mêmes. Aucun service supplémentaire n’est nécessaire.
 
@@ -18,12 +20,21 @@ mêmes. Aucun service supplémentaire n’est nécessaire.
 
 Le dessin est un schéma synthétique, pas une capture d’écran ni un résultat
 astronomique. Les exemples des tests sont également synthétiques.
+Le dessin suit la commande, le service d’application, le rapport partagé et les deux rendus.
+La commande contrôle les entrées et destinations. Le service coordonne les calculs. Les deux rendus utilisent le rapport partagé.
 
 ## Contrats Python
 
+Un contrat décrit ce qu'une interface accepte, renvoie et garantit.
+CLI désigne l'interface en ligne de commande. IERS fournit les données d'orientation terrestre utilisées par Astropy.
+Un collaborateur est une fonction ou un composant appelé par le service.
+L'injection consiste à fournir explicitement les fonctions utilisées par un composant.
+Un monkeypatch remplace temporairement un objet pendant un test.
+Un DTO est un objet de transfert de données. Une copie profonde duplique aussi les objets imbriqués.
+
 `application.ObservationRequest` décrit les paramètres du calcul sans dépendre
-d’un parseur ou d’un chemin d’export. `validate()` contrôle les nombres, le champ,
-les options de catalogues et les budgets avant tout collaborateur. La CLI garde
+d’un parseur ou d’un chemin d’export.
+`validate()` contrôle les nombres, le champ, les options de catalogues et les budgets avant tout collaborateur. La CLI garde
 son précontrôle complet avant les actualisations et les exports.
 
 `ObservationApplication.prepare_report(request, source_notes=(),
@@ -55,8 +66,11 @@ Les signatures historiques des deux rendus restent disponibles.
 `moon_event_label`. Les deux rendus les utilisent. Les anciens noms privés du
 rendu texte restent des alias de compatibilité; le PDF n’importe plus ce module.
 Aucune donnée ou règle photométrique n’est ajoutée ou modifiée.
+La photométrie concerne les mesures de luminosité.
 
 ## Isolation et limites
+
+Un verrou réentrant permet au même fil d'exécution d'entrer plusieurs fois dans la zone protégée.
 
 `astronomical_context(offline)` utilise les contextes temporaires Astropy pour
 `auto_download`, `auto_max_age` et `iers_degraded_accuracy`. Un verrou réentrant
@@ -71,10 +85,9 @@ restaurer les ressources et vider ses caches suivant son contrat existant.
 
 ## Vérifications
 
-Les tests de `tests/test_application.py` couvrent l’injection sans CLI, les
-contrôles avant collaborateurs, le rapport partagé, les API TXT/PDF, les
-contextes imbriqués, les erreurs de chargement, météo, Lune, visibilité et
-inventaire, puis les erreurs d’actualisation, rendu et export de la CLI.
+Les tests de `tests/test_application.py` couvrent l’injection sans CLI, les contrôles avant collaborateurs, le rapport partagé et les API TXT/PDF.
+Ils couvrent les contextes imbriqués et les erreurs de chargement, météo, Lune, visibilité et inventaire.
+Ils couvrent aussi les erreurs d’actualisation, rendu et export de la CLI.
 Une deuxième commande simule le mode en ligne sans aucune connexion réelle et
 vérifie que ni les ressources ni les réglages hors ligne ne fuient.
 
@@ -84,6 +97,7 @@ Les commandes de contrôle utilisent le Python déjà installé, `PYTHONPATH=src
 et un `--basetemp` dans `.pytest_cache` du worktree. Aucun disque Seestar réel
 ni réseau n’est utilisé. Les résultats des contrôles locaux ne constituent pas
 une validation scientifique externe.
+Un worktree est une copie de travail locale distincte.
 
 ### Résultats de la vérification locale
 
@@ -98,13 +112,13 @@ Dans le worktree `local/ecc-g-work`, avec le Python du `.venv` parent et
 
 Le fichier dédié ECC-G ajoute 33 cas déterministes (paramétrages compris).
 L’ancien test CLI qui attendait une fuite de configuration IERS vérifie
-maintenant la restauration de l’état reçu. Les tests de visibilité disposent
-désormais d’une fixture IERS temporaire explicite : sous Astropy 6.1, deux cas
-annuels dépendaient auparavant du mode dégradé laissé par une CLI précédente.
+maintenant la restauration de l’état reçu. Les tests de visibilité disposent désormais d’une fixture IERS temporaire explicite.
+Une fixture fournit des données ou une préparation contrôlées pour un test.
+Sous Astropy 6.1, deux cas annuels dépendaient auparavant du mode dégradé laissé par une CLI précédente.
 Le moteur astronomique reste inchangé.
-Sous Windows, l’exécution restreinte a refusé les dossiers temporaires pytest;
-les contrôles réussis ont utilisé l’autorisation d’exécution locale, toujours
-avec `--basetemp` sous `.pytest_cache` du worktree et le blocage réseau des tests.
+Sous Windows, l’exécution restreinte a refusé les dossiers temporaires pytest.
+Les contrôles réussis ont utilisé l’autorisation d’exécution locale.
+Ils gardaient `--basetemp` sous `.pytest_cache` du worktree et le blocage réseau des tests.
 Aucun contrôle distant ni validation scientifique externe n’est revendiqué.
 
 
@@ -138,10 +152,10 @@ ciblées des tests existants sont inclus dans les 597 réussites de chaque versi
 ## Revue finale : service direct et concurrence
 
 Le service refuse aussi les limites non entières/booléennes et les âges GP
-hors domaine avant ses collaborateurs. Les contextes IERS et ressources
-partagent un seul verrou réentrant : appeler le service dans un contexte de
-ressources ne peut plus inverser deux verrous avec une commande CLI concurrente.
+hors domaine avant ses collaborateurs. Les contextes IERS et ressources partagent un seul verrou réentrant.
+Un appel du service dans un contexte de ressources ne peut plus inverser deux verrous avec une commande CLI concurrente.
 La CLI transforme un délai de verrou dépassé en erreur lisible (code 2).
+GP désigne les éléments orbitaux de perturbations générales utilisés pour les satellites.
 
 L’ordre commun inclut aussi le cache : contexte d’application, puis verrou
 cache, puis validation/publication. Les appels directs suivent cet ordre.

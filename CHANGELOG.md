@@ -1,9 +1,78 @@
 # Journal des changements
 
+[English version](CHANGELOG.en.md)
+
+Ce journal conserve les résultats et états historiques dans leurs sections d'origine.
+Ils ne prouvent pas que ces contrôles ont été exécutés à nouveau aujourd'hui.
+La CI désigne les contrôles automatiques d'intégration continue.
+Une PR est une demande d'intégration. Un fragment est une courte fiche de changement.
+Le mécanisme de versionnage lit ce fichier et son titre exact « Non publié », pas la traduction anglaise.
+
 Ce projet suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le
 [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
+
+### Ajouté — PDF complets de référence accessibles depuis le README (DOC-PDF)
+
+- Liens directs vers les manuels PDF français et anglais en tête de la section de référence du README.
+- Copies publiques de documentation sous `docs/manual/`, distinctes des sorties locales complètes et des rapports personnels de l'application.
+- Guide bilingue de reconstruction DITA/FOP, contrôle, copie des deux PDF et identification par empreintes dans le manifeste.
+- Parcours de téléchargement et de lecture dans le tutoriel, sans nouvelle illustration ni modification logicielle.
+- Reconstruction et copie locales ne constituent pas une publication automatique à distance.
+
+### Ajouté — Accès direct au manuel depuis le README (DOC-REF)
+
+- Section de référence près de l'introduction des README français et anglais, avec liens vers le guide, le tutoriel et la publication.
+- Parcours débutant en trois étapes dans le tutoriel, avec le schéma d'aide existant, sans duplication d'image.
+- Guide lisible sur GitHub et PDF générés localement, sans lien vers un fichier local privé.
+- Modification documentaire uniquement : aucun comportement logiciel ni résultat astronomique modifié.
+
+### Modifié — Publication DITA en quatre formats sans LaTeX (DOC-PUB)
+
+- Sources DITA communes pour les sorties PDF2/FOP, HTML5, pages man et GNU Info, en français et en anglais.
+- Cartes assemblant 18 rubriques par langue, dont une notice `NOTICE`, sans recopier le texte entre formats.
+- Ancien `build_manual_tex.py` conservé comme relais de compatibilité; la publication actuelle ne passe plus par LaTeX.
+- Outils portables locaux préparés avec autorisation explicite, sans installation automatique par la commande de publication.
+- Guide de reconstruction et contrôle des sorties, distincts de la validation des 42 documents XML par grammaires officielles.
+- Bilan du 3 décembre 2026 : essais des quatre formats dans les deux langues; PDF, Info et man ouverts pendant ces essais.
+- Preuves de publication et de contrôle XML à distinguer dans le [relevé de validation](docs/publication/validation.json).
+  La génération finale après gel fait l'objet de son propre relevé; aucun résultat final n'est déduit des essais.
+- Les notes DOC-P ci-dessous conservent l'historique de l'ancienne chaîne LaTeX, désormais remplacée.
+
+### Ajouté — Manuel PDF depuis DITA et LaTeX (DOC-P)
+
+- Génération du LaTeX depuis les cartes DITA, puis des manuels PDF français et anglais.
+- Réutilisation des schémas versionnés, sans maintenir un second texte indépendant du manuel.
+- Instructions de reconstruction locale hors réseau et limites des contrôles documentées.
+- Une compilation réussie ne constitue ni un audit d'accessibilité ni une validation scientifique.
+
+### Modifié — README à présentation graduée (DOC-V)
+
+- README français et anglais raccourcis : mission, licence, fonctions disponibles, prérequis et démarrage rapide.
+- Extrait textuel authentique d'un rapport local, avec son contexte et une commande reproductible.
+- Ancien contenu détaillé conservé intégralement dans les guides utilisateur bilingues, avec navigation et liens relatifs adaptés.
+- Fonctions prévues distinguées des fonctions livrées; maturité, limites et résultats historiques explicités.
+
+### Ajouté — Manuel DITA et pages man (DOC-D/DOC-U)
+
+- Manuel DITA 1.3 Base bilingue, reconstruit depuis les guides Markdown.
+- Sources DITA canoniques pour les deux commandes et leurs pages `man` générées.
+- Contrôles hors réseau des paires, des sources, des liens et des reconstructions.
+- Validation par grammaires OASIS distincte des revues d'accessibilité et des essais débutants.
+
+### Ajouté — Charte bilingue et migration documentaire (DOC-R/DOC-M)
+
+- Charte bilingue pour les utilisateurs et contributeurs, incluant l'aide, les erreurs et les rapports.
+- Révision française et traduction anglaise complète des documents existants, avec liens de paire, exemples cohérents et historique préservé.
+- Cibles de langage clair : 20 mots par phrase de procédure et 25 par phrase explicative.
+  Étapes numérotées, termes définis et illustrations décrites en texte.
+- Cibles d'accessibilité : WCAG 2.2 AA et critère de lecture 3.1.5.
+  Références : CAN-ASC-3.1:2025, Diátaxis et ASD-STE100 édition 9 pour l'anglais.
+- Critères et preuves restent séparés. La revue formelle ISO/IEC/IEEE 26514:2022 reste ouverte sans le texte intégral.
+- Aucune certification globale WCAG, ISO ou STE revendiquée.
+  Les essais débutants et les contrôles propres aux formats restent à consigner.
+- Ces changements documentaires ne livrent pas d'interface applicative anglaise.
 
 ### Ajouté — Coordonnées du maximum satellitaire retenu (SATPOS)
 
@@ -49,9 +118,9 @@ Ce projet suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le
   magnitudes, des pas et des réglages d'actualisation avant les opérations à effets.
 - Refus contrôlé de NaN/infini, pas infime ou trop grand, booléens JSON utilisés
   comme âges et chemins de cache vides, sans modifier les réglages IERS.
-- Comptage exact des instants en UTC avant allocation, bornes incluses, limité
-  à 2 000 pour les objets fixes/petits corps et 20 000 pour les satellites;
-  correction de la borne exacte de 2 000 instants précédemment trop restrictive.
+- Comptage exact des instants en UTC avant allocation, bornes incluses.
+  Limite de 2 000 pour les objets fixes/petits corps et 20 000 pour les satellites.
+  Correction de la borne exacte de 2 000 instants précédemment trop restrictive.
 - Contrôles réutilisés par les API, même sans objet; modèles, calculs et
   protections ECC-A/ECC-B préservés. Guide et tutoriel illustré dès 10 ans.
 - Plan ECC-C publié avant code sur une branche dépendante d'ECC-B encore ouvert.

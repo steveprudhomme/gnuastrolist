@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA 1.3 Base Topic//EN" "basetopic.dtd">
+<topic id="topic-en-seestar" xml:lang="en"><title>Check for Seestar acquisitions</title><prolog><metadata><othermeta name="source" content="docs/SEESTAR.en.md" /><othermeta name="source-sha256" content="433a4c8e9547a516f2eaf0293647170117837d8d1ca025e93a99a25c9596f690" /></metadata></prolog><body><p><xref href="../fr/SEESTAR.dita#topic-fr-seestar" format="dita">Version française</xref></p><p>An <ph outputclass="strong">acquisition</ph> is an image file recorded during an observing session.
+<ph outputclass="code">--seestar-path FOLDER</ph> adds archive checks to terminal, TXT, and PDF reports without filtering the observing list.
+The path points to the MyWorks folder, for example <ph outputclass="code">E:\MyWorks</ph>. It can change each time.
+Without this option, no Seestar check occurs. Reports retain their previous columns.</p><section id="s-read-only-access" outputclass="heading-level-2"><title>Read-only access</title><p>The scanner reads folder and file names and metadata only.
+<ph outputclass="strong">Metadata</ph> describes a file, such as its size, without reading its image content.
+It does not open images or FITS files. FITS is a scientific image format.
+It creates no cache and never renames, moves, deletes, or changes source files or their attributes.
+It runs no program found in the archives.
+The <ph outputclass="code">.git</ph>, <ph outputclass="code">.cache</ph>, and <ph outputclass="code">__pycache__</ph> folders are ignored.
+Symbolic links and junctions, which redirect filesystem paths, are not followed.
+Their presence conservatively makes the inventory incomplete.</p><p>TXT/PDF destinations are resolved before processing and checked again before writing.
+Export below the source root is rejected, including through a link or relative path.
+If the Windows source volume differs from the software's volume, the whole source volume is protected against exports.
+Existing output files with multiple hard links are rejected. Hard links give several names to the same file.
+The PDF API also applies this protection before creating its temporary file.</p><p>Since ECC-A, <ph outputclass="code">--overwrite</ph> allows deliberate replacement of an existing ordinary report.
+It never allows replacement of an acquisition in protected archives.
+Inputs, cache, and software resources also remain protected.
+Links/junctions in an export destination are rejected even outside archives.
+TXT now uses the same atomic per-file preparation as PDF; see the <xref href="EXPORTS.dita#topic-en-exports" format="dita">export guide</xref>.
+Atomic publication makes one completed file available in a single filesystem operation.
+The two exports remain independent.</p><p>This is an application policy. The software does not remount the disk read-only or change its permissions.
+Shell output redirection is outside this protection. Do not redirect terminal output to the source disk.
+Store reports in <ph outputclass="code">local/</ph> on the project disk, never in the archives.</p></section><section id="s-recognition-rules" outputclass="heading-level-2"><title>Recognition rules</title><p>The scanner recognises Seestar acquisition names starting with <ph outputclass="code">Stacked_</ph> or <ph outputclass="code">Light_</ph>.
+These prefixes must be followed by a target name and an exposure such as <ph outputclass="code">_10.0s_</ph>.
+An image count can follow the prefix. <ph outputclass="strong">Synthetic</ph> examples:</p><pre xml:space="preserve" outputclass="codeblock language-text">MyWorks/M 31/Stacked_20_M 31_10.0s_LP_20260815-210000.fit
+MyWorks/NGC 869-sub/Light_NGC 869_10.0s_LP_20260815-210000.fit
+</pre><p>Accepted extensions are <ph outputclass="code">.fit</ph>, <ph outputclass="code">.fits</ph>, <ph outputclass="code">.fts</ph>, <ph outputclass="code">.jpg</ph>, <ph outputclass="code">.jpeg</ph>, <ph outputclass="code">.png</ph>, <ph outputclass="code">.tif</ph>, and <ph outputclass="code">.tiff</ph>, regardless of letter case.
+Empty files and thumbnails ending in <ph outputclass="code">_thn</ph>, <ph outputclass="code">_thumb</ph>, or <ph outputclass="code">_thumbnail</ph> are excluded.
+A folder bearing an object's name is insufficient without a recognised acquisition.</p><p>M, NGC, IC, and C identifiers are normalised for spaces, leading zeros, and letter case.
+Component suffixes are preserved.
+The chosen name, catalogue designation, and displayed aliases are used. An <ph outputclass="strong">alias</ph> is another name for the same entry.
+Explicit Messier/Caldwell mappings in bundled data are available even in single-catalogue mode.
+An <ph outputclass="code">M 31</ph> acquisition can therefore be found for NGC224.</p><p>There is no matching by angular proximity, interpretation of common names, or reading of the FITS <ph outputclass="code">OBJECT</ph> header.
+A differently named file can be ignored.
+Groups and components remain distinct: an NGC869 image does not prove acquisition of the whole C14 group.
+For GCVS, only the explicit catalogue name is matched. Other designations are not inferred.</p></section><section id="s-meaning-of-statuses" outputclass="heading-level-2"><title>Meaning of statuses</title><p>The interface currently uses French labels. The table explains their meaning without changing them.</p><simpletable><sthead><stentry>Status shown</stentry><stentry>Meaning</stentry></sthead><strow><stentry>Fait (empilé)</stentry><stentry>At least one recognised, non-empty <ph outputclass="code">Stacked_</ph> file matches the target.</stentry></strow><strow><stentry>Brutes seules</stentry><stentry>At least one recognised <ph outputclass="code">Light_</ph> file exists; a complete scan found no stack.</stentry></strow><strow><stentry>Brutes (incomplet)</stentry><stentry>Raw frames were found, but a stack could exist in an unreadable part.</stentry></strow><strow><stentry>Non trouvé</stentry><stentry>No recognised acquisition matched after a complete scan.</stentry></strow><strow><stentry>Indéterminé</stentry><stentry>No evidence was found and the scan was incomplete, for example because access was denied.</stentry></strow></simpletable><p>A <ph outputclass="strong">stack</ph> combines several exposures. <ph outputclass="strong">Raw frames</ph> are individual exposures before that combination.
+The summary gives the consulted root and incident count without publishing the file list.
+Positive evidence remains positive if another folder is unreadable.
+A missing root, a file instead of a folder, or a linked root gives an explicit error before report processing.</p><p><ph outputclass="code">Fait</ph> means a recognised archive exists. It does not establish scientific validity, integration time, framing, content, or quality.
+<ph outputclass="code">Non trouvé</ph> does not mean “never photographed”.</p></section><section id="s-hyg-stellar-designations" outputclass="heading-level-2"><title>HYG stellar designations</title><p>For Bayer/Flamsteed, Greek letters, HYG abbreviations, and spelled-out names are explicitly matched: <ph outputclass="code">α Lyr</ph>, <ph outputclass="code">Alp Lyr</ph>, <ph outputclass="code">alpha Lyr</ph>.
+Component indices are preserved.
+The Flamsteed number, exact common name, and HYG key can also identify an entry.
+Common names are not extended through resemblance or position.</p><p>A name shared by several HYG entries is not evidence for each entry.
+Without other unique evidence, a file with that name produces <ph outputclass="strong">Indéterminé (nom partagé)</ph> (“undetermined: shared name”).
+An explicit identifier such as <ph outputclass="code">HYG 36744</ph> can resolve the ambiguity.
+Other catalogues retain their previous naming rules.</p></section><section id="s-checking-and-privacy" outputclass="heading-level-2"><title>Checking and privacy</title><p>Artificial objects use an explicit <ph outputclass="code">NORAD25544</ph> / <ph outputclass="code">SATCAT25544</ph> number or the full COSPAR designation <ph outputclass="code">1998-067A</ph>.
+A bare number or common name shared by several pieces is not evidence.
+CelesTrak cache checks and state files remain outside the protected source root.</p><p>Comets use their full designations: <ph outputclass="code">161P</ph>, <ph outputclass="code">C/2023 A3</ph>, <ph outputclass="code">73P-B</ph>.
+Filename forms such as <ph outputclass="code">C_2023_A3</ph> are explicitly normalised.
+A shared name such as ATLAS alone is not an identity. A fragment is not treated as its parent.
+Catalogue update caches receive the same boundary protections before writing when a Seestar root is supplied.</p><p>For asteroids, prefer an explicit name such as <ph outputclass="code">MPC4</ph>.
+The exact source name (<ph outputclass="code">Vesta</ph>), <ph outputclass="code">4 Vesta</ph>, or <ph outputclass="code">(4) Vesta</ph> is also recognised.
+<ph outputclass="code">M4</ph>, <ph outputclass="code">C4</ph>, and the bare number <ph outputclass="code">4</ph> are never treated as Vesta.
+A recognised acquisition does not mean that the asteroid still occupies the same field today.
+All source-disk protections also apply to these objects.</p><p>Ordinary tests use synthetic archives in temporary test directories.
+They do not use the user's Seestar disk.
+The authorised real manual trial kept reports only in <ph outputclass="code">local/</ph>, which Git ignores.
+Archive presence and paths can be personal information. Do not attach them automatically to public contributions.</p></section></body></topic>

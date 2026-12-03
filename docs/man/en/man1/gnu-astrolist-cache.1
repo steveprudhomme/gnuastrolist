@@ -1,0 +1,86 @@
+.\" SPDX-FileCopyrightText: 2026 Steve Prud'Homme
+.\" SPDX-License-Identifier: GPL-3.0-or-later
+.\" Generated from DITA; edit the .dita source, not this file.
+.TH GNU-ASTROLIST-CACHE 1 "2026-12-03" "GNU Astrolist" "GNU Astrolist"
+.SH "NAME"
+gnu\-astrolist\-cache \- inspect or trim a local catalogue cache
+.SH "SYNOPSIS"
+
+        gnu\-astrolist\-cache
+\-\-cache\-dir DIRECTORY [\-\-keep COUNT] [\-\-apply] [\-\-seestar\-path DIRECTORY]
+.SH "DESCRIPTION"
+This command manages only a recognised GNU Astrolist cache. A cache stores local catalogue copies. A generation contains a catalogue, its metadata, and its saved sources. A family groups a catalogue's generations; satellites and debris share their family.
+.PP
+By default, the command simulates retention, meaning the choice of copies to keep. It downloads nothing and deletes nothing. Only \-\-apply authorises deletion. It neither creates an empty cache nor purges an arbitrary directory.
+.PP
+Validation checks allowed files, metadata, hashes, and catalogue contents, among other requirements. A hash identifies a file's contents. The command rejects unknown content instead of guessing whether it can be deleted.
+.SH "OPTIONS"
+.TP
+.B "\-h, \-\-help"
+Show help and exit, without reading or modifying the cache.
+.TP
+.B "\-\-cache\-dir DIRECTORY"
+Required root of an existing controlled cache. No default directory. Relative paths start from the current directory. The filesystem root, home directory, and unknown contents are rejected. Symbolic links, junctions, special files, and hard\-linked files are rejected.
+.TP
+.B "\-\-keep COUNT"
+Number of valid generations to keep per family; default: 1. Integer greater than or equal to 1. Generations are ordered by validated retrieval date, not merely directory date. Satellites and debris share one family. If a present family has no valid generation, all deletion is refused.
+.TP
+.B "\-\-apply"
+Apply the deletion plan to the specified cache. Without this option, only a simulation is displayed. Application can delete surplus valid generations and recognised invalid generations. This deletion has no automatic undo. First review the simulation with the same parameters and keep a local backup if needed.
+.TP
+.B "\-\-seestar\-path DIRECTORY"
+Declare an existing Seestar root to protect read\-only. No default root. The cache must never be inside these archives or on Seestar storage. This option protects paths; it neither inventories acquisitions nor makes the drive physically read\-only.
+.SH "EXAMPLES"
+Prerequisite: an existing GNU Astrolist cache under local/catalog\-cache, on the computer and outside archives. These examples neither create a cache nor contact a provider.
+.PP
+1. Inspect the plan while keeping two valid generations per family.
+.PP
+.nf
+gnu\-astrolist\-cache \-\-cache\-dir local/catalog\-cache \-\-keep 2
+.fi
+.PP
+Expected result: DRY RUN (no changes), followed by KEEP and possibly WOULD REMOVE. No file is deleted.
+.PP
+2. Only after review and authorisation, apply the proposed deletion.
+.PP
+.nf
+gnu\-astrolist\-cache \-\-cache\-dir local/catalog\-cache \-\-keep 2 \-\-apply
+.fi
+.PP
+Expected result: APPLIED, followed by KEEP and possibly REMOVED. This second command really deletes files; do not run it merely to read this manual.
+.SH "FILES"
+Recognised generations reside under the explicit \-\-cache\-dir root. They contain the catalogue, metadata.json, and declared sources named source\- followed by their hash. Some families allow specific associated files. Recognised lock and provider\-state files are retained.
+.PP
+Simulation creates no lock and writes no report. With \-\-apply, the command locks the cache before application. It checks path identities again before each batch. Removed files are not moved to a recycle bin.
+.SH "EXIT STATUS"
+0: simulation or application completed, even if no deletion was needed; help displayed.
+.PP
+2: invalid arguments or retention refused because of a file, validation, path, or lock\-wait error. Unexpected exceptions can produce a Python traceback and a nonzero status.
+.SH "DIAGNOSTICS"
+DRY RUN (no changes) indicates a simulation without modification. KEEP identifies a retained generation. WOULD REMOVE identifies a proposed deletion.
+.PP
+APPLIED indicates that plan application completed. REMOVED identifies a removed generation. These labels remain English in the current interface.
+.PP
+Cache retention refused indicates rejection. An unknown file or a family without a valid copy can cause it. Check the chosen directory; do not bypass checks by renaming an unknown file.
+.PP
+If an error or interruption occurs during application, some deletions can already have happened. Inspect the cache before retrying. No global rollback is guaranteed.
+.SH "LIMITATIONS"
+The command is strictly offline; it has neither an \-\-offline option nor an \-\-overwrite option. It does not check future remote services. Software validation of a generation does not prove astronomical accuracy.
+.PP
+A simulation can become stale if another process changes the cache. With \-\-apply, the command recalculates and checks the plan under a lock. A previously displayed plan does not guarantee a later application result.
+.PP
+Never use this command on Seestar storage or archives. No cache, temporary file, report, deletion, or attribute change is allowed there. Protection depends on declared paths and does not change drive permissions. Shell redirection can write outside application control.
+.PP
+Retention does not change licences or reconstruct a missing source. Keep rights notices and references before any redistribution. Orbital limits and unknown magnitudes still apply in gnu\-astrolist.
+.PP
+The text manual follows the bilingual charter without WCAG, ISO, or STE certification. Beginner trials and rendering accessibility checks remain separate from software tests.
+.SH "SEE ALSO"
+gnu\-astrolist(1), man(1), man(7).
+.PP
+In the repository: docs/man/README.en.md, docs/CATALOG_UPDATES.en.md, docs/SEESTAR.en.md, PRIVACY.en.md, and LICENSE\-NOTICE.en.md.
+.PP
+Repository: https://github.com/steveprudhomme/gnuastrolist
+.SH "AUTHORS"
+Steve Prud'homme and GNU Astrolist contributors.
+.SH "LICENSE"
+Original software: GPL\-3.0\-or\-later. Read the original LICENSE text. Data retain their own conditions, described in LICENSE\-NOTICE.en.md and source notices. This manual does not replace legal texts.

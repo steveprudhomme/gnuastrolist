@@ -1,5 +1,10 @@
 # Catalogue NGC embarqué
 
+[English version](NGC_SOURCE.en.md)
+
+NGC signifie Nouveau Catalogue Général. Une magnitude décrit la luminosité; V désigne la bande de mesure utilisée ici.
+Une empreinte SHA-256 permet de vérifier le contenu d'un fichier.
+
 Le fichier `ngc.csv.gz` est dérivé du fichier `database_files/NGC.csv` du projet
 [OpenNGC](https://github.com/mattiaverga/OpenNGC), révision
 `be3cd6c5498806a2fbb2f7e0452ef802dbb02be0`, déjà récupéré le 16 novembre 2026
@@ -9,7 +14,7 @@ Attribution : Mattia Verga et contributeurs OpenNGC. Données dérivées sous
 **CC BY-SA 4.0**, référence `doi:10.21938/y.1ejWUD_MQ6b_eDFoVbbw`.
 Les transformations sont la sélection des entrées NGC, la conversion des
 coordonnées J2000 en degrés, la normalisation des noms et la compression CSV.
-Ces données ne sont pas relicenciées sous GPL.
+J2000 désigne le repère des coordonnées. Ces données ne sont pas relicenciées sous GPL.
 
 ## Périmètre et dénombrement
 
@@ -33,6 +38,8 @@ dimensions de chaque ligne représentent cette entrée, sans fusion de composant
 
 ## Photométrie et provenance
 
+La photométrie mesure la luminosité.
+
 La magnitude est exclusivement `V-Mag` d'OpenNGC; les bandes B/J/H/K et la
 magnitude de l'étoile centrale d'une nébuleuse planétaire ne la remplacent pas.
 Il y a **3 506 valeurs V disponibles** et **4 592 valeurs absentes**.
@@ -46,12 +53,17 @@ n'est interrogé dans ce lot. Le type de NGC1976 est `Cl+N` dans cette révision
 
 ## Reconstruction hors réseau
 
+Prérequis : disposer d'un fichier local `NGC.csv` correspondant à l'empreinte ci-dessous.
+
+1. Depuis la racine du projet, exécuter la commande suivante.
+
 ```text
 python scripts/build_ngc_catalog.py --source NGC.csv --retrieved-on 2026-11-16 --output src/gnu_astrolist/data/ngc.csv.gz
 ```
 
+Résultat attendu : le générateur crée `ngc.csv.gz` depuis les sources locales.
+
 Le fichier local doit avoir l'empreinte SHA-256 suivante, vérifiée par défaut :
 `54abea0b57b0a103831bfc7a8e3a99a23acfbf4bb581fcf3d8af539cbb826c84`.
-Le gzip est déterministe avec horodatage nul. Pour une nouvelle révision,
-examiner les différences et mettre à jour la notice et les tests avant de
-fournir sa nouvelle empreinte via `--expected-sha256`.
+Le gzip est déterministe avec horodatage nul. Pour une nouvelle révision, examiner d'abord les différences.
+Mettre à jour la notice et les tests avant de fournir sa nouvelle empreinte via `--expected-sha256`.

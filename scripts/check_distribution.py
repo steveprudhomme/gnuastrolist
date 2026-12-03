@@ -5,6 +5,7 @@
 import argparse
 import csv
 import gzip
+import hashlib
 import io
 import json
 import tarfile
@@ -72,9 +73,51 @@ def main() -> None:
             for resource in ('versioning.toml', 'changes/README.md', 'changes/altmax.toml',
                              'changes/versioning.toml', 'scripts/versioning.py',
                              'tests/test_versioning.py', 'docs/VERSIONNAGE.md',
-                             'docs/images/versionnage.svg'):
+                             'docs/images/versionnage.svg', 'README.en.md',
+                             'AGENTS.en.md', 'docs/redaction/README.md',
+                             'docs/redaction/README.en.md', 'docs/redaction/migration.json',
+                             'docs/redaction/ressources.json', 'docs/DEPANNAGE.md',
+                             'docs/DEPANNAGE.en.md', 'docs/images/documentation-bilingue.svg',
+                             'docs/dita/manual-fr.ditamap', 'docs/dita/manual-en.ditamap',
+                             'docs/dita/fr/README.dita', 'docs/dita/en/README.dita',
+                             'docs/man/fr/man1/gnu-astrolist.1',
+                             'docs/man/en/man1/gnu-astrolist.1',
+                             'docs/man/fr/man1/gnu-astrolist-cache.1',
+                             'docs/man/en/man1/gnu-astrolist-cache.1',
+                             'docs/man/fr/gnu-astrolist.dita',
+                             'docs/man/en/gnu-astrolist.dita',
+                             'scripts/build_dita_manual.py', 'scripts/build_man_pages.py',
+                             'scripts/check_documentation.py',
+                             'docs/GUIDE_UTILISATEUR.md', 'docs/GUIDE_UTILISATEUR.en.md',
+                             'docs/PUBLICATION.md', 'docs/PUBLICATION.en.md',
+                             'docs/manual/fr/GNU-Astrolist-manuel.pdf',
+                             'docs/manual/en/GNU-Astrolist-manual.pdf',
+                             'docs/manual/manifest.json',
+                             'docs/publication/manual-fr.ditamap',
+                             'docs/publication/manual-en.ditamap',
+                             'docs/publication/fr/NOTICE.dita',
+                             'docs/publication/en/NOTICE.dita',
+                             'docs/publication/pdf/catalog.xml',
+                             'docs/publication/pdf/fo/attrs/custom.xsl',
+                             'docs/publication/html5/manual.css',
+                             'docs/publication/tools.example.json',
+                             'docs/man/manual-fr.ditamap', 'docs/man/manual-en.ditamap',
+                             'scripts/publish_manual.py', 'scripts/manual_sources.py',
+                             'scripts/build_publication_maps.py', 'scripts/build_manual_info.py',
+                             'scripts/check_manual_outputs.py', 'scripts/validate_manual_grammar.py',
+                             'scripts/run_texi2any_wsl.py'):
                 assert any(k.endswith('/' + resource) for k in files), (path, resource)
             assert any(k.endswith('/tests/data/asteroid_horizons.json') for k in files), path
+            manifests = [v for k, v in files.items() if k.endswith('/docs/manual/manifest.json')]
+            references = json.loads(manifests[0])['files']
+            assert {item['path'] for item in references} == {
+                'docs/manual/fr/GNU-Astrolist-manuel.pdf',
+                'docs/manual/en/GNU-Astrolist-manual.pdf',
+            }, path
+            for item in references:
+                contents = [v for k, v in files.items() if k.endswith('/' + item['path'])]
+                assert len(contents) == 1 and contents[0].startswith(b'%PDF-'), (path, item['path'])
+                assert hashlib.sha256(contents[0]).hexdigest() == item['sha256'], (path, item['path'])
             assert any(k.endswith('/tests/data/comet_horizons.json') for k in files), path
             for image in ('caldwell-parcours.svg', 'validation-locale.svg', 'ngc-selection.svg',
                           'multiple-catalogues.svg', 'seestar-lecture-seule.svg',

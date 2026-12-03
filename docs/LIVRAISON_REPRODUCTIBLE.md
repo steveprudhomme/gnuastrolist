@@ -1,5 +1,9 @@
 # Environnements et livraison reproductibles — ECC-D
 
+[English version](LIVRAISON_REPRODUCTIBLE.en.md)
+
+Un verrou fixe les versions des dépendances pour un environnement donné.
+Une empreinte permet de contrôler l'intégrité d'un fichier.
 Le projet dispose de quatre verrous avec versions exactes et empreintes :
 Windows/Linux x86-64, Python 3.11/3.13. NumPy est une dépendance directe, car le
 code l'importe directement. La procédure de reconstruction est dans
@@ -12,20 +16,24 @@ sous `local/`. Aucun outil n'est installé globalement.
 
 ## Procédure
 
-1. Installer un correctif récent de la version Python choisie, puis créer
-   l'environnement isolé selon le guide des verrous.
-2. Installer le fichier correspondant avec `--require-hashes`.
-3. Installer le projet avec `--no-deps --no-build-isolation` et vérifier
-   `pip check` (ou `uv pip check` dans l'environnement géré).
-4. Exécuter les tests et contrôles du dépôt, construire wheel/sdist et vérifier
-   leur contenu. Installer la wheel dans un environnement distinct et lancer
-   les dix sélections ainsi que les exports hors ligne, hors du dossier source.
-5. Produire l'inventaire local :
+1. Installer un correctif récent de la version Python choisie.
+2. Créer l'environnement isolé selon le guide des verrous.
+3. Installer le fichier correspondant avec `--require-hashes`.
+4. Installer le projet avec `--no-deps --no-build-isolation`.
+5. Vérifier `pip check`, ou `uv pip check` dans l'environnement géré.
+6. Exécuter les tests et contrôles du dépôt.
+7. Construire les archives wheel et sdist.
+8. Vérifier leur contenu.
+9. Installer la wheel dans un environnement distinct.
+10. Hors du dossier source, lancer les dix sélections et les exports hors ligne.
+11. Produire l'inventaire local :
 
 ```powershell
 local/ecc-dev/Scripts/python scripts/environment_manifest.py --dist dist --output local/environment-manifest.json
 ```
 
+Une wheel est une archive d'installation Python. Une sdist contient les sources.
+Un SBOM est un inventaire structuré des composants logiciels.
 Cet inventaire contient les dépendances d'exécution, leurs licences déclarées
 et les empreintes des archives/verrous. Il ne contient ni chemins personnels,
 ni inventaire Seestar. Il n'est pas un SBOM normalisé ou une signature. Un

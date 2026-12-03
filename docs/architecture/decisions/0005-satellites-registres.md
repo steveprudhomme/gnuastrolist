@@ -1,5 +1,14 @@
 # 0005 — Séparer les passages SGP4 des identités et registres
 
+[English version](0005-satellites-registres.en.md)
+
+Les éléments moyens décrivent une orbite pour ce modèle de calcul. SGP4 calcule son mouvement.
+Un repère définit comment exprimer les positions. Un moteur héliocentrique prend le Soleil comme centre.
+GP/OMM décrit les données orbitales; une époque est leur instant de référence.
+L’échantillonnage calcule les positions à des instants successifs. La magnitude mesure la luminosité.
+PAY, R/B et DEB distinguent les charges utiles, corps de fusée et débris.
+Une génération atomique publie ensemble un jeu cohérent de données.
+
 Statut : accepté localement, 2026-11-17.
 
 Les éléments moyens des satellites artificiels exigent SGP4 et un repère TEME.
@@ -13,9 +22,8 @@ appliquer de dates saisonnières ou de magnitude fictive. SGP4 est une dépendan
 déclarée, MIT, vérifiée avec les cas de référence Vallado et les repères Astropy.
 
 `satcat.py` conserve les numéros NORAD étendus et COSPAR complets, vérifie leur
-cohérence et garde les types PAY/R/B/DEB distincts. UNOOSA est un enrichissement
-administratif importé localement, sans format officiel d'export revendiqué ni
-affirmation de non-immatriculation en l'absence d'extrait.
+cohérence et garde les types PAY/R/B/DEB distincts. UNOOSA est un enrichissement administratif importé localement.
+Aucun format officiel d’export n’est revendiqué. L’absence d’extrait ne prouve pas une absence d’immatriculation.
 
 La copie embarquée est une sélection annoncée de deux groupes CelesTrak.
 Les mises à jour des deux sélections partagent une génération atomique contenant

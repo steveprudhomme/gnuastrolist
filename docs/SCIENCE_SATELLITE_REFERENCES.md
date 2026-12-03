@@ -1,10 +1,30 @@
 # ECC-H — Références satellitaires calculées
 
+[English version](SCIENCE_SATELLITE_REFERENCES.en.md)
+
+Un TLE décrit des éléments orbitaux sur deux lignes. Un calcul topocentrique exprime la position depuis le site d’observation.
+La propagation calcule le mouvement orbital. Un repère définit comment exprimer les coordonnées.
+TEME et ITRS sont des repères; ITRS tourne avec la Terre. WGS84 définit ici la forme ellipsoïdale de la Terre.
+Une époque est l’instant de référence d’une orbite. Une fixture fournit les données fixes d’un test.
+UTC est la référence temporelle civile; UT1 décrit la rotation terrestre; TT désigne le temps terrestre.
+MJD représente le temps par un compte de jours; xp et yp décrivent le mouvement du pôle.
+EOP désigne les paramètres d’orientation terrestre. Les secondes intercalaires maintiennent le temps civil proche de la rotation terrestre.
+Une séparation sphérique mesure l’angle entre deux directions du ciel. Le zénith est la direction juste au-dessus de nous.
+La magnitude mesure la luminosité; la photométrie concerne les mesures de luminosité.
+Une bissection partage un intervalle de recherche en deux parties égales.
+Un venv est un environnement Python isolé. Une éphéméride est une table de positions astronomiques.
+SHA-256 calcule une empreinte pour vérifier le contenu d’un fichier. Une API est une interface de programmation.
+Les liens symboliques, jonctions et liens physiques peuvent donner un autre chemin à un fichier ou dossier.
+
 Ces références sont des **calculs**, pas des observations. Elles comparent les
 transformations topocentriques complètes. Elles ne mesurent pas l'erreur réelle
 d'une orbite TLE, ni la précision d'un télescope.
 
 ![Schéma explicatif des deux chaînes indépendantes](images/ecc-h-reference.svg)
+
+Le schéma synthétique porte des libellés français. Skyfield calcule les positions et soustrait le site dans la chaîne de référence.
+La chaîne testée utilise SGP4 et Astropy pour les transformations de coordonnées et la soustraction du site.
+Les deux chaînes partagent les entrées orbitales et d’orientation terrestre. Elles comparent hauteur, azimut et distance sans positions observées.
 
 ## Sources, licences et acquisition
 
@@ -18,9 +38,8 @@ Cette date désigne notre extraction, pas la première publication des données.
 | Sites | Greenwich 51,4779°/0°/46 m; grille équatoriale 0°/0°/0 m; exemple urbain Sydney −33,8688°/151,2093°/0 m | Paramètres publics d'exemple, sans domicile ni mesure géodésique revendiquée. Les hauteurs choisies définissent le calcul. |
 
 Les TLE sélectionnés sont NORAD **5, 6251, 8195, 14128**, couvrant orbites
-proche, excentrique, résonante et presque géosynchrone. Les noms, heures et
-chiffres des TLE sont ceux du paquet; seules les 69 colonnes TLE sont conservées,
-sans les plages de vérification ajoutées par Vallado après la ligne 2.
+proche, excentrique, résonante et presque géosynchrone. Les noms, heures et chiffres des TLE sont ceux du paquet.
+Seules les 69 colonnes TLE sont conservées, sans les plages de vérification ajoutées par Vallado après la ligne 2.
 
 Sources primaires consultées : [SGP4 2.25 et origine Vallado](https://pypi.org/project/sgp4/2.25/),
 [guide satellites Skyfield](https://rhodesmill.org/skyfield/earth-satellites.html),
@@ -69,11 +88,10 @@ topocentrique en kilomètres. Aucune réfraction, aucun temps de trajet lumineux
 aucun relief et aucune correction météorologique. Les décalages célestes dX/dY
 ne sont pas utilisés par ces transformations TEME. La magnitude reste inconnue.
 
-La fixture contient 36 positions : quatre TLE × trois sites × trois instants
-(époque Skyfield convertie en datetime UTC à la microseconde, +30 min, +90 min).
-Deux positions supplémentaires encadrent un lever géométrique de NORAD 6251 à
-Greenwich : recherche indépendante à la minute sur 24 h, puis 30 bissections,
-et instants à −2/+2 s. Ce ne sont pas les bornes observées d'un passage.
+La fixture contient 36 positions : quatre TLE × trois sites × trois instants.
+Ces instants sont l’époque Skyfield convertie en datetime UTC à la microseconde, +30 min et +90 min.
+Deux positions supplémentaires encadrent un lever géométrique de NORAD 6251 à Greenwich.
+La recherche indépendante avance à la minute sur 24 h, puis effectue 30 bissections, avec des instants à −2/+2 s. Ce ne sont pas les bornes observées d'un passage.
 
 ## Critères et résultats
 
@@ -106,13 +124,20 @@ visible, aucune alerte n'est masquée.
 
 Seule la préparation facultative du venv télécharge les paquets depuis PyPI.
 Ne pas installer Skyfield comme dépendance applicative ou de tests ordinaires.
-Dans un venv dédié local, installer les versions de génération :
+Cette procédure de reconstruction ne constitue pas une autorisation d’installation.
+Dans un venv dédié local :
+
+1. Créer l’environnement avec la première commande.
+2. Installer les versions de génération avec la deuxième commande.
+3. Lancer le générateur avec la troisième commande.
 
 ```powershell
 python -m venv local/reference-venv
 local/reference-venv/Scripts/python.exe -m pip install --index-url https://pypi.org/simple skyfield==1.54 sgp4==2.25 numpy==2.5.5 jplephem==2.24 astropy-iers-data==0.2025.12.22.0.40.30
 local/reference-venv/Scripts/python.exe scripts/generate_satellite_reference.py --iers-file local/reference-venv/Lib/site-packages/astropy_iers_data/data/eopc04.1962-now --output local/satellite-reference-rebuilt.json
 ```
+
+Résultat attendu : un JSON reconstruit sous `local/`, avec vérification des empreintes sources par le générateur.
 
 Comparer le JSON reconstruit à [la fixture](../tests/data/satellite_reference.json).
 Le script refuse une empreinte source différente. Le SHA-256 du générateur
@@ -132,9 +157,12 @@ y compris un alias, est refusée avant les calculs. Les liens symboliques,
 jonctions et fichiers avec plusieurs liens physiques sont refusés sur les
 sources et destinations. Un fichier existant exige `--overwrite`; la
 publication du JSON est atomique et préserve une destination créée entre-temps
-en l'absence de cette option. Pour actualiser la fixture versionnée, générer
-d'abord sous `local/`, contrôler les valeurs et l'empreinte, puis copier
-explicitement le résultat vers `tests/data/` dans le travail de développement.
+en l'absence de cette option.
+Pour actualiser la fixture versionnée :
+
+1. Générer le résultat sous `local/`.
+2. Contrôler les valeurs et l'empreinte.
+3. Copier explicitement le résultat vers `tests/data/` dans le travail de développement.
 
 Les tests ordinaires lisent seulement le JSON, sans Skyfield installé, avec le
 blocage réseau global de `tests/conftest.py`. Le scénario de performance distinct

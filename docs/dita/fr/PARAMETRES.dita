@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA 1.3 Base Topic//EN" "basetopic.dtd">
+<topic id="topic-fr-parametres" xml:lang="fr-CA"><title>Paramètres vérifiés avant traitement — ECC-C</title><prolog><metadata><othermeta name="source" content="docs/PARAMETRES.md" /><othermeta name="source-sha256" content="d35679c237d860520f49d1716667e76ed5f9b17b13e5c7cc848418d085bff90a" /></metadata></prolog><body><p><xref href="../en/PARAMETRES.dita#topic-en-parametres" format="dita">English version</xref></p><p>La commande vérifie les nombres, le calendrier, le champ, les budgets et la configuration des actualisations.
+Elle le fait avant de modifier la politique IERS, d'actualiser les catalogues, de demander la météo ou de produire un rapport.
+IERS fournit des données d'orientation de la Terre pour les calculs.
+Un refus de ce précontrôle conserve donc les rapports et ne crée pas de cache.
+Les protections d'entrées et de destinations <xref href="EXPORTS.dita#topic-fr-exports" format="dita">ECC-A</xref> restent actives.</p><p>L'<ph outputclass="strong">azimut</ph> est la direction depuis le nord vers l'est.
+La <ph outputclass="strong">hauteur</ph> d'un objet est son angle au-dessus de l'horizon.
+L'<ph outputclass="strong">altitude du site</ph> désigne la hauteur du lieu terrestre par rapport au niveau de référence.
+La <ph outputclass="strong">magnitude</ph> décrit la luminosité : un petit nombre signifie plus brillant.
+<ph outputclass="strong">GP</ph> désigne les éléments orbitaux utilisés par le modèle des satellites.
+Une <ph outputclass="strong">époque</ph> est leur date de référence.</p><section id="s-domaines-acceptés" outputclass="heading-level-2"><title>Domaines acceptés</title><simpletable><sthead><stentry>Réglage</stentry><stentry>Domaine</stentry></sthead><strow><stentry>Latitude</stentry><stentry>−90 à 90 degrés</stentry></strow><strow><stentry>Longitude</stentry><stentry>−180 à 180 degrés</stentry></strow><strow><stentry>Azimuts minimal/maximal</stentry><stentry>0 à 360 degrés</stentry></strow><strow><stentry>Élévations minimale/maximale et centre vertical du champ</stentry><stentry>0 à 90 degrés; minimum ≤ maximum</stentry></strow><strow><stentry>Altitude du site terrestre</stentry><stentry>−1 000 à 10 000 mètres</stentry></strow><strow><stentry>Hauteur solaire maximale du filtre satellite</stentry><stentry>−90 à 90 degrés</stentry></strow><strow><stentry>Magnitude limite</stentry><stentry>Tout nombre fini, y compris négatif; absence permise</stentry></strow><strow><stentry>Pas temporel</stentry><stentry>1 microseconde à 24 heures</stentry></strow><strow><stentry>Nombre de lignes <ph outputclass="code">--limit</ph></stentry><stentry>Entier strictement positif, ou absence de limite</stentry></strow><strow><stentry>Âges de récupération/écart GP maximal</stentry><stentry>Strictement positifs, finis, au plus 23 999 999 976 heures</stentry></strow></simpletable><p>NaN et les infinis sont refusés.
+Ces valeurs numériques spéciales ne représentent pas une mesure finie utilisable.
+Les API numériques refusent aussi les booléens et les chaînes comme coordonnées, magnitudes ou pas.
+Le parseur des durées en heures accepte les chaînes numériques de la CLI, mais pas les booléens JSON.
+La borne des âges correspond aux jours représentables de <ph outputclass="code">timedelta</ph>; elle n'est pas une garantie de précision d'une prévision aussi éloignée.</p><p>L'altitude est celle d'un site terrestre : le logiciel ne traite pas un observateur embarqué dans un satellite.
+Les contrôles de saisie ne remplacent pas les limites scientifiques documentées des modèles et des catalogues.</p></section><section id="s-plafond-du-champ-pour-les-télescopes-intelligents" outputclass="heading-level-2"><title>Plafond du champ pour les télescopes intelligents</title><p><ph outputclass="code">--min-altitude 20 --max-altitude 80</ph> définit une zone de 20° à 80°, bornes incluses.
+Le plafond effectif vaut 90° sans nouvelle option.
+Le centre et la hauteur du champ sont calculés depuis les deux limites.
+Une zone de largeur nulle est acceptée, comme l'ancien cas <ph outputclass="code">--min-altitude 90</ph>; elle exige un échantillon exactement sur cette hauteur, à la tolérance numérique près.</p><p>Les deux limites doivent être finies et respecter <ph outputclass="code">0 ≤ minimum ≤ maximum ≤ 90</ph>.
+Un plafond explicite ne peut pas accompagner <ph outputclass="code">--alt-center</ph>.
+Cette option déplace le champ.
+Sans <ph outputclass="code">--max-altitude</ph>, cet ancien réglage conserve son comportement, y compris le déplacement de la limite basse.
+L'alias <ph outputclass="code">--fov-v</ph> reste accepté.</p><p>La même validation s'applique à <ph outputclass="code">ObservationRequest.max_altitude</ph> et à <ph outputclass="code">FieldOfView.from_automatic_center(maximum_altitude_deg=...)</ph>. <ph outputclass="code">None</ph> signifie absence de nouveau plafond : valeur effective 90° et centre avancé historique encore permis.
+Le nouveau champ de requête est ajouté en dernier, sans modifier les positions des paramètres Python existants.</p><p>Ce plafond règle la recherche, pas la monture.
+Un objet est proposé lorsqu'au moins un échantillon est dans le champ; sa hauteur au début ou à la fin peut dépasser le plafond.
+Les heures « monte/descend » existantes concernent toujours la limite basse, pas le début/fin d'un passage complet sous le plafond.
+Le programme ne certifie ni une pose entière ni l'accessibilité mécanique.</p></section><section id="s-pas-et-budgets--deux-limites-distinctes" outputclass="heading-level-2"><title>Pas et budgets : deux limites distinctes</title><p><ph outputclass="code">--sample-minutes</ph> règle les objets fixes, astéroïdes et comètes. <ph outputclass="code">--satellite-step-seconds</ph> règle les satellites et débris.
+Leurs unités restent différentes; la limite physique de représentation du pas est la même.</p><p>Le pas est le temps entre deux calculs.
+Le budget limite leur nombre.
+Le pas est validé avant conversion, puis arrondi à la microseconde de Python.
+Le nombre exact d'instants est calculé <ph outputclass="strong">en UTC, avant allocation</ph>, en incluant le début et la fin, sans dupliquer une borne :</p><pre xml:space="preserve" outputclass="codeblock language-text">nombre = plafond(durée_en_microsecondes / pas_en_microsecondes) + 1
+</pre><ul><li><p>Objets fixes et petits corps : au plus <ph outputclass="strong">2 000 instants</ph>.</p></li><li><p>Satellites et débris : au plus <ph outputclass="strong">20 000 instants</ph>.</p></li></ul><p>Un pas représentable peut encore dépasser le budget sur une longue plage.
+Pour réduire le nombre d'instants :</p><ol outputclass="start-1"><li><p>Augmenter le pas.</p></li></ol><p>Autre choix : raccourcir la plage. <ph outputclass="code">--limit 3</ph> ne réduit que l'affichage, pas le travail de calcul; il ne contourne pas ce budget.
+En sélection mixte, chaque famille doit respecter son budget.
+Le budget d'une famille absente n'est pas imposé, mais un pas numérique invalide reste une erreur de saisie.</p><p>Les fenêtres sont converties en UTC avant le comptage.
+Une période de même heure civile peut durer 23 ou 25 heures lors d'un changement d'heure; ce sont les heures réellement écoulées qui comptent.
+Les dates/heures civiles ambiguës ou inexistantes restent refusées par le lecteur de calendrier.</p></section><section id="s-exemples" outputclass="heading-level-2"><title>Exemples</title><p>Commande valide pour une liste volontairement vide, sans réseau :</p><pre xml:space="preserve" outputclass="codeblock language-powershell">gnu-astrolist --date 2026-11-17 --time-range 21:00-22:00 --lat 45 --lon 0 --az-min 0 --az-max 360 --min-altitude 10 --objects messier --max-magnitude -20 --sample-minutes 10 --offline
+</pre><p>Sur une heure, dix minutes donnent sept instants.
+Une minute en donne 61.
+Au contraire, <ph outputclass="code">--sample-minutes 1e-20</ph> est trop petit pour être représenté et <ph outputclass="code">--sample-minutes 0.001</ph> dépasse le budget de 2 000 instants sur cette heure.
+Ces commandes sont refusées avant l'actualisation, même avec <ph outputclass="code">--update-catalogs force</ph>.
+La date de l'exemple doit être adaptée à l'observation.</p></section><section id="s-configuration-des-catalogues" outputclass="heading-level-2"><title>Configuration des catalogues</title><p>Le mode, les chemins et les âges sont vérifiés avant d'appeler l'actualisation.
+Un chemin de cache vide ou contenant un caractère nul, une source inconnue, un type incorrect ou un âge non valide est refusé.
+Par exemple, dans un JSON, <ph outputclass="code">true</ph> n'est pas un délai d'une heure.
+Les options explicites conservent leur priorité sur le fichier de configuration; la valeur finalement appliquée est validée.
+Voir <xref href="CATALOG_UPDATES.dita#topic-fr-catalog_updates" format="dita">CATALOG_UPDATES.md</xref>.</p></section><section id="s-portée-des-contrôles" outputclass="heading-level-2"><title>Portée des contrôles</title><p>Les moteurs des objets fixes, petits corps, satellites et Lune réutilisent les contrôles du site et de fenêtre. Cela inclut les sélections vides lorsque leur API les prévoit.
+Les échantillonnages partagent le même comptage.
+Les fichiers de catalogues ne sont pas entièrement décodés pendant ce précontrôle.
+Leurs lecteurs gardent la validation du contenu, des orbites et de la provenance.
+Une erreur de données découverte ensuite n'est donc pas une preuve que tous les traitements précédents ont été annulés.
+Les exports restent atomiques par fichier.</p><p>Les tests utilisent des réglages, configurations et archives Seestar synthétiques.
+Aucun test ne nécessite le vrai disque USB, qui reste source en lecture seule.</p></section></body></topic>

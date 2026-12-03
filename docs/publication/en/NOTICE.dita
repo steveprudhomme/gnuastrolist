@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA 1.3 Base Topic//EN" "basetopic.dtd">
+<topic id="notice-en" xml:lang="en">
+  <title>Read this manual and understand its limits</title>
+  <body>
+    <p>GNU Astrolist is free software under GPL-3.0-or-later. This manual accompanies version 0.11.0.</p>
+    <p>The software currently displays French messages. The English manual explains the labels that are actually displayed.</p>
+    <p>Coordinates are predictions. They guarantee neither telescope pointing nor a successful photograph.</p>
+    <p>This manual and its checks are neither external scientific validation nor WCAG, PDF/UA, ISO, or STE certification.</p>
+    <p>Seestar archives remain read-only sources. Reports, caches, and publication files stay on the computer.</p>
+    <p>Synthetic diagrams are identified and described in text. They do not represent new observations.</p>
+    <p>PDF layout uses the DejaVu fonts supplied by the project. Their <xref href="../../../src/gnu_astrolist/data/fonts/LICENSE_DEJAVU.txt" format="txt">original licence</xref> still applies.</p>
+    <p>The <xref href="../../../LICENSE" format="txt">full software licence</xref> and <xref href="../../../LICENSE-NOTICE.en.md" format="markdown">data attributions</xref> explain the rights attached to each resource.</p>
+  </body>
+</topic>

@@ -1,0 +1,41 @@
+{
+  "validation_date": "2026-12-03",
+  "engine": "XeLaTeX / TeX Live 2026",
+  "shell_escape": false,
+  "manuals": {
+    "fr": {
+      "tex_source": "docs/latex/manuel-fr.tex",
+      "tex_sha256": "eb0843e4cb5da1bbabe47b45f722f6c4cb9ee3689a2e87dc3b0c18f40e527bd1",
+      "local_pdf": "local/manual-pdf/fr/manuel-fr.pdf",
+      "pdf_sha256": "128e8b94de39de1fa417a28b21cc74ba04c7d6823df68f91f6de4e1f2c9d07f4",
+      "pages": 113,
+      "outline_entries": 32,
+      "empty_text_pages": [],
+      "text_outside_page": [],
+      "contact_sheets": 6,
+      "overfull_boxes": 0,
+      "missing_characters": 0,
+      "unresolved_references": 0
+    },
+    "en": {
+      "tex_source": "docs/latex/manuel-en.tex",
+      "tex_sha256": "cedff2a26231d9ee166d60899b6f585f45cf8d941882d46181c89fda20d4265b",
+      "local_pdf": "local/manual-pdf/en/manuel-en.pdf",
+      "pdf_sha256": "72398ebe793fa800edb5b6d4c1ee08854e09ada5d9daf4e32bbbda6d32bac9e2",
+      "pages": 109,
+      "outline_entries": 32,
+      "empty_text_pages": [],
+      "text_outside_page": [],
+      "contact_sheets": 6,
+      "overfull_boxes": 0,
+      "missing_characters": 0,
+      "unresolved_references": 0
+    }
+  },
+  "inspection": "All rendered pages inspected in contact sheets; title, contents, examples and diagrams also reviewed.",
+  "limits": [
+    "No full accessibility audit or PDF/UA claim.",
+    "No beginner trial.",
+    "PDF byte identity between different engines is not guaranteed."
+  ]
+}

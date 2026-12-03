@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA 1.3 Base Topic//EN" "basetopic.dtd">
+<topic id="topic-fr-comets" xml:lang="fr-CA"><title>Comètes : MPC et observations CBAT</title><prolog><metadata><othermeta name="source" content="docs/COMETS.md" /><othermeta name="source-sha256" content="5f4a05e8d6f48c7f7d9ec9543d6aa40e08a7fc4332775f0ad0c92949adc5551d" /></metadata></prolog><body><p><xref href="../en/COMETS.dita#topic-en-comets" format="dita">English version</xref></p><p>Le catalogue <ph outputclass="code">comets</ph> charge les orbites du Minor Planet Center (MPC). Le fichier
+embarqué compte 958 entrées cométaires après exclusion des 15 objets A/.
+La <xref href="../../../src/gnu_astrolist/data/COMET_SOURCE.md" format="markdown" scope="local">notice source</xref> conserve les droits,
+unités, date, empreinte et méthode de reconstruction.</p><ol outputclass="start-1"><li><p>Créer <ph outputclass="code">local</ph> dans le dossier du projet.</p></li><li><p>Exécuter cet exemple :</p></li></ol><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\python -m gnu_astrolist --date 2026-11-17 --time-range 21:00-22:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 0 --az-max 360 --min-altitude 10 --objects comets asteroids --max-magnitude 18 --offline --limit 20 --output-txt local/cometes.txt --output-pdf local/cometes.pdf
+</pre><p>On peut combiner les comètes avec tous les autres catalogues. Le même seuil
+numérique s'applique à la <ph outputclass="strong">magnitude totale estimée des comètes</ph>, et à V pour
+les autres objets (maximum publié pour GCVS). Ce n'est pas une conversion entre
+bandes. Les intitulés et les valeurs des rapports expliquent cette différence.
+<ph outputclass="code">--all-magnitudes</ph> désactive le filtre; une magnitude inconnue reste inconnue.</p><section id="s-position-et-lumière" outputclass="heading-level-2"><title>Position et lumière</title><p>La magnitude exprime la luminosité : un nombre plus petit indique un objet plus brillant.
+V désigne une bande de mesure visuelle.
+Le périhélie est le point de l'orbite le plus proche du Soleil.
+Une conique décrit ici la forme d'une orbite : ellipse, parabole ou hyperbole.
+Alt/Az désigne la hauteur au-dessus de l'horizon et l'azimut, la direction horizontale.</p><p>Le moteur résout les variables universelles de Kepler à partir du périhélie :
+fonctions de Stumpff et encadrement monotone, pour les ellipses, paraboles et
+hyperboles. Les tests analytiques incluent une parabole exacte et la continuité
+près de e=1; la copie MPC actuelle contient des ellipses et hyperboles.
+Le Soleil et la Terre utilisent le modèle Astropy intégré. Temps de lumière,
+position du site et transformations vers Alt/Az sont communs aux astéroïdes.
+Les coordonnées RA/Dec sont l'ascension droite et la déclinaison.
+La fiche calculée utilise le système de référence GCRS à l'instant retenu.</p><p>La magnitude totale est estimée avec les paramètres du fichier MPC :
+<ph outputclass="code">m ≈ H + 5 log10(Δ) + 2,5 k log10(r)</ph>, distances en AU. Ici k est l'exposant
+cométaire du fichier, d'où le facteur 2,5. Il ne s'agit ni du modèle H-G des
+astéroïdes ni d'une mesure V. H ou k absent donne une magnitude inconnue.
+Le modèle ignore les sursauts, la fragmentation, la queue, le dégazage,
+l'extinction et les perturbations planétaires : vérifier Horizons pour un
+pointage précis. Il ne prédit pas si un noyau est encore actif ou intact.</p><p>Le programme filtre champ et magnitude au <ph outputclass="strong">même échantillon</ph>; l'instant local
+affiché correspond à la valeur la plus brillante retenue dans le champ. Un
+passage entre deux échantillons peut être manqué. Réduire le pas pour un objet
+rapide. Les franchissements de hauteur sont recherchés seulement dans la plage.
+Les dates saisonnières et d'opposition ne sont pas calculées pour les comètes.</p><p>L'époque est la date de référence des éléments orbitaux.
+Une époque MPC est requise à ±365 jours de toute la plage, avec le modèle
+planétaire limité à 1900–2100. Les orbites sans époque ou périmées sont exclues
+<ph outputclass="strong">avec effectif annoncé</ph>, sans inventer d'époque. Si aucune n'est exploitable,
+le programme refuse le calcul. Cette borne n'est pas une garantie de précision.
+Actualiser le téléchargement ne rend pas récente une époque ancienne.</p></section><section id="s-actualiser-les-orbites-ou-utiliser-son-fichier" outputclass="heading-level-2"><title>Actualiser les orbites ou utiliser son fichier</title><ol outputclass="start-1"><li><p>Enlever <ph outputclass="code">--offline</ph> pour autoriser la connexion.</p></li><li><p>Ajouter <ph outputclass="code">--update-catalogs if-stale --catalog-age comets=24</ph> pour une vérification au démarrage.</p></li></ol><p>Voir les
+<xref href="CATALOG_UPDATES.dita#topic-fr-catalog_updates" format="dita">réglages de tous les catalogues</xref>.</p><p><ph outputclass="code">--comets-file local/CometEls.txt</ph> ou un fichier <ph outputclass="code">.gz</ph> remplace la copie orbitale
+par un fichier MPC local. Cette option garde la priorité sur les mises à jour
+du cache pour les comètes. Le fichier fourni n'est jamais modifié.</p></section><section id="s-observations-cbaticq-locales" outputclass="heading-level-2"><title>Observations CBAT/ICQ locales</title><p><ph outputclass="code">--cbat-file local/cbat.csv</ph> ajoute un complément d'observations. Le format
+est une transcription locale documentée, <ph outputclass="strong">pas un format officiel d'export CBAT</ph>.
+En-tête obligatoire :</p><pre xml:space="preserve" outputclass="codeblock language-csv">designation,observed_at,magnitude,band,observer,reference,url
+</pre><ul><li><p><ph outputclass="code">designation</ph> : identifiant complet comme <ph outputclass="code">C/2023 A3</ph>, <ph outputclass="code">161P</ph> ou <ph outputclass="code">73P-B</ph>.</p></li><li><p><ph outputclass="code">observed_at</ph> : date et heure ISO 8601 avec fuseau, idéalement UTC avec <ph outputclass="code">Z</ph>.</p></li><li><p><ph outputclass="code">magnitude</ph>, <ph outputclass="code">band</ph> : valeur observée finie et bande originale; aucune conversion V.</p></li><li><p><ph outputclass="code">observer</ph>, <ph outputclass="code">reference</ph>, <ph outputclass="code">url</ph> : attribution, référence de la mesure et URL
+publique CBAT/ICQ/Harvard. Une URL saisie n'est pas une preuve d'authenticité;
+le programme la conserve sans la contacter ni vérifier l'observation à distance.</p></li></ul><p>Tous les champs sont requis. Les doublons exacts et dates sans fuseau sont
+refusés. Pour chaque comète, la plus récente observation <ph outputclass="strong">antérieure ou égale
+au début de la plage</ph> est affichée dans un champ séparé, avec sa date UTC,
+sa bande et sa provenance. Elle ne change ni le filtre ni la magnitude calculée.
+Il n'y a pas de limite d'âge automatique des observations : toujours lire la date.
+Les fragments sont distincts et les noms partagés (ATLAS, PANSTARRS...) seuls ne
+sont jamais utilisés pour réunir des objets. Seestar suit la même règle,
+en lecture seule; <ph outputclass="code">C_2023_A3</ph> et <ph outputclass="code">C/2023 A3</ph> sont rapprochés explicitement.</p><p>Le site CBAT/ICQ n'ayant pas pu être lu pendant ce lot, aucune mesure réelle
+CBAT n'est fournie avec le paquet. Aucune connexion CBAT automatique n'est promise.
+Respecter les droits propres aux extraits des circulaires; ne pas publier son
+CSV sans autorisation. Les tests et le schéma du tutoriel sont synthétiques.</p></section><section id="s-références-indépendantes" outputclass="heading-level-2"><title>Références indépendantes</title><p><xref href="../../../tests/data/comet_horizons.json" format="json" scope="local">Quatre positions JPL Horizons</xref> sont figées
+pour 67P et C/2023 A3 aux 18 novembre 2026, 02:00 et 03:00 UTC, Laval, altitude 0.
+Les requêtes, empreintes et valeurs numériques sont conservées; élévation sans
+réfraction. Sous Astropy 7.2, les écarts angulaires sont inférieurs à 10″.
+Le test n'impose pas un accord photométrique : les paramètres MPC/JPL ne sont
+pas toujours les mêmes, notamment pour 67P. Ces cas ne valident pas toutes les
+comètes. Les tests ordinaires ne contactent aucun service.</p><p>Références : <xref href="https://docs.minorplanetcenter.net/mpc-ops-docs/orbits/comet-orbit-format/" scope="external" format="html">format MPC</xref>,
+<xref href="https://rhodesmill.org/skyfield/kepler-orbits.html" scope="external" format="html">orbites à deux corps et précautions Skyfield</xref>,
+<xref href="https://ssd-api.jpl.nasa.gov/doc/horizons.html" scope="external" format="html">API Horizons</xref>.</p></section></body></topic>

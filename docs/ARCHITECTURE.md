@@ -1,7 +1,22 @@
 # Architecture
 
+[English version](ARCHITECTURE.en.md)
+
+Architecture décrit la répartition des responsabilités du programme.
+CLI désigne l’interface en ligne de commande. La magnitude mesure la luminosité; V désigne la bande photométrique visuelle.
+IERS fournit les données d’orientation terrestre. UTC est la référence temporelle commune utilisée en interne.
+Une grille temporelle est une suite d’instants de calcul. Une empreinte est un identifiant calculé du contenu d’un fichier.
+Un cache conserve des copies réutilisables. Une génération rassemble un ensemble cohérent de ces copies.
+La publication atomique rend le fichier terminé visible en un seul remplacement.
+La propagation calcule une position à un autre instant. H-G désigne ici le modèle de luminosité des astéroïdes.
+Le seeing décrit les effets atmosphériques sur la netteté des images.
+Alt/Az désigne la hauteur au-dessus de l’horizon et l’azimut, la direction horizontale.
+SGP4 calcule le mouvement orbital. TEME et ITRS sont des repères de coordonnées; ITRS tourne avec la Terre.
+GP désigne les éléments orbitaux de perturbations générales; SATCAT fournit les métadonnées du catalogue.
+Une ADR consigne le contexte, le choix et les conséquences d’une décision d’architecture.
+
 Le paquet suit une structure `src/` et expose `gnu-astrolist` ainsi que
-`python -m gnu_astrolist`. `cli.py` valide les arguments et protège les destinations; `application.py`
+`python -m gnu_astrolist`. `cli.py` valide les arguments et protège les destinations. `application.py`
 orchestre les composants via un service testable :
 
 ```text
@@ -10,6 +25,10 @@ arguments → application + time_utils + models → catalog → visibilité → 
                                                            output / pdf_output
                                     moon et weather → résumés du rapport
 ```
+
+Ce schéma textuel synthétique décrit les responsabilités, pas une capture ni un résultat astronomique.
+Les arguments traversent l’application, les outils temporels et les modèles. Les catalogues et la visibilité alimentent `ReportData`.
+Les résumés lunaires et météo rejoignent ce rapport, utilisé par les rendus texte et PDF.
 
 `models.py` définit les objets indépendamment des fournisseurs. `catalog.py`
 charge les CSV compressés via les ressources Python, puis filtre en magnitude.
@@ -102,3 +121,17 @@ ALTMAX ajoute seulement une limite au champ partagé : la CLI et le service
 valident les mêmes bornes dans `FieldOfView`. Les moteurs continuent à appeler
 `contains()`; les rendus lisent les bornes effectives, avec une note publique
 commune sur l'inclusion partielle. Aucun nouveau calcul d'orbite ou pilote matériel.
+
+## Publication du manuel dans quatre formats
+
+Chaque carte `docs/publication/manual-{lang}.ditamap` assemble 18 rubriques : 15 générales, deux commandes et une notice.
+Les guides Markdown alimentent les rubriques générales générées; les commandes et notices sont éditées directement en DITA.
+`scripts/publish_manual.py` publie PDF, HTML5, `man` et GNU Info depuis cet assemblage commun, sans LaTeX.
+DITA-OT 4.4.2 utilise PDF2 avec Apache FOP 2.11 pour le PDF et HTML5 pour le Web.
+Le rendu interne produit les pages `man`; la conversion Texinfo et GNU Texinfo 7.1 produisent Info.
+La sortie exige un nouveau dossier sous `local/`; les outils utilisent des instantanés pour préserver les entrées.
+Une publication incomplète renvoie un code non nul, sans installation automatique ni accès USB.
+L'ancien nom `build_manual_tex.py` reste un relais, soumis à vérification du PDF.
+Les rapports astronomiques ReportLab restent distincts et le numéro courant reste `0.11.0`.
+Voir la [décision 0009](architecture/decisions/0009-publication-dita.md) et le [guide de publication](PUBLICATION.md).
+La [charte bilingue](redaction/README.md) reste obligatoire; les preuves finales sont consignées séparément.

@@ -1,0 +1,198 @@
+.\" SPDX-FileCopyrightText: 2026 Steve Prud'Homme
+.\" SPDX-License-Identifier: GPL-3.0-or-later
+.\" Generated from DITA; edit the .dita source, not this file.
+.TH GNU-ASTROLIST 1 "2026-12-03" "GNU Astrolist" "GNU Astrolist"
+.SH "NOM"
+gnu\-astrolist \- préparer une liste astronomique selon un lieu, une période et un champ
+.SH "SYNOPSIS"
+
+        gnu\-astrolist
+\-\-date YYYY\-MM\-DD \-\-time\-range HH:MM\-HH:MM
+\-\-lat DEGREES \-\-lon DEGREES \-\-az\-min DEGREES \-\-az\-max DEGREES
+\-\-min\-altitude DEGREES \-\-objects CATALOG ... [OPTIONS]
+.SH "DESCRIPTION"
+GNU Astrolist est un prototype libre en ligne de commande. Il sélectionne des objets présents dans un champ horizontal à des instants calculés. Il affiche un rapport et peut écrire des versions TXT et PDF. Il ne pilote pas le télescope. Alt/Az signifie hauteur au\-dessus de l'horizon et direction autour de celui\-ci.
+.PP
+Les valeurs numériques doivent être finies. Les paramètres requis sont la date, la plage horaire, les coordonnées, les bornes horizontales, la hauteur minimale et les catalogues. L'aide et les rapports conservent leurs libellés actuels, principalement français. Une traduction du manuel ne traduit pas le logiciel.
+.SH "OPTIONS"
+.TP
+.B "\-h, \-\-help"
+Afficher l'aide et quitter sans calcul.
+.TP
+.B "\-\-date YYYY\-MM\-DD"
+Date locale obligatoire du début de l'observation.
+.TP
+.B "\-\-time\-range HH:MM\-HH:MM"
+Plage locale obligatoire. Les secondes sont aussi acceptées : HH:MM:SS\-HH:MM:SS. Une fin antérieure ou égale passe au lendemain. Ne pas ajouter de décalage UTC.
+.TP
+.B "\-\-timezone ZONE"
+Fuseau IANA; défaut : UTC. Exemple : America/Toronto. Les heures ambiguës ou inexistantes au changement d'heure sont refusées.
+.TP
+.B "\-\-lat DEGREES"
+Latitude obligatoire, de \-90 à 90 degrés inclus. Le nord est positif.
+.TP
+.B "\-\-lon DEGREES"
+Longitude obligatoire, de \-180 à 180 degrés inclus. L'est est positif; l'ouest est négatif.
+.TP
+.B "\-\-elevation\-m METRES"
+Altitude du site, de \-1000 à 10000 mètres inclus; défaut : 0.
+.TP
+.B "\-\-az\-min DEGREES"
+Début obligatoire du secteur horizontal, de 0 à 360 degrés inclus. L'azimut mesure la direction : nord 0, est 90, sud 180, ouest 270.
+.TP
+.B "\-\-az\-max DEGREES"
+Fin obligatoire du secteur horizontal, de 0 à 360 degrés inclus. Le secteur suit le sens nord vers est depuis le début. Le passage par 0 est accepté. Les bornes 0 et 360 couvrent toutes les directions; deux bornes identiques définissent une largeur nulle.
+.TP
+.B "\-\-min\-altitude, \-\-fov\-v DEGREES"
+Hauteur minimale obligatoire, de 0 à 90 degrés inclus. L'horizon vaut 0 et le zénith 90. \-\-fov\-v est l'ancien nom de la même option; il ne définit plus une largeur verticale indépendante.
+.TP
+.B "\-\-max\-altitude DEGREES"
+Hauteur maximale, de 0 à 90 degrés inclus; défaut effectif : 90. Elle doit être supérieure ou égale au minimum. Incompatible avec \-\-alt\-center, même avec une valeur de 90. Les limites sont inclusives. Un échantillon dans le champ suffit; le plafond ne garantit pas tout le passage.
+.TP
+.B "\-\-alt\-center DEGREES"
+Réglage avancé du centre vertical, de 0 à 90 degrés inclus. Sans cette option, le centre est la moyenne des bornes verticales. Sans plafond explicite, ce réglage conserve l'ancienne largeur 90 moins le minimum. Les bornes résultantes sont limitées à 0 et 90. Il peut donc déplacer la borne basse par rapport au minimum saisi.
+.TP
+.B "\-\-objects CATALOG ..."
+Sélection obligatoire d'un ou plusieurs catalogues. L'option est répétable. Valeurs : variable_stars, messier, messier_objects, caldwell, ngc, bayer, flamsteed, asteroids, comets, satellites, debris. messier_objects est un alias de messier. Les objets communs à plusieurs catalogues peuvent être rapprochés selon leurs identifiants documentés.
+.TP
+.B "\-\-asteroids\-file FILE"
+Réponse JSON locale JPL SBDB Query remplaçant ou étendant les orbites embarquées. Exige asteroids dans \-\-objects. Le fichier explicite désactive l'actualisation réseau de ce catalogue orbital.
+.TP
+.B "\-\-comets\-file FILE"
+Fichier orbital MPC local remplaçant la copie embarquée. Exige comets dans \-\-objects. Le fichier explicite désactive l'actualisation réseau de ce catalogue orbital.
+.TP
+.B "\-\-cbat\-file FILE"
+Observations CBAT/ICQ datées, transcrites dans le CSV documenté. Exige comets dans \-\-objects. Elles restent distinctes des magnitudes prévues. Aucun téléchargement CBAT automatique n'est fourni.
+.TP
+.B "\-\-satellite\-elements\-file FILE"
+Éléments orbitaux GP/OMM locaux, au format CSV ou JSON pris en charge. Ils remplacent la sélection embarquée. Exige satellites ou debris. Cette option désactive l'actualisation CelesTrak de la commande.
+.TP
+.B "\-\-satcat\-file FILE"
+Métadonnées SATCAT locales au format CSV documenté. Exige satellites ou debris. Cette option désactive aussi l'actualisation CelesTrak de la commande.
+.TP
+.B "\-\-unoosa\-file FILE"
+Extraits locaux du registre UNOOSA dans le CSV documenté. Exige satellites ou debris. Un registre administratif ne fournit pas une trajectoire. Aucune fiche réelle ONU ni lecture automatique du registre n'est livrée.
+.TP
+.B "\-\-satellite\-step\-seconds SECONDS"
+Pas de calcul satellitaire; défaut : 5 secondes. Domaine : 0.000001 à 86400 secondes inclus. Le budget est de 20000 échantillons par plage; augmenter le pas si nécessaire. Une grille trop large peut manquer un passage bref.
+.TP
+.B "\-\-satellite\-max\-epoch\-hours HOURS"
+Écart maximal entre la date calculée et l'époque des éléments; défaut : 168 heures. Une époque est la date de référence d'une orbite. La durée doit être finie, strictement positive et au plus 23999999976 heures. Cette borne informatique ne garantit aucune précision orbitale.
+.TP
+.B "\-\-satellite\-optical\-only"
+Conserver les échantillons réunissant champ, satellite éclairé et Soleil assez bas au même instant. Exige satellites ou debris. Désactivé par défaut. L'ombre cylindrique est approximative; aucune détection ni magnitude n'est garantie.
+.TP
+.B "\-\-satellite\-max\-sun\-altitude DEGREES"
+Hauteur solaire maximale du filtre optique, de \-90 à 90 degrés inclus; défaut : \-6. Ce seuil intervient lorsque \-\-satellite\-optical\-only est actif.
+.TP
+.B "\-\-update\-catalogs MODE"
+Mode never, if\-stale ou force; défaut effectif : never, sauf configuration explicite. never ne télécharge rien mais peut utiliser un cache valide. if\-stale actualise une copie absente ou périmée. force demande une copie nouvelle, sous réserve des limites fournisseur. \-\-offline interdit toujours les connexions. Ce contrôle a lieu au démarrage, sans tâche de fond.
+.TP
+.B "\-\-catalog\-cache\-dir DIRECTORY"
+Cache sur l'ordinateur; défaut : local/catalog\-cache, sauf configuration explicite. Ne jamais utiliser un support Seestar ou une archive source. Les copies validées précédentes servent de repli si une actualisation échoue.
+.TP
+.B "\-\-catalog\-max\-age\-hours HOURS"
+Remplacer les délais des catalogues par une durée commune. Sans cette option, utiliser les délais configurés ou ceux du programme. Durée finie, strictement positive, au plus 23999999976 heures. Les plafonds fournisseur restent applicables.
+.TP
+.B "\-\-catalog\-age SOURCE=HOURS"
+Définir un délai par catalogue ou fournisseur; option répétable. Même domaine numérique que \-\-catalog\-max\-age\-hours. Noms acceptés : les dix catalogues canoniques, gcvs, openngc, simbad, hyg, jpl, mpc, celestrak, gp et satcat. messier_objects est un alias de sélection, pas une clé de délai. Le plus court délai applicable entre catalogue et fournisseur l'emporte.
+.TP
+.B "\-\-catalog\-config FILE"
+Configuration JSON locale, sans recherche automatique. Clés admises : mode, cache_dir et max_age_hours. Les options explicites de mode et cache ont priorité. Le délai global remplace ensuite les délais des catalogues; \-\-catalog\-age s'applique en dernier. Les délais fournisseur restent des plafonds. Les chemins relatifs partent du dossier courant.
+.TP
+.B "\-\-max\-magnitude NUMBER"
+Seuil numérique fini : conserver les magnitudes inférieures ou égales. Les nombres plus petits désignent les objets plus brillants. Sans seuil explicite, variable_stars utilise 8; les autres catalogues n'ont pas de limite. Un seuil explicite exclut les objets sans magnitude, notamment les satellites. Les comètes utilisent une magnitude totale estimée, pas V.
+.TP
+.B "\-\-all\-magnitudes"
+Désactiver les limites de magnitude pour tous les catalogues sélectionnés, y compris variable_stars. Incompatible avec \-\-max\-magnitude. Les valeurs absentes restent inconnues.
+.TP
+.B "\-\-sample\-minutes MINUTES"
+Pas de calcul hors satellites; défaut : 10 minutes. Domaine : 0.000001/60 à 1440 minutes inclus. Le budget est de 2000 échantillons par plage. La grille inclut les extrémités; elle peut manquer un passage entre deux échantillons.
+.TP
+.B "\-\-limit COUNT"
+Limiter le nombre de résultats après le tri. Entier strictement positif; aucune limite par défaut. Ce réglage ne rend pas l'échantillonnage plus fin.
+.TP
+.B "\-\-offline"
+Interdire les connexions de l'application : météo, actualisations de catalogues et tables IERS d'orientation terrestre. Utiliser les copies locales vérifiées. La météo est annoncée indisponible. Ce mode ne désactive pas les limites d'âge des orbites.
+.TP
+.B "\-\-details"
+Afficher les sources détaillées des tailles et magnitudes. Désactivé par défaut. Une autre bande photométrique ne devient jamais une valeur V.
+.TP
+.B "\-\-output\-txt FILE"
+Écrire le rapport complet en texte UTF\-8. Aucun fichier texte par défaut. Choisir un fichier sous local/ sur l'ordinateur. Les entrées, ressources, cache et sources Seestar sont protégés.
+.TP
+.B "\-\-output\-pdf FILE"
+Créer un PDF au format lettre 8.5 x 11 pouces. Aucun PDF par défaut. Même protection des chemins que pour le texte. Les exports TXT et PDF sont indépendants; l'échec du second n'annule pas le premier.
+.TP
+.B "\-\-version"
+Afficher la version installée et quitter sans calcul.
+.TP
+.B "\-\-overwrite"
+Autoriser le remplacement d'un rapport ordinaire existant. Désactivé par défaut; risque de perdre le rapport précédent. Les protections des entrées et sources restent actives. Les liens et jonctions dans les destinations sont refusés.
+.TP
+.B "\-\-seestar\-path DIRECTORY"
+Examiner une racine MyWorks existante en lecture seule, sans filtrer les résultats. Sans cette option, aucun inventaire Seestar. Le scanner lit les noms et tailles, pas les images ni leurs en\-têtes FITS. Les fichiers sont reconnus par leurs noms documentés. Une présence ne prouve pas la qualité d'une photographie; un inventaire incomplet peut laisser un statut incertain.
+.SH "EXEMPLES"
+Exemples publics : coordonnées d'exemple 45, \-73, sans adresse privée. Aucun résultat astronomique précis n'est promis. Les fichiers de sortie doivent être nouveaux. Préparer local/ sur l'ordinateur, hors archives. Ces commandes restent hors réseau.
+.PP
+1. Produire une sélection multicatalogue et deux rapports locaux.
+.PP
+.nf
+gnu\-astrolist \-\-date 2026\-11\-17 \-\-time\-range 21:00\-22:00 \-\-timezone \e
+  America/Toronto \-\-lat 45 \-\-lon \-73 \-\-az\-min 180 \-\-az\-max 270 \e
+  \-\-min\-altitude 20 \-\-max\-altitude 80 \-\-objects messier caldwell ngc \e
+  \-\-offline \-\-limit 5 \-\-output\-txt local/soiree.txt \-\-output\-pdf \e
+  local/soiree.pdf
+.fi
+.PP
+2. Chercher des positions satellitaires avec le filtre optique et les copies locales.
+.PP
+.nf
+gnu\-astrolist \-\-date 2026\-11\-17 \-\-time\-range 18:00\-19:00 \-\-timezone \e
+  America/Toronto \-\-lat 45 \-\-lon \-73 \-\-az\-min 0 \-\-az\-max 360 \e
+  \-\-min\-altitude 20 \-\-max\-altitude 80 \-\-objects satellites \e
+  \-\-satellite\-optical\-only \-\-satellite\-step\-seconds 5 \-\-all\-magnitudes \e
+  \-\-offline \-\-limit 20
+.fi
+.PP
+Résultat attendu : un rapport est affiché, même si la sélection est vide. Le premier exemple crée aussi local/soiree.txt et local/soiree.pdf. Le second peut refuser des éléments orbitaux trop anciens; \-\-offline ne les actualise pas.
+.SH "FICHIERS"
+Les chemins relatifs partent du dossier courant. Les catalogues livrés sont dans le paquet gnu_astrolist.data. Le cache par défaut est local/catalog\-cache; ses générations contiennent les données et metadata.json. La configuration JSON n'est lue que via \-\-catalog\-config. Les rapports personnels restent sous local/, jamais dans une archive source. Ils peuvent contenir le lieu, les heures et le chemin Seestar; retirer ces données avant partage.
+.SH "CODE DE SORTIE"
+0 : rapport produit, même sans objet retenu; aide ou version affichée.
+.PP
+2 : erreur de paramètres ou erreur contrôlée de préparation ou d'export. Les exceptions imprévues peuvent produire une trace Python et un code non nul. Aucun code spécifique supplémentaire n'est garanti.
+.SH "DIAGNOSTICS"
+Si aucun objet ne satisfait les critères, vérifier les catalogues, la date, les bornes et la magnitude. Une liste vide n'est pas automatiquement un bug.
+.PP
+Si la météo manque, vérifier \-\-offline et la période couverte par les fournisseurs. Les données manquantes restent indisponibles; les résumés météo ne garantissent pas les conditions au moment précis d'une photographie.
+.PP
+Si le budget d'échantillons est dépassé, augmenter \-\-sample\-minutes ou \-\-satellite\-step\-seconds. Si une époque orbitale est trop éloignée, fournir des éléments récents provenant d'une source autorisée.
+.PP
+Si un export est refusé, choisir une destination locale distincte des entrées et archives. Un fichier existant demande \-\-overwrite; ne pas utiliser ce drapeau pour contourner une protection.
+.PP
+Un avertissement ERFA « dubious year » concerne une conversion temporelle. Il ne démontre pas à lui seul une erreur de date saisie ni une relation avec une liste vide. Conserver la commande anonymisée et vérifier les époques et les données temporelles.
+.SH "LIMITES"
+Les catalogues embarqués sont des sélections, pas un inventaire complet du ciel. Une magnitude absente reste inconnue. Les étoiles et objets du ciel profond utilisent V lorsqu'elle est disponible. Les astéroïdes utilisent une estimation H\-G; les comètes une magnitude totale estimée distincte de V. Aucun éclat satellitaire n'est calculé.
+.PP
+Les orbites d'astéroïdes et de comètes utilisent des modèles simplifiés, limités à plus ou moins 365 jours de leur époque exploitable. Cette limite ne garantit ni précision, ni activité cométaire. Les satellites utilisent SGP4 et des éléments GP/OMM; leur vieillissement dégrade les prévisions.
+.PP
+Pour les satellites, « Instant position (local) » indique le maximum échantillonné retenu après les filtres. L'azimut et la hauteur affichés correspondent à cet instant. Ce n'est pas nécessairement le début ni le maximum complet du passage. Le plafond ne garantit pas que tout le passage reste sous cette hauteur.
+.PP
+Les âges de cache concernent la récupération, pas la date de mesure ni la précision. Délais par défaut : catalogues stellaires et ciel profond 720 h, astéroïdes et comètes 24 h, GP satellitaire 6 h. SATCAT utilise 24 h. CelesTrak impose des intervalles minimaux GP de 2 h et SATCAT de 24 h, même avec force. Une erreur fournisseur peut activer une pause ou un blocage persistant.
+.PP
+Le mode never ne désactive pas la météo. Hors \-\-offline, les fournisseurs météo reçoivent latitude, longitude et adresse IP. Les actualisations contactent les fournisseurs sélectionnés; aucun inventaire Seestar n'est envoyé. Les sources conservent leurs droits; ne pas supposer les données sous GPL.
+.PP
+Seestar et ses archives restent strictement sources en lecture seule. Aucun cache, rapport, fichier temporaire ou changement d'attribut n'y est autorisé. La protection est applicative; elle ne remonte pas le disque en lecture seule. Les redirections du shell ne sont pas protégées par l'application.
+.PP
+Ces pages textuelles suivent la charte bilingue. Elles ne constituent ni une preuve de conformité WCAG, ISO ou STE, ni un essai avec un débutant. Un rendu papier ou terminal doit être évalué selon ses propres limites.
+.SH "VOIR AUSSI"
+gnu\-astrolist\-cache(1), man(1), man(7).
+.PP
+Dans le dépôt : docs/man/README.md, docs/TUTORIEL.md, docs/SATELLITES.md, docs/COMETS.md, docs/ASTEROIDS.md, docs/CATALOG_UPDATES.md, docs/SEESTAR.md, docs/EXPORTS.md et PRIVACY.md.
+.PP
+Dépôt : https://github.com/steveprudhomme/gnuastrolist
+.SH "AUTEURS"
+Steve Prud'homme et les personnes contributrices de GNU Astrolist.
+.SH "LICENCE"
+Logiciel original : GPL\-3.0\-or\-later. Lire LICENSE et LICENSE\-NOTICE.md dans le dépôt. Les catalogues et dépendances conservent leurs licences et attributions propres. Cette page explique les usages; elle ne remplace aucun texte juridique original.

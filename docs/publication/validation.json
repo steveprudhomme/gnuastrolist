@@ -1,0 +1,895 @@
+{
+  "schema_version": 1,
+  "validation_date": "2026-12-03",
+  "status": "verified_locally",
+  "plan_commit": "ba4f2ba",
+  "output_root": "local/manual-publication-verified",
+  "invocation": "python scripts/publish_manual.py --output local/manual-publication-verified",
+  "tools": {
+    "dita_ot": "4.4.2",
+    "pdf_transformation": "PDF2",
+    "pdf_engine": "Apache FOP 2.11",
+    "java": "Eclipse Temurin 21.0.13.1+2",
+    "texinfo": "7.1",
+    "latex_invoked": false
+  },
+  "grammar": {
+    "grammar": "local OASIS DITA 1.3 Base RELAX NG",
+    "files": [
+      {
+        "path": "docs/dita/en/ARCHITECTURE.dita",
+        "sha256": "97488ff9000dc2c125f1fefe3c3a8fcd71b68dda1286db7b1395f3fa439f293b",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/en/ASTEROIDS.dita",
+        "sha256": "91e295d260873eed8376189ff7215025caea8cf6459197230679a5286af79fcf",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/en/CACHE.dita",
+        "sha256": "d04f61d5e43fac33c03252eb73edbe5d55ab7a3de438d22ee609557a04e8ea80",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/en/CATALOG_UPDATES.dita",
+        "sha256": "820982b2d795022b8ed14de09bd84e266313528838115de66b7bc9f9778a1482",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/en/COMETS.dita",
+        "sha256": "47711c8112ad00dfe7d848baf628cd44b51a7d866c6923c1bd61610bfc94045e",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/en/DEPANNAGE.dita",
+        "sha256": "8e4fd28ca58d30be4317cefec18db407816531b8f9381621ddc0759929423479",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/en/EXPORTS.dita",
+        "sha256": "4fc4d6a757aebc86c5670de42b38fb1ef0a756ad2df94a65bde1212263c9abb1",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/en/GUIDE_UTILISATEUR.dita",
+        "sha256": "914c8b5c3d4bfd12c9038e12bcb8a0fa183d70753e341180afff8b81a0f768e1",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/en/INSTALL.dita",
+        "sha256": "7a8e526f474856dab290ee9a2d8866732aed01594d3c8a1d2704417aef2538b4",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/en/METEO.dita",
+        "sha256": "f65c284a8861071c8007ba94b7b9ec346efff5983a45578c5c45f0e00647685c",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/en/PARAMETRES.dita",
+        "sha256": "179700cff548d58a83423c272ca2b232f756694f1d78282280026a55aa6bc376",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/en/README.dita",
+        "sha256": "487bf3fa4fa4f9547736058620b27a1c8a58c67111c3c8a2944f395cfcd9fc93",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/en/SATELLITES.dita",
+        "sha256": "3a8c85723d472551c0ae82521e7274379e395c94c3985a6e3c702ba482f97bf7",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/en/SEESTAR.dita",
+        "sha256": "b1c99e4220873b556c1001c8c84a71789a1c0611b7f0e86b01c9e12348d801b3",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/en/TUTORIEL.dita",
+        "sha256": "3d8d4385de1fefc92d6c080fea52390dfe8765d9ee660e9ea864dca2ced73c86",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/fr/ARCHITECTURE.dita",
+        "sha256": "ac9c94aa4fcb7c211210656f02949b8a86ad95ea193594c4a62fdd3726a661b1",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/fr/ASTEROIDS.dita",
+        "sha256": "4b46ffb9b164c4f1b2687270a976b6e66164ea323c162a743b6dfa1efceec6eb",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/fr/CACHE.dita",
+        "sha256": "d9810500387b598cf7c04b0f588b1cf42015eb4cd1171e6f3b9d201185582520",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/fr/CATALOG_UPDATES.dita",
+        "sha256": "dbce7825303e841f9397f2c4caef3640cbf1b9cab56a4987dc6bf950b311560f",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/fr/COMETS.dita",
+        "sha256": "065fe0c74bfc6e630d4eb289e0b2e0a3882957fb453992dff73c27fb1841311f",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/fr/DEPANNAGE.dita",
+        "sha256": "d9f456eed17857311b885b97a49433e2a9cc2eb68364c773083fa8a4e1e20ad7",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/fr/EXPORTS.dita",
+        "sha256": "e63234619c0f76cce9a79ddbee1947b97eaa75395c60646bc1a32e4015be92e9",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/fr/GUIDE_UTILISATEUR.dita",
+        "sha256": "b049c17a545894d52632470cf16db329e5f8f72dff97a6779624a649ee324ba2",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/fr/INSTALL.dita",
+        "sha256": "f6ec5ef59a3226d0620f81467202e9d4c7dc154d21e3e0349d15a605715ae10f",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/fr/METEO.dita",
+        "sha256": "47329b4a316e34607c7977bc6acd610bddff77c93439ebdd482f0dc7fafd560d",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/fr/PARAMETRES.dita",
+        "sha256": "043d2903822e2f2927d3c6e887f8b59676d6c9edc00dbf619db0212768cf742b",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/fr/README.dita",
+        "sha256": "07ca23edcc27e725e2880a17ff7a9a730666207a617fa2283b1752a0a249b82d",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/fr/SATELLITES.dita",
+        "sha256": "b4a1b14d77dacb54ae56b21944955c371baefda896b56ef8300934687d49e59a",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/fr/SEESTAR.dita",
+        "sha256": "53385ece5fe6f673491752015aaa56419a854877bdf93a6956b6d6c14bcad187",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/fr/TUTORIEL.dita",
+        "sha256": "65c75fb4b3c30ed059befdfcf4e4314a051c8a62c0235798a7e7bedf55574ec8",
+        "valid": true
+      },
+      {
+        "path": "docs/man/en/gnu-astrolist-cache.dita",
+        "sha256": "3a4e163c2693fb497dfc69144406e72104e16a74b57d3cbc6f2b74eab4a7a870",
+        "valid": true
+      },
+      {
+        "path": "docs/man/en/gnu-astrolist.dita",
+        "sha256": "44f08e5b327e9d627e004c3db984ce47b16c5f61d3b770476a92a1c59d33e523",
+        "valid": true
+      },
+      {
+        "path": "docs/man/fr/gnu-astrolist-cache.dita",
+        "sha256": "7a1e97f248202f71e28ad929673d25df3a734f6f1743127c6f7fe34dd1528bac",
+        "valid": true
+      },
+      {
+        "path": "docs/man/fr/gnu-astrolist.dita",
+        "sha256": "14bb3ad885c25b6846a472165404bc0bdbd813621b497c42301d7e61ff220f96",
+        "valid": true
+      },
+      {
+        "path": "docs/publication/en/NOTICE.dita",
+        "sha256": "fff9020fe65f0811be00e8aebbd66b62758a0019f7035204f08998ea59230f72",
+        "valid": true
+      },
+      {
+        "path": "docs/publication/fr/NOTICE.dita",
+        "sha256": "55819744bf4ca9c9a4e01f9982bb95a8077de847831ef3719c6278cc4ac19c8f",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/manual-en.ditamap",
+        "sha256": "22003da233836d83de630d928cda350a7a4241836415bcfab459918dc0059635",
+        "valid": true
+      },
+      {
+        "path": "docs/dita/manual-fr.ditamap",
+        "sha256": "3537f196e79421419590151053b12e89d5f7986240ccef720768637b5fa59dfc",
+        "valid": true
+      },
+      {
+        "path": "docs/man/manual-en.ditamap",
+        "sha256": "4ed27183c7960d596e35f9b67bfdaeb34a2b79a3b7397f5c31cdd31156c1b30e",
+        "valid": true
+      },
+      {
+        "path": "docs/man/manual-fr.ditamap",
+        "sha256": "5f5c6e5ce85a4436c366df702db53338b481af4b1a5407224fd683c6a1492b37",
+        "valid": true
+      },
+      {
+        "path": "docs/publication/manual-en.ditamap",
+        "sha256": "4730bb90619a678054e969fd2418289d7a4bc23fee56783e08139d9dd2583a86",
+        "valid": true
+      },
+      {
+        "path": "docs/publication/manual-fr.ditamap",
+        "sha256": "8d66915787f1aa705892eb0370343f1a38e45f8e71753a8093de22eb49c80592",
+        "valid": true
+      }
+    ],
+    "valid": true,
+    "archive_url": "https://docs.oasis-open.org/dita/dita/v1.3/os/part1-base/dita-v1.3-os-part1-base-grammars.zip",
+    "archive_sha256": "df237c0304819dc35a9d5e7bbd0850d9da0eab10626a923993433e6558f5d2b3"
+  },
+  "tests": {
+    "python_311": {
+      "passed": 909,
+      "skipped": 12,
+      "warnings": 15,
+      "coverage_percent": 90.51
+    },
+    "python_313": {
+      "passed": 909,
+      "skipped": 12,
+      "warnings": 15,
+      "coverage_percent": 90.51
+    },
+    "after_final_html_styles": {
+      "python_311": {
+        "passed": 45,
+        "skipped": 1
+      },
+      "python_313": {
+        "passed": 45,
+        "skipped": 1
+      }
+    }
+  },
+  "checks": {
+    "ruff": "passed",
+    "configured_mypy_modules": 2,
+    "local_links": "passed",
+    "secret_scan": "passed"
+  },
+  "languages": {
+    "fr": {
+      "generated": true,
+      "artifacts": {
+        "pdf": {
+          "pages": 82,
+          "top_level_bookmarks": 14,
+          "internal_links": 90,
+          "sample_resolved_link": {
+            "source_page": 2,
+            "target_page": 3
+          },
+          "replacement_characters": 0,
+          "svg_illustration_headings_checked": 26
+        },
+        "html5": {
+          "documents": 19,
+          "local_links_and_resources": 468,
+          "external_links_not_followed": 132
+        },
+        "info": {
+          "nodes": 175,
+          "internal_references": 61
+        },
+        "man": {
+          "pages": 2
+        }
+      },
+      "browser": {
+        "offline": true,
+        "keyboard_navigation": true,
+        "narrow_screen_width": 390,
+        "horizontal_overflow": false,
+        "entry_title": "GNU Astrolist — Manuel utilisateur",
+        "tutorial_opened": true,
+        "illustrations_loaded": 27,
+        "internal_reference_followed": true,
+        "tutorial": "dita/fr/TUTORIEL.html",
+        "reference": "dita/fr/PARAMETRES.html"
+      },
+      "terminal_readers": {
+        "top": {
+          "node": "Top",
+          "reader": "GNU Info",
+          "bytes": 1572
+        },
+        "menu": {
+          "node": "n-e38bb7ec2f88c004ea686d9e",
+          "reader": "GNU Info",
+          "bytes": 1580
+        },
+        "reference": {
+          "node": "n-d17acabbe1a9d41f9163d6c4",
+          "reader": "GNU Info",
+          "bytes": 1116
+        },
+        "man": [
+          {
+            "command": "gnu-astrolist",
+            "reader": "man-db",
+            "bytes": 19218,
+            "warnings": 0
+          },
+          {
+            "command": "gnu-astrolist-cache",
+            "reader": "man-db",
+            "bytes": 7925,
+            "warnings": 0
+          }
+        ]
+      },
+      "pdf_rendering": {
+        "rendered_pages": 82,
+        "text_outside_page": [],
+        "contact_sheets": 6
+      },
+      "visual_inspection": "All rendered pages reviewed in contact sheets; illustrated procedures also opened at readable size.",
+      "files": [
+        {
+          "path": "local/manual-publication-verified/fr/pdf/manual-fr.pdf",
+          "sha256": "07e6c6fc424517c47d2205ba2efe2fdc0f9cbc7292fb862c704c5edce1c8b81c"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/css/commonltr.css",
+          "sha256": "bf1021e8d98da1b2953b153bc12f4cf1ba81b1675bf6746d5500158b9fda10e2"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/css/commonrtl.css",
+          "sha256": "e8f1f53ad690a5a86c1c9cd7dad844a8916ca6f97fcc9ece5009af957eebbeac"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/css/manual.css",
+          "sha256": "e58829e75b6806baa1aacafefb071bc9e4af6f83419d65dfd3fb13b80243eacb"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/dita/fr/ARCHITECTURE.html",
+          "sha256": "292ca7070cfeaf1ea4b6f25b8223fd4acbb2e5831614afb3a8db04a176d9647d"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/dita/fr/ASTEROIDS.html",
+          "sha256": "6093217c2ab1329039cf8cdc828832b5d6e2164710bf0b680a256354a82635b9"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/dita/fr/CACHE.html",
+          "sha256": "4e93be968e5582b50bef8f00d8ed4447b9255ac3006fd81472f63a4303529bb4"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/dita/fr/CATALOG_UPDATES.html",
+          "sha256": "53bb510bb0bcd693b44abb71c309b12af75f39c15357dc28543cdddeb847efa0"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/dita/fr/COMETS.html",
+          "sha256": "192a6a73482299efdbbe822b19e9ccf84ad30722141db36fbb1786a0da834372"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/dita/fr/DEPANNAGE.html",
+          "sha256": "30521c7445a50cfc9dd43eeaf02ea79f035b4afdc85085f4dc2cbae8945236c2"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/dita/fr/EXPORTS.html",
+          "sha256": "ff56aa330a0cbe9bd1df3be153cdf60f96cb65b37d2419b875c7724f027fe513"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/dita/fr/GUIDE_UTILISATEUR.html",
+          "sha256": "11401a9207b8cad2f711ba4b348ea5350a065fd3b1dcfe66d7a503f77c74ef85"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/dita/fr/INSTALL.html",
+          "sha256": "70aa9508d6e24d50668efa23ff11fdb525f642dd944b2c6fef5f5ce3f19684ea"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/dita/fr/METEO.html",
+          "sha256": "915fee838a358f8dfb16988bc7e2a616ba64c713aadf7419355c0940841bbf25"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/dita/fr/PARAMETRES.html",
+          "sha256": "9866c741e1d6b45f4561831c01e3d03ddc6b63549a02c69b9842250af093b62b"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/dita/fr/README.html",
+          "sha256": "0ea462ceb2999717aaae57bbb9579041e9511fbf9ef696b36c7492058840e1b7"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/dita/fr/SATELLITES.html",
+          "sha256": "aafb2cf2efc21d860028c46a39d4bc726fffd96f3a8ec8fa10c53b431d54596e"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/dita/fr/SEESTAR.html",
+          "sha256": "762d3080ed7269c7e7f2de90570ccda5a22d699a7bc058999f492440c0605684"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/dita/fr/TUTORIEL.html",
+          "sha256": "3443f70af15d555436d3d749c0591f6458670abb06b0a03676873d778864f180"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/asteroides.svg",
+          "sha256": "2c6572b68f1f52efe4ebcb0185ff3d8eb5b6918638f6de93e5ac25ef93b9b0d9"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/bayer-flamsteed.svg",
+          "sha256": "acc13b8fbea7eb9b6627fd60ac093312649499280a4d87d3c02000dfa90f2b4d"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/cache-ecc-f.svg",
+          "sha256": "cab3d582e60c1d005ea874d06cdb058df320c774e327636fad8b0450bf497a9e"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/caldwell-parcours.svg",
+          "sha256": "c85638d1039ba3d63311dce8b372bc44d7bcd1e5f7e803807794ac35fa2e0a07"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/catalogues-mise-a-jour.svg",
+          "sha256": "c00fb289f92416956bd4e312d0b2df0c5ae9cfe38ee78e73683ffdceb9107214"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/cometes-sources.svg",
+          "sha256": "f074fcba5dc5aeaca1f4754f3e110a8b8808cdb94e2c4ad288285e4e82597f71"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/documentation-bilingue.svg",
+          "sha256": "6e8c04b34b3dd58f9028f11bdf1ba50a5e05ba47bad85ad64df33a1d61648a2b"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/ecc-g-application.svg",
+          "sha256": "09c1b8c916a2a282d454a7acc0ea51756cb07ea3432c579df90ebb2284283bb3"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/ecc-h-reference.svg",
+          "sha256": "9eb22b5ae4302b6bc612927f29aeef5a8994723896f6556e39ab76157c58b282"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/environnement-ecc-d.svg",
+          "sha256": "aff398be8243042ec5f404892850eafb9b809fde90a4d43995048152ccf9d48d"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/exports-proteges-ecc-a.svg",
+          "sha256": "c067458c44f48a87384cdb74387e543218a1c5ab79dbbc7c95e5da984d777a8f"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/meteo-fiable-ecc-b.svg",
+          "sha256": "7abf40e52e3cb17b5f91b5d0ba18c57cff47208cb0a9d1df946ee3667c1f1810"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/multiple-catalogues.svg",
+          "sha256": "c49e7beb9a5cfa4486ea7044bd52333b6b19e143f57ef58203a0ce63a3a8b2ba"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/ngc-selection.svg",
+          "sha256": "cd6b729cb188bd539b5c4c45df80fa4299b90be7dd1943b9efd909682dbe2ac2"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/parametres-ecc-c.svg",
+          "sha256": "3216a5c7da422ce3ea55348fba718de8b0da54b8260fcb711db1e8fd2f603fa6"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/parcours-ecc.svg",
+          "sha256": "db087dbe9331c5654a8288afa4e6042b7ef820116c4389daf92052cd1b3cf827"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/plafond-hauteur.svg",
+          "sha256": "2d406fca7cc3566b43b197742ffedd192184119fdc5ef9420961a05fcf3a2064"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/pratiques-ecc-i.svg",
+          "sha256": "57b3ca9fd1b7942e29604db20d76c99bb4f44854196fdf4694dfba32bc86b9c7"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/premiers-pas.svg",
+          "sha256": "802bca111d5fac23807a2d084f9c08f788e2e89125674232a97ac61eed7ea0e2"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/publication-dita.svg",
+          "sha256": "20f4421508a4e60cb6003a4554e6147bfe64d7d2d0e5167171a357a45cffc7c7"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/qualite-ecc-e.svg",
+          "sha256": "5bf1bf46a1d274c62c154adf5b317fc9725375186e5ee1306a6c188ab8e43747"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/satellite-position.svg",
+          "sha256": "a3f4a3c5f1e8c68859c7257e87481141aec4efaa2026ea9af8b57bb1fdc7f22c"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/satellites-identites.svg",
+          "sha256": "4cddc67a07128f9217857729c13498b2c7eba94929b7e8cddb4ca7bd59aad801"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/seestar-lecture-seule.svg",
+          "sha256": "84a7cd756b17ed8a6b136a2988070c571d11eb3d1ffe936202cdb9b6d04708b7"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/validation-locale.svg",
+          "sha256": "4b892461bc7263e46aad8ac6bf935f4098613ff83649b0f86d49fd7beb51fac8"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/images/versionnage.svg",
+          "sha256": "0efeaef621eaaa544cfa3e7cb6ae7ce3fa67b19dd9ef8d10bdbb03d84d8f7b43"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/man/fr/gnu-astrolist-cache.html",
+          "sha256": "58dbe5be3fdd09bf5b54d7ed4406baa6bd64edafa1a92610502faa547c7b53d4"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/man/fr/gnu-astrolist.html",
+          "sha256": "3bd39fd8237840b52b7f0a57243a31220fbaffa48935894e512ec4643a3cbe6b"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/docs/publication/fr/NOTICE.html",
+          "sha256": "0986489aaed56dd5d1feadc5164bb3622ecd338b454460126788f7891b006274"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/html5/index.html",
+          "sha256": "933e502de896e6db875840f359d0b3acbd75a311210a8b2d33e91fb5f2071f91"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/man/man1/gnu-astrolist-cache.1",
+          "sha256": "524d4c0a79c053a10ab04666efa1934b767ea6d7b71acd465723eb75553f078c"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/man/man1/gnu-astrolist.1",
+          "sha256": "f9b512549d7d9d30d9fd1580e1744ee69f84dc6cd6c1cac7719eb71101e885d7"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/info/gnu-astrolist-fr.info",
+          "sha256": "77e5ff66c3c5d872c3e5e2076cae3632cadd83ac60acb631df38a8324084fb68"
+        },
+        {
+          "path": "local/manual-publication-verified/fr/texinfo/gnu-astrolist-fr.texi",
+          "sha256": "2a204e97f48b67bcadd3525e44259cce1912df2ab234e93d3bd5fc8624f757d9"
+        }
+      ],
+      "source_sha256": {
+        "docs/publication/fr/NOTICE.dita": "55819744bf4ca9c9a4e01f9982bb95a8077de847831ef3719c6278cc4ac19c8f",
+        "docs/dita/fr/TUTORIEL.dita": "65c75fb4b3c30ed059befdfcf4e4314a051c8a62c0235798a7e7bedf55574ec8",
+        "docs/dita/fr/INSTALL.dita": "f6ec5ef59a3226d0620f81467202e9d4c7dc154d21e3e0349d15a605715ae10f",
+        "docs/dita/fr/SEESTAR.dita": "53385ece5fe6f673491752015aaa56419a854877bdf93a6956b6d6c14bcad187",
+        "docs/dita/fr/CATALOG_UPDATES.dita": "dbce7825303e841f9397f2c4caef3640cbf1b9cab56a4987dc6bf950b311560f",
+        "docs/dita/fr/CACHE.dita": "d9810500387b598cf7c04b0f588b1cf42015eb4cd1171e6f3b9d201185582520",
+        "docs/dita/fr/EXPORTS.dita": "e63234619c0f76cce9a79ddbee1947b97eaa75395c60646bc1a32e4015be92e9",
+        "docs/dita/fr/PARAMETRES.dita": "043d2903822e2f2927d3c6e887f8b59676d6c9edc00dbf619db0212768cf742b",
+        "docs/dita/fr/SATELLITES.dita": "b4a1b14d77dacb54ae56b21944955c371baefda896b56ef8300934687d49e59a",
+        "docs/dita/fr/ASTEROIDS.dita": "4b46ffb9b164c4f1b2687270a976b6e66164ea323c162a743b6dfa1efceec6eb",
+        "docs/dita/fr/COMETS.dita": "065fe0c74bfc6e630d4eb289e0b2e0a3882957fb453992dff73c27fb1841311f",
+        "docs/dita/fr/GUIDE_UTILISATEUR.dita": "b049c17a545894d52632470cf16db329e5f8f72dff97a6779624a649ee324ba2",
+        "docs/dita/fr/README.dita": "07ca23edcc27e725e2880a17ff7a9a730666207a617fa2283b1752a0a249b82d",
+        "docs/dita/fr/METEO.dita": "47329b4a316e34607c7977bc6acd610bddff77c93439ebdd482f0dc7fafd560d",
+        "docs/dita/fr/ARCHITECTURE.dita": "ac9c94aa4fcb7c211210656f02949b8a86ad95ea193594c4a62fdd3726a661b1",
+        "docs/dita/fr/DEPANNAGE.dita": "d9f456eed17857311b885b97a49433e2a9cc2eb68364c773083fa8a4e1e20ad7",
+        "docs/man/fr/gnu-astrolist.dita": "14bb3ad885c25b6846a472165404bc0bdbd813621b497c42301d7e61ff220f96",
+        "docs/man/fr/gnu-astrolist-cache.dita": "7a1e97f248202f71e28ad929673d25df3a734f6f1743127c6f7fe34dd1528bac"
+      }
+    },
+    "en": {
+      "generated": true,
+      "artifacts": {
+        "pdf": {
+          "pages": 78,
+          "top_level_bookmarks": 14,
+          "internal_links": 91,
+          "sample_resolved_link": {
+            "source_page": 2,
+            "target_page": 3
+          },
+          "replacement_characters": 0,
+          "svg_illustration_headings_checked": 26
+        },
+        "html5": {
+          "documents": 19,
+          "local_links_and_resources": 468,
+          "external_links_not_followed": 132
+        },
+        "info": {
+          "nodes": 175,
+          "internal_references": 61
+        },
+        "man": {
+          "pages": 2
+        }
+      },
+      "browser": {
+        "offline": true,
+        "keyboard_navigation": true,
+        "narrow_screen_width": 390,
+        "horizontal_overflow": false,
+        "entry_title": "GNU Astrolist — User manual",
+        "tutorial_opened": true,
+        "illustrations_loaded": 27,
+        "internal_reference_followed": true,
+        "tutorial": "dita/en/TUTORIEL.html",
+        "reference": "dita/en/PARAMETRES.html"
+      },
+      "terminal_readers": {
+        "top": {
+          "node": "Top",
+          "reader": "GNU Info",
+          "bytes": 1466
+        },
+        "menu": {
+          "node": "n-5587e4b2099f33dd60dde418",
+          "reader": "GNU Info",
+          "bytes": 1427
+        },
+        "reference": {
+          "node": "n-46cc7af4a314baad180faec3",
+          "reader": "GNU Info",
+          "bytes": 1041
+        },
+        "man": [
+          {
+            "command": "gnu-astrolist",
+            "reader": "man-db",
+            "bytes": 17251,
+            "warnings": 0
+          },
+          {
+            "command": "gnu-astrolist-cache",
+            "reader": "man-db",
+            "bytes": 6972,
+            "warnings": 0
+          }
+        ]
+      },
+      "pdf_rendering": {
+        "rendered_pages": 78,
+        "text_outside_page": [],
+        "contact_sheets": 5
+      },
+      "visual_inspection": "All rendered pages reviewed in contact sheets; illustrated procedures also opened at readable size.",
+      "files": [
+        {
+          "path": "local/manual-publication-verified/en/pdf/manual-en.pdf",
+          "sha256": "85d5fd5360f3cb7da188c4d6ff7406c16530b308648802c9cee9f8db7c9eca38"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/css/commonltr.css",
+          "sha256": "bf1021e8d98da1b2953b153bc12f4cf1ba81b1675bf6746d5500158b9fda10e2"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/css/commonrtl.css",
+          "sha256": "e8f1f53ad690a5a86c1c9cd7dad844a8916ca6f97fcc9ece5009af957eebbeac"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/css/manual.css",
+          "sha256": "e58829e75b6806baa1aacafefb071bc9e4af6f83419d65dfd3fb13b80243eacb"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/dita/en/ARCHITECTURE.html",
+          "sha256": "c348842c203c8ae05ddccca53829d1b187ae3c47781ad5f652ddf5079933d2bd"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/dita/en/ASTEROIDS.html",
+          "sha256": "91071e9532a40c560dcc7961b3d10824197b92c6789c9e12f341a6d482525ff3"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/dita/en/CACHE.html",
+          "sha256": "27478050c603748080d1b31a6da6f17aa76cf5dc8adeb9c113ccc233f7d96ec2"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/dita/en/CATALOG_UPDATES.html",
+          "sha256": "7e50388a2459c016a5277ac8e4f7b546aedd9cd32994e8299747c05b8c8c81ea"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/dita/en/COMETS.html",
+          "sha256": "29041794164c2382f3db86da4ba3f84446e34cf706c75949bc89e623356615a8"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/dita/en/DEPANNAGE.html",
+          "sha256": "1f42f77e74c43d9488ad3ba1e66a822baa749ab6b2a6cb7b05ad46c44fdae53b"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/dita/en/EXPORTS.html",
+          "sha256": "166fec3e4001cb77e13589d75aef3dbec14a0ad362b793916537d686773dea2a"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/dita/en/GUIDE_UTILISATEUR.html",
+          "sha256": "1a8b02fdcaeb43daade3160d6d39b6fdd80e4f5c8d0d5c6feb16186a4c5f7af7"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/dita/en/INSTALL.html",
+          "sha256": "e2a9c98a0f4e761c86996c296c2ca03820fc564e42d3601ae4492d01b13ce183"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/dita/en/METEO.html",
+          "sha256": "ba79d110a322aed613559cabcc93d9500aa5127c5a58edc6e513d7f79169c2f0"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/dita/en/PARAMETRES.html",
+          "sha256": "5592d2966cbb1d84e8f823d4c49b0ca3f12fd2c327c5455b0e9540136550588a"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/dita/en/README.html",
+          "sha256": "d4fb2839e7b35afa51bb4188ad483d78cf6813b6ad58bd86b9406afa9d90b72c"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/dita/en/SATELLITES.html",
+          "sha256": "826ac699b74ab4aaefbfed93b15c503a8f3f5b7c612fd282c32d4e1b339f482c"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/dita/en/SEESTAR.html",
+          "sha256": "98b9da587f369dc14748d8573a30ce948b81f09b95e94353b9513636558c2238"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/dita/en/TUTORIEL.html",
+          "sha256": "858d7c0aea0f85ff3f49b03a971fcfb669b80c8bc66efa41f751a63efc952edf"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/asteroides.svg",
+          "sha256": "2c6572b68f1f52efe4ebcb0185ff3d8eb5b6918638f6de93e5ac25ef93b9b0d9"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/bayer-flamsteed.svg",
+          "sha256": "acc13b8fbea7eb9b6627fd60ac093312649499280a4d87d3c02000dfa90f2b4d"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/cache-ecc-f.svg",
+          "sha256": "cab3d582e60c1d005ea874d06cdb058df320c774e327636fad8b0450bf497a9e"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/caldwell-parcours.svg",
+          "sha256": "c85638d1039ba3d63311dce8b372bc44d7bcd1e5f7e803807794ac35fa2e0a07"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/catalogues-mise-a-jour.svg",
+          "sha256": "c00fb289f92416956bd4e312d0b2df0c5ae9cfe38ee78e73683ffdceb9107214"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/cometes-sources.svg",
+          "sha256": "f074fcba5dc5aeaca1f4754f3e110a8b8808cdb94e2c4ad288285e4e82597f71"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/documentation-bilingue.svg",
+          "sha256": "6e8c04b34b3dd58f9028f11bdf1ba50a5e05ba47bad85ad64df33a1d61648a2b"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/ecc-g-application.svg",
+          "sha256": "09c1b8c916a2a282d454a7acc0ea51756cb07ea3432c579df90ebb2284283bb3"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/ecc-h-reference.svg",
+          "sha256": "9eb22b5ae4302b6bc612927f29aeef5a8994723896f6556e39ab76157c58b282"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/environnement-ecc-d.svg",
+          "sha256": "aff398be8243042ec5f404892850eafb9b809fde90a4d43995048152ccf9d48d"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/exports-proteges-ecc-a.svg",
+          "sha256": "c067458c44f48a87384cdb74387e543218a1c5ab79dbbc7c95e5da984d777a8f"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/meteo-fiable-ecc-b.svg",
+          "sha256": "7abf40e52e3cb17b5f91b5d0ba18c57cff47208cb0a9d1df946ee3667c1f1810"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/multiple-catalogues.svg",
+          "sha256": "c49e7beb9a5cfa4486ea7044bd52333b6b19e143f57ef58203a0ce63a3a8b2ba"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/ngc-selection.svg",
+          "sha256": "cd6b729cb188bd539b5c4c45df80fa4299b90be7dd1943b9efd909682dbe2ac2"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/parametres-ecc-c.svg",
+          "sha256": "3216a5c7da422ce3ea55348fba718de8b0da54b8260fcb711db1e8fd2f603fa6"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/parcours-ecc.svg",
+          "sha256": "db087dbe9331c5654a8288afa4e6042b7ef820116c4389daf92052cd1b3cf827"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/plafond-hauteur.svg",
+          "sha256": "2d406fca7cc3566b43b197742ffedd192184119fdc5ef9420961a05fcf3a2064"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/pratiques-ecc-i.svg",
+          "sha256": "57b3ca9fd1b7942e29604db20d76c99bb4f44854196fdf4694dfba32bc86b9c7"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/premiers-pas.svg",
+          "sha256": "802bca111d5fac23807a2d084f9c08f788e2e89125674232a97ac61eed7ea0e2"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/publication-dita.svg",
+          "sha256": "20f4421508a4e60cb6003a4554e6147bfe64d7d2d0e5167171a357a45cffc7c7"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/qualite-ecc-e.svg",
+          "sha256": "5bf1bf46a1d274c62c154adf5b317fc9725375186e5ee1306a6c188ab8e43747"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/satellite-position.svg",
+          "sha256": "a3f4a3c5f1e8c68859c7257e87481141aec4efaa2026ea9af8b57bb1fdc7f22c"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/satellites-identites.svg",
+          "sha256": "4cddc67a07128f9217857729c13498b2c7eba94929b7e8cddb4ca7bd59aad801"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/seestar-lecture-seule.svg",
+          "sha256": "84a7cd756b17ed8a6b136a2988070c571d11eb3d1ffe936202cdb9b6d04708b7"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/validation-locale.svg",
+          "sha256": "4b892461bc7263e46aad8ac6bf935f4098613ff83649b0f86d49fd7beb51fac8"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/images/versionnage.svg",
+          "sha256": "0efeaef621eaaa544cfa3e7cb6ae7ce3fa67b19dd9ef8d10bdbb03d84d8f7b43"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/man/en/gnu-astrolist-cache.html",
+          "sha256": "4ad21958fc5394d9db162ecbcda4176cdc3e29994a32adb907650c72c81bb691"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/man/en/gnu-astrolist.html",
+          "sha256": "3b0de68a5b5f96d9b51762e618d78bf1733d4f91c1f0e27e6cb158b3908bc09c"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/docs/publication/en/NOTICE.html",
+          "sha256": "e4d9e02b61d0327ff42e8ba87347dcd6dc739e6bd248294024f99aa03bfeefae"
+        },
+        {
+          "path": "local/manual-publication-verified/en/html5/index.html",
+          "sha256": "36788304d448d507e53c915fdfd0ab54c081e1bf2380ae80b2efea26f997f67a"
+        },
+        {
+          "path": "local/manual-publication-verified/en/man/man1/gnu-astrolist-cache.1",
+          "sha256": "40e19b01024a16afa66f863d34f72a78e716100dd1708d5067ed955f1da48522"
+        },
+        {
+          "path": "local/manual-publication-verified/en/man/man1/gnu-astrolist.1",
+          "sha256": "f1809e73a6c0f68a703aa329f3328686e664fae0f4656f89a69ce689ed012f98"
+        },
+        {
+          "path": "local/manual-publication-verified/en/info/gnu-astrolist-en.info",
+          "sha256": "b61897a1a8857603a955b18c7de5a05d5000fbdf4a94b4721c41a75de24e527d"
+        },
+        {
+          "path": "local/manual-publication-verified/en/texinfo/gnu-astrolist-en.texi",
+          "sha256": "339cf70624862092cc9464025eac5d251f550d3ff948f7dfdc9dea934c073dfc"
+        }
+      ],
+      "source_sha256": {
+        "docs/publication/en/NOTICE.dita": "fff9020fe65f0811be00e8aebbd66b62758a0019f7035204f08998ea59230f72",
+        "docs/dita/en/TUTORIEL.dita": "3d8d4385de1fefc92d6c080fea52390dfe8765d9ee660e9ea864dca2ced73c86",
+        "docs/dita/en/INSTALL.dita": "7a8e526f474856dab290ee9a2d8866732aed01594d3c8a1d2704417aef2538b4",
+        "docs/dita/en/SEESTAR.dita": "b1c99e4220873b556c1001c8c84a71789a1c0611b7f0e86b01c9e12348d801b3",
+        "docs/dita/en/CATALOG_UPDATES.dita": "820982b2d795022b8ed14de09bd84e266313528838115de66b7bc9f9778a1482",
+        "docs/dita/en/CACHE.dita": "d04f61d5e43fac33c03252eb73edbe5d55ab7a3de438d22ee609557a04e8ea80",
+        "docs/dita/en/EXPORTS.dita": "4fc4d6a757aebc86c5670de42b38fb1ef0a756ad2df94a65bde1212263c9abb1",
+        "docs/dita/en/PARAMETRES.dita": "179700cff548d58a83423c272ca2b232f756694f1d78282280026a55aa6bc376",
+        "docs/dita/en/SATELLITES.dita": "3a8c85723d472551c0ae82521e7274379e395c94c3985a6e3c702ba482f97bf7",
+        "docs/dita/en/ASTEROIDS.dita": "91e295d260873eed8376189ff7215025caea8cf6459197230679a5286af79fcf",
+        "docs/dita/en/COMETS.dita": "47711c8112ad00dfe7d848baf628cd44b51a7d866c6923c1bd61610bfc94045e",
+        "docs/dita/en/GUIDE_UTILISATEUR.dita": "914c8b5c3d4bfd12c9038e12bcb8a0fa183d70753e341180afff8b81a0f768e1",
+        "docs/dita/en/README.dita": "487bf3fa4fa4f9547736058620b27a1c8a58c67111c3c8a2944f395cfcd9fc93",
+        "docs/dita/en/METEO.dita": "f65c284a8861071c8007ba94b7b9ec346efff5983a45578c5c45f0e00647685c",
+        "docs/dita/en/ARCHITECTURE.dita": "97488ff9000dc2c125f1fefe3c3a8fcd71b68dda1286db7b1395f3fa439f293b",
+        "docs/dita/en/DEPANNAGE.dita": "8e4fd28ca58d30be4317cefec18db407816531b8f9381621ddc0759929423479",
+        "docs/man/en/gnu-astrolist.dita": "44f08e5b327e9d627e004c3db984ce47b16c5f61d3b770476a92a1c59d33e523",
+        "docs/man/en/gnu-astrolist-cache.dita": "3a4e163c2693fb497dfc69144406e72104e16a74b57d3cbc6f2b74eab4a7a870"
+      }
+    }
+  },
+  "limits": [
+    "No beginner trial.",
+    "No complete WCAG, PDF/UA, ISO or STE conformance claim.",
+    "External supplementary links were not followed in offline HTML trials.",
+    "No external scientific validation. No GitHub publication.",
+    "The full pytest suites preceded the final responsive CSS; targeted publication tests passed after it."
+  ]
+}

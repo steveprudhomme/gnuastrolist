@@ -1,5 +1,13 @@
 # 0004 — Comètes mobiles et générations de catalogues au démarrage
 
+[English version](0004-cometes-actualisations.en.md)
+
+L’excentricité indique combien une orbite diffère d’un cercle. V désigne la bande photométrique visuelle.
+Une époque est l’instant de référence des données orbitales.
+Un cache conserve des copies locales réutilisables. Une génération rassemble un ensemble cohérent de ces copies.
+La publication atomique active cet ensemble en un seul remplacement.
+Une wheel est un format de paquet Python installable.
+
 Statut : accepté localement, 2026-11-17.
 
 Les comètes ont des orbites ouvertes ou très excentriques. Leur luminosité
@@ -25,9 +33,8 @@ Un échec réseau est explicite et ne détruit pas une copie valide. Les caches
 mémoire sont isolés entre commandes pour éviter une réutilisation silencieuse
 d'une autre génération. Les protections Seestar précèdent toute écriture.
 
-Conséquences : pas d'actualisation lorsque le logiciel est fermé; historique
-local à gérer manuellement; versions de schéma contrôlées et évolutions importantes
-à examiner avant intégration. L'âge de récupération ne prouve ni l'âge des
+Conséquences : aucune actualisation lorsque le logiciel est fermé. L’historique local demande une gestion manuelle.
+Les versions de schéma sont contrôlées. Les évolutions importantes demandent un examen avant intégration. L'âge de récupération ne prouve ni l'âge des
 mesures ni la précision d'une orbite. CBAT reste local faute d'interface validée.
 
 Voir [les comètes](../../COMETS.md) et [les réglages](../../CATALOG_UPDATES.md).

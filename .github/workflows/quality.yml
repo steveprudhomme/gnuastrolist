@@ -31,6 +31,11 @@ jobs:
           python -m pip install --require-hashes -r "requirements/py${version/./}-${platform}.txt"
           python -m pip install --no-deps --no-build-isolation -e .
       - run: python scripts/check_repository.py
+      - run: python -X utf8 scripts/check_documentation.py
+      - run: python -X utf8 scripts/build_dita_manual.py --check
+      - run: python -X utf8 scripts/build_man_pages.py --check
+      - run: python -X utf8 scripts/build_publication_maps.py --check
+      - run: python -X utf8 scripts/publish_manual.py --check-sources
       - name: Vérifier la politique et les changements de version
         env:
           VERSION_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -55,6 +60,11 @@ jobs:
       - run: python -m pip install --no-deps --no-build-isolation -e .
       - run: python -m mypy
       - run: python scripts/versioning.py check
+      - run: python -X utf8 scripts/check_documentation.py
+      - run: python -X utf8 scripts/build_dita_manual.py --check
+      - run: python -X utf8 scripts/build_man_pages.py --check
+      - run: python -X utf8 scripts/build_publication_maps.py --check
+      - run: python -X utf8 scripts/publish_manual.py --check-sources
       - run: python scripts/check_secrets.py
       - name: Auditer toutes les versions verrouillées
         run: |

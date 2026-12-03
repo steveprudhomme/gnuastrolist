@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA 1.3 Base Topic//EN" "basetopic.dtd">
+<topic id="topic-en-satellites" xml:lang="en"><title>Artificial satellites, debris, COSPAR, SATCAT, and UNOOSA</title><prolog><metadata><othermeta name="source" content="docs/SATELLITES.en.md" /><othermeta name="source-sha256" content="ae362c64cbef1083f49e468e68141744f940c3221d7525ce399b3823f91ce94b" /></metadata></prolog><body><p><xref href="../fr/SATELLITES.dita#topic-fr-satellites" format="dita">Version française</xref></p><p><ph outputclass="code">--objects satellites</ph> selects payloads marked PAY in SATCAT.
+<ph outputclass="code">--objects debris</ph> selects debris marked DEB and rocket bodies marked R/B.
+These choices can be combined with each other and with other catalogues.
+The bundled copy is partial: 737 GP elements and 1,873 SATCAT records from CelesTrak groups <ph outputclass="code">visual</ph> and <ph outputclass="code">cosmos-2251-debris</ph>.
+See the <xref href="../../../src/gnu_astrolist/data/SPACE_OBJECT_SOURCE.md" format="markdown" scope="local">source notice</xref>.</p><p><ph outputclass="strong">GP elements</ph> are orbital numbers used to calculate motion.
+<ph outputclass="strong">SATCAT</ph> supplies descriptive satellite records. <ph outputclass="strong">COSPAR</ph> is an international object identifier.
+<ph outputclass="strong">UNOOSA</ph> is the United Nations office associated with the administrative register described below.</p><ol outputclass="start-1"><li><p>Create <ph outputclass="code">local</ph> in the project folder on the computer.</p></li><li><p>Run this example:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\python -m gnu_astrolist --date 2026-11-17 --time-range 21:00-21:20 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 0 --az-max 360 --min-altitude 10 --objects satellites debris --satellite-step-seconds 5 --offline --limit 5 --output-txt local/satellites.txt --output-pdf local/satellites.pdf
+</pre></li></ol><p>Expected result: the command searches the selected interval and writes reports if the supplied orbital elements meet the age requirements below.
+It does not guarantee a non-empty list. Adapt the example date and site for a real session.</p><section id="s-three-identities-three-roles" outputclass="heading-level-2"><title>Three identities, three roles</title><simpletable><sthead><stentry>Source or identifier</stentry><stentry>Role in the program</stentry></sthead><strow><stentry>COSPAR, for example <ph outputclass="code">1998-067A</ph></stentry><stentry>International identifier: year, launch, piece. It is not a position catalogue.</stentry></strow><strow><stentry>SATCAT/NORAD, for example <ph outputclass="code">25544</ph></stentry><stentry>Stable numeric identifier and descriptive record: type, dates, coded owner. Up to nine digits are retained.</stentry></strow><strow><stentry>United Nations Register of Objects Launched into Outer Space</stentry><stentry>Administrative registration information, imported locally by COSPAR. No SGP4 elements are inferred from it.</stentry></strow></simpletable><p>Full identifiers appear in result names. Pieces and fragments remain distinct.
+A debris family or stage name does not merge its different records.
+The SATCAT owner code is not treated as the UN state of registry.</p></section><section id="s-passage-calculations" outputclass="heading-level-2"><title>Passage calculations</title><p>The loader reads CelesTrak GP CSV or an OMM JSON list, with or without gzip compression.
+CSV stores tabular text; JSON stores structured text. OMM describes orbit information.
+Required conventions are UTC, TEME, SGP4, and centre EARTH.
+UTC identifies the time scale. TEME and ITRS are coordinate reference frames used in this calculation.
+SGP4 is the model used to predict orbital motion from these elements.
+The loader accepts omitted conventions as documented by CelesTrak and rejects other explicit values.
+It validates fields, identities, finite numbers, and duplicates.
+This interface does not import older fixed-column TLE records.</p><p>The <ph outputclass="code">sgp4</ph> dependency propagates the elements, meaning it calculates their evolution in time.
+Astropy transforms TEME to ITRS, subtracts the site's position, then transforms the topocentric ray to Alt/Az.
+<ph outputclass="strong">Topocentric</ph> means relative to the observer's site. Alt/Az gives altitude above the horizon and azimuth around it.
+The method avoids adding geocentric aberration that is inappropriate for the local ray.
+Altitudes are geometric, without atmospheric refraction, the bending of light through air.
+An SGP4 error is reported with its NORAD number and code. It does not become a valid prediction.</p><p>By default, elements must be within <ph outputclass="strong">±168 hours</ph> of the whole requested interval.
+<ph outputclass="code">--satellite-max-epoch-hours</ph> sets this limit. It does not guarantee accuracy, especially after a manoeuvre or near re-entry.
+Elements too far from the interval are excluded with reasons.
+Missing records, unrequested types, non-Earth/docked objects, and already reported re-entries are also excluded with reasons.
+If no selected elements are recent enough, the program requests an update.</p><p>The satellite time step is <ph outputclass="strong">5 seconds</ph> by default, adjustable with <ph outputclass="code">--satellite-step-seconds</ph>.
+Other catalogues retain <ph outputclass="code">--sample-minutes</ph>.
+A 20,000-sample limit protects memory. If needed, shorten the interval or increase the step.
+A fast passage between samples can be missed.
+For each object, the report keeps the highest accepted sample in the field, its local time, distance, and illumination conditions.
+First/last presence times are samples, not guaranteed boundaries of a continuous passage.
+Seasonal/opposition dates are not calculated.</p></section><section id="s-geometric-presence-and-optical-observation" outputclass="heading-level-2"><title>Geometric presence and optical observation</title></section><section id="s-coordinates-at-the-retained-instant" outputclass="heading-level-3"><title>Coordinates at the retained instant</title><p>After <ph outputclass="code">Instant position (local)</ph>, screen, TXT, and PDF outputs show these French labels:</p><ul><li><p><ph outputclass="strong">Azimut à cet instant</ph>: direction from north towards east; 0° north, 90° east, 180° south, 270° west.</p></li><li><p><ph outputclass="strong">Hauteur à cet instant</ph>: angle above the horizon; 0° at the horizon, 90° at the zenith, directly overhead.</p></li></ul><p>Both values come directly from topocentric Alt/Az coordinates calculated by the SGP4/Astropy chain described above.
+They use the same sample as the retained maximum.
+These are geometric altitudes without refraction, displayed to two decimal places.
+That display does not guarantee two-decimal accuracy.
+No new catalogue or measurement set is added.
+Orbital sources, retrieval dates, licences, and data reconstruction remain those in the <xref href="../../../src/gnu_astrolist/data/SPACE_OBJECT_SOURCE.md" format="markdown" scope="local">existing notice</xref>.</p><p>The retained point meets the field constraint and, if requested, the optical filter.
+It can therefore differ from the full passage's highest point.
+It is neither the start position nor the end position of the interval.
+Missing coordinates remain dashes. Fixed objects in mixed selections receive no invented value.</p><p>These coordinates help choose a photographic direction at the stated time.
+The satellite moves: one passage point provides no tracking trajectory, exposure duration, or Seestar command.
+For a real session, use recent elements and check your equipment's tracking capabilities.
+First/last field samples can surround several passages. They do not guarantee a continuous window.</p><p>By default, being in the field is enough. A satellite can be in shadow and invisible.
+Add <ph outputclass="code">--satellite-optical-only</ph> to require field presence, sunlight, and a Sun below −6° at the site at the same sample.
+<ph outputclass="code">--satellite-max-sun-altitude</ph> sets the last threshold.</p><p>Earth's shadow is an approximate cylinder, without penumbra, the partially shaded region.
+These conditions predict neither brightness, orientation, specular flashes, weather, nor detection.
+No optical magnitude is provided: an explicit <ph outputclass="code">--max-magnitude</ph> therefore excludes these objects.
+In a mixed selection, remove this threshold or use <ph outputclass="code">--all-magnitudes</ph> to retain them.
+Radar cross-section RCS is not converted to V-band brightness.
+These calculations are not for collision assessment or navigation.</p></section><section id="s-local-files-and-un-register" outputclass="heading-level-2"><title>Local files and UN register</title><p>Optional settings are:</p><pre xml:space="preserve" outputclass="codeblock language-text">--satellite-elements-file local/gp.csv
+--satcat-file local/satcat.csv
+--unoosa-file local/registre-onu.csv
+</pre><p>A GP file can also be an OMM JSON list or a <ph outputclass="code">.gz</ph> copy.
+SATCAT accepts its official CSV, a JSON list, or the documented local container.
+An explicit orbital or SATCAT file disables CelesTrak updates for that command, preserving the supplied copy's use.
+NORAD identities must match. COSPAR identifiers present on both sides must agree.
+Files are never changed. Supplying GP and SATCAT together allows broader coverage.</p><p>UNOOSA import is a local transcription, <ph outputclass="strong">with no claim of an official export format</ph>.
+Required columns:</p><pre xml:space="preserve" outputclass="codeblock language-csv">cospar_id,state_of_registry,registration_document,source_url,retrieved_on
+</pre><p>Optional columns: <ph outputclass="code">object_name</ph>, <ph outputclass="code">registration_date</ph>, <ph outputclass="code">norad_id</ph>.
+Dates use ISO 8601; <ph outputclass="code">retrieved_on</ph> uses YYYY-MM-DD.
+An official UNOOSA/UN URL and a document reference are required.
+They are retained without remote retrieval or authentication of the excerpt.
+NORAD/COSPAR contradictions and duplicates are rejected.
+Several distinct documents can describe one object.
+A designation shared by several SATCAT records leaves the join undetermined.
+A <ph outputclass="strong">join</ph> connects records through a shared identifier.</p><p>Administrative excerpts replace neither orbital elements nor SATCAT records.
+An absent register or missing match means <ph outputclass="strong">unknown status</ph>.
+No real UNOOSA record is bundled because its index refused automated access.
+Test examples are synthetic.
+Respect the conditions of the data you supply. The software does not publish these excerpts.</p><p>Seestar uses <ph outputclass="code">NORAD25544</ph>, <ph outputclass="code">SATCAT25544</ph>, or <ph outputclass="code">1998-067A</ph>, possibly preceded by COSPAR, as an explicit identity.
+A bare number and a shared common name are not treated as a target identity.
+Acquisitions remain read-only.</p></section><section id="s-updates-and-celestrak-policy" outputclass="heading-level-2"><title>Updates and CelesTrak policy</title><p>Add <ph outputclass="code">--update-catalogs if-stale --catalog-age satellites=6</ph> for a startup check.
+To allow connections, remove <ph outputclass="code">--offline</ph>.
+The two selections share a GP/SATCAT generation and their shortest applicable delays.
+<ph outputclass="code">--catalog-age debris=6</ph>, <ph outputclass="code">gp=6</ph>, and <ph outputclass="code">celestrak=6</ph> are also recognised.
+<ph outputclass="code">--catalog-age satcat=24</ph> controls administrative SATCAT freshness.</p><p>The provider restricts use.
+The program enforces <ph outputclass="strong">at least 2 hours between GP requests</ph> and <ph outputclass="strong">24 hours for SATCAT</ph>, even with <ph outputclass="code">force</ph>.
+Shorter requests are raised to these minimums, which appear in notes.
+CSV downloads are compressed, sequential, and without redirects.
+SATCAT is reused when only GP needs renewal.</p><p>Any HTTP status other than 200 immediately stops use of the provider.
+A 4xx block or redirect is saved in the cache's <ph outputclass="code">celestrak-state.json</ph>.
+Before manually deleting this file to reset the state, examine the cause.
+Other failures impose at least a 15-minute pause.
+Do not delete this state to retry in a loop.
+The previous valid copy remains available. <ph outputclass="code">--offline</ph> and <ph outputclass="code">never</ph> create neither state nor connection.
+The cache stays on the computer. Seestar protections apply before any write.</p><p>See the <xref href="CATALOG_UPDATES.dita#topic-en-catalog_updates" format="dita">shared settings</xref> and <xref href="https://celestrak.org/usage-policy.php" scope="external" format="html">CelesTrak policy</xref>.</p></section><section id="s-scientific-checks" outputclass="heading-level-2"><title>Scientific checks</title><p>Tests compare TEME vectors with published Vallado cases distributed with SGP4.
+They check topocentric geometry, extended identifiers, boundaries, SGP4 errors, and simultaneous filters.
+They do not constitute observational validation of the entire selection.
+Network tests simulate responses. A global safeguard now forbids real connections in pytest.</p><p>References: <xref href="https://pypi.org/project/sgp4/" scope="external" format="html">SGP4</xref>,
+<xref href="https://docs.astropy.org/en/stable/coordinates/satellites.html" scope="external" format="html">Astropy satellite example</xref>,
+<xref href="https://celestrak.org/satcat/satcat-format.php" scope="external" format="html">SATCAT formats</xref>,
+<xref href="https://www.unoosa.org/oosa/en/spaceobjectregister/resources/index.html" scope="external" format="html">UNOOSA register</xref>.</p></section></body></topic>

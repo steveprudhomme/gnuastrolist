@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA 1.3 Base Topic//EN" "basetopic.dtd">
+<topic id="topic-fr-exports" xml:lang="fr-CA"><title>Rapports TXT et PDF : protéger les fichiers — ECC-A</title><prolog><metadata><othermeta name="source" content="docs/EXPORTS.md" /><othermeta name="source-sha256" content="66c54b4ab24892fc5aa93aa1cc140ff0a5ecddcc33dd4b2ee55a4e1008a1084e" /></metadata></prolog><body><p><xref href="../en/EXPORTS.dita#topic-en-exports" format="dita">English version</xref></p><p>Le programme affiche le rapport dans le terminal, la fenêtre où vous entrez les commandes. <ph outputclass="code">--output-txt</ph> en enregistre une copie UTF-8; <ph outputclass="code">--output-pdf</ph> crée la version mise en page.
+Le dossier de destination doit déjà exister et les deux fichiers doivent être distincts.</p><section id="s-créer-un-nouveau-rapport" outputclass="heading-level-2"><title>Créer un nouveau rapport</title><p>Prérequis : ouvrir le projet sur l'ordinateur, hors du disque Seestar.</p><ol outputclass="start-1"><li><p>Si nécessaire, créer <ph outputclass="code">local</ph>.</p></li><li><p>Exécuter la commande de rapport.</p></li></ol><p>Commandes correspondantes :</p><pre xml:space="preserve" outputclass="codeblock language-powershell">New-Item -ItemType Directory -Force local
+gnu-astrolist --date 2026-08-15 --time-range 21:00-22:00 --lat 45 --lon 0 --az-min 0 --az-max 360 --min-altitude 20 --objects messier --max-magnitude -20 --offline --output-txt local/soiree.txt --output-pdf local/soiree.pdf
+</pre><p>Résultat attendu : cet exemple produit volontairement une liste vide avec <ph outputclass="code">--max-magnitude -20</ph>.
+Enlever ce filtre ou le modifier pour préparer une liste d'observation réelle.
+La date est un exemple à remplacer.
+Les rapports contiennent les résumés même lorsque la liste est vide.</p></section><section id="s-remplacer-volontairement-un-ancien-rapport" outputclass="heading-level-2"><title>Remplacer volontairement un ancien rapport</title><p>Par défaut, un fichier existant est refusé avant les mises à jour, la météo et les calculs.
+Pour garder l'ancien rapport, choisir un nom différent.
+Pour autoriser son remplacement, ajouter <ph outputclass="code">--overwrite</ph> à la commande.
+Cette option s'applique aux deux sorties demandées; vérifier leurs noms avant de l'utiliser.
+Elle n'autorise jamais les collisions et destinations protégées ci-dessous.</p><p>Le programme ne reconnaît pas le contenu d'un fichier comme « ancien rapport ». Avec <ph outputclass="code">--overwrite</ph>, tout fichier ordinaire choisi comme sortie et autorisé par ces contrôles peut être remplacé.
+Ne pas choisir un autre document personnel.</p></section><section id="s-destinations-toujours-refusées" outputclass="heading-level-2"><title>Destinations toujours refusées</title><ul><li><p>Le même fichier pour TXT et PDF, même sous deux chemins différents.</p></li><li><p>Une sortie correspondant à une entrée déclarée : <ph outputclass="code">--catalog-config</ph>,
+<ph outputclass="code">--asteroids-file</ph>, <ph outputclass="code">--comets-file</ph>, <ph outputclass="code">--cbat-file</ph>, <ph outputclass="code">--satellite-elements-file</ph>,
+<ph outputclass="code">--satcat-file</ph> ou <ph outputclass="code">--unoosa-file</ph>.</p></li><li><p>Les fichiers du paquet du logiciel et le dossier de cache de la commande.</p></li><li><p>Les liens symboliques, jonctions ou autres points de réanalyse dans un chemin
+de sortie; les fichiers ayant plusieurs liens physiques; les fichiers spéciaux.</p></li><li><p>Les archives Seestar protégées quand <ph outputclass="code">--seestar-path</ph> est fourni : racine
+source et, pour un volume Windows distinct du logiciel, volume entier.</p></li></ul><p>Les collisions tiennent compte des chemins résolus et de l'identité des fichiers.
+Les refus sont signalés comme des erreurs de commande; aucun rapport n'est écrit pour une collision décelée avant traitement.
+Les ressources et caches actifs restent des entrées, pas des destinations d'export.</p></section><section id="s-écriture-atomique-de-chaque-rapport" outputclass="heading-level-2"><title>Écriture atomique de chaque rapport</title><p>Une publication atomique rend un fichier terminé disponible en une seule opération du système de fichiers.
+Le TXT et le PDF sont chacun préparés dans un fichier temporaire voisin de leur destination.
+Après l'écriture, la destination est revérifiée.
+Le rapport est ensuite publié.
+Si l'écriture ou la publication échoue, l'ancien fichier concerné reste intact et le temporaire est nettoyé lorsque le système le permet.</p><p>Sans <ph outputclass="code">--overwrite</ph>, la publication refuse également un fichier apparu entre le contrôle et la publication.
+Windows utilise un renommage sans remplacement; POSIX utilise un lien physique suivi du retrait du nom temporaire.
+Si le système de fichiers ne permet pas cette opération, l'export échoue sans basculer vers une écriture destructive.</p><p><ph outputclass="strong">Les deux exports ne forment pas une transaction commune.</ph> Le TXT peut réussir puis le PDF échouer; le TXT terminé reste alors disponible.
+L'atomicité ne promet pas non plus une sauvegarde face à une panne matérielle ou à l'arrêt brutal du processus.
+Un temporaire peut subsister après un tel arrêt.</p><p>Ces contrôles ne remplacent pas une protection matérielle contre un changement malveillant de chemin pendant les opérations.
+Le disque Seestar réel n'est jamais utilisé pour les tests et doit rester en lecture seule.</p></section><section id="s-api-python" outputclass="heading-level-2"><title>API Python</title><p>Une <ph outputclass="strong">API</ph> est l'interface que d'autres programmes Python utilisent pour appeler ces fonctions.</p><p><ph outputclass="code">report_files.validate_report_paths()</ph> vérifie sans écrire les entrées, sorties, racine Seestar, cache et ressources. <ph outputclass="code">report_files.staged_report()</ph> fournit le temporaire et publie le rapport selon la même politique.
+L'API PDF accepte <ph outputclass="code">overwrite=False</ph>, <ph outputclass="code">input_paths=()</ph> et <ph outputclass="code">protected_roots=()</ph>.
+Les appelants directs doivent fournir leurs propres entrées et racine Seestar via l'inventaire.
+La CLI fournit automatiquement son contexte complet.</p></section></body></topic>

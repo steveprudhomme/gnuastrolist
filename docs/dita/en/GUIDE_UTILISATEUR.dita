@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA 1.3 Base Topic//EN" "basetopic.dtd">
+<topic id="topic-en-guide_utilisateur" xml:lang="en"><title>GNU Astrolist user guide</title><prolog><metadata><othermeta name="source" content="docs/GUIDE_UTILISATEUR.en.md" /><othermeta name="source-sha256" content="072c90d4fad173c8629859373b63e469440bde0d66f898ff6790a07c4436383d" /></metadata></prolog><body><p><xref href="README.dita#topic-en-readme" format="dita">Project home</xref> · <xref href="../fr/GUIDE_UTILISATEUR.dita#topic-fr-guide_utilisateur" format="dita">Version française</xref></p><p>This guide preserves the detailed reference previously in the README.
+Run commands from the project root on the computer.</p><p>Read the <xref href="../../man/README.en.md" format="markdown" scope="local">command man pages</xref> or the
+<xref href="../README.en.md" format="markdown" scope="local">structured DITA 1.3 manual</xref>.
+The <xref href="../../PUBLICATION.en.md" format="markdown" scope="local">four-format publication process</xref> uses the same DITA topics for PDF, HTML5, man, and GNU Info.
+PDF uses DITA Open Toolkit PDF2 and Apache FOP, without LaTeX.
+With local tools configured, publish into a new directory:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">python scripts/publish_manual.py --output local/manual-publication
+</pre><p>The 18 topics per language contain 15 general guides, two commands, and a rights and limitations notice.
+Editorial Markdown is rebuilt into DITA by <ph outputclass="code">scripts/build_dita_manual.py</ph>.
+Command topics and DITA notices are edited directly in both languages.
+<ph outputclass="code">scripts/manual_sources.py</ph> assembles publication maps; publication never regenerates Markdown.
+Consult the publication guide for prerequisites, outputs, and checks.
+Expected final evidence will be <ph outputclass="code">docs/publication/validation.json</ph>; no complete validation is claimed here.</p><p><xref href="../fr/GUIDE_UTILISATEUR.dita#topic-fr-guide_utilisateur" format="dita">Version française</xref></p><p>To start without knowing the program, follow the <xref href="TUTORIEL.dita#topic-en-tutoriel" format="dita">illustrated step-by-step tutorial</xref>, written for readers from age 10.</p><p>GNU Astrolist is a free-software command-line prototype for preparing an astronomical observing session.
+It calculates object altitudes at the start and end of a time interval.
+It selects objects that cross the field of view, then sorts them by the stated magnitude.
+<ph outputclass="strong">Magnitude</ph> describes brightness: smaller numbers mean brighter objects.
+Stellar and deep-sky catalogues use V-band magnitude, a visible-light measurement band. Comets use estimated total magnitude.
+<ph outputclass="strong">Altitude</ph> is the angle above the horizon. <ph outputclass="strong">Azimuth</ph> is the horizontal direction measured from north towards east.</p><p>The <xref href="../../redaction/README.en.md" format="markdown" scope="local">bilingual writing charter</xref> applies to documentation changes.
+The <xref href="../../redaction/MIGRATION.en.md" format="markdown" scope="local">migration tracker</xref> records remaining work and checks.
+The interface currently remains French. English documentation explains the actual French labels.
+Accessibility and reading-level rules are targets; no global WCAG, ISO, or STE conformance is claimed.
+Beginner trials remain to be recorded where missing.</p><p>The prototype already works.
+It contains 21,212 visual entries from the General Catalogue of Variable Stars (GCVS), 110 Messier objects, and 109 Caldwell objects.
+It also includes 8,098 NGC entries and Bayer/Flamsteed stellar selections.
+Astropy calculates altitude/azimuth coordinates, called Alt/Az. Bundled catalogues allow offline use.
+It also provides the <ph outputclass="strong">first 1,000 numbered asteroids</ph>, recalculating their positions and estimated magnitudes during the evening.
+See the <xref href="ASTEROIDS.dita#topic-en-asteroids" format="dita">asteroid guide</xref> for model limits and orbital updates through a local file.</p><pre xml:space="preserve" outputclass="codeblock language-powershell">gnu-astrolist --date 2026-11-17 --time-range 21:00-22:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 0 --az-max 360 --min-altitude 10 --objects asteroids messier --max-magnitude 10 --offline --limit 20
+</pre><p><ph outputclass="code">asteroids</ph> can be used alone.
+<ph outputclass="code">--asteroids-file local/orbites-sbdb.json</ph> replaces the bundled copy with a newer or broader local SBDB response.
+SBDB is the source database for these small-body orbits.
+A magnitude preceded by <ph outputclass="code">≈</ph> is an H-G brightness-model estimate associated with an instant in the field.
+The two-body model accepts dates within ±365 days of the elements.
+This bound does not guarantee pointing accuracy. Orbital elements are numbers describing an orbit at a reference date.</p><p><ph outputclass="strong">MPC comets</ph> are available with <ph outputclass="code">--objects comets</ph>, alone or combined with other catalogues.
+MPC is the Minor Planet Center. The bundled copy contains 958 comet entries.
+Orbits without a usable epoch, their reference date, are excluded with a reported count.
+<ph outputclass="code">--comets-file</ph> accepts a local MPC orbital file.
+<ph outputclass="code">--cbat-file</ph> adds dated CBAT/ICQ observations in a documented CSV table, separate from predictions.
+CBAT publishes astronomical announcements; ICQ provides comet observation information.
+No real CBAT measurement is bundled. See the <xref href="COMETS.dita#topic-en-comets" format="dita">comet guide</xref>.</p><p><ph outputclass="strong">Artificial satellites and debris</ph> are available with <ph outputclass="code">--objects satellites debris</ph>.
+COSPAR and SATCAT/NORAD identifiers link descriptions to GP orbital elements propagated by SGP4.
+SGP4 is a model for predicting satellite motion from these elements.
+The partial copy contains 737 GP sets and 1,873 SATCAT records.
+The administrative UNOOSA register can be supplemented with a local excerpt. No real UN record is bundled.</p><pre xml:space="preserve" outputclass="codeblock language-powershell">gnu-astrolist --date 2026-11-17 --time-range 21:00-21:20 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 0 --az-max 360 --min-altitude 10 --objects satellites debris --satellite-step-seconds 5 --offline --limit 5
+</pre><p>Magnitude remains unknown. To retain these objects, remove any <ph outputclass="code">--max-magnitude</ph> threshold.
+<ph outputclass="code">--satellite-optical-only</ph> requires field presence, sunlight, and a sufficiently dark sky at the same instant.
+It does not guarantee detection. See the <xref href="SATELLITES.dita#topic-en-satellites" format="dita">satellite, SATCAT, and UNOOSA guide</xref>.</p><p>Screen, TXT, and PDF reports show satellite <ph outputclass="strong">azimuth</ph> and <ph outputclass="strong">altitude</ph> at <ph outputclass="code">Instant position (local)</ph>.
+This is the highest sampled point retained after filtering.
+Coordinates identify a direction at that time; they do not control telescope tracking.
+See <xref href="SATELLITES.dita#topic-en-satellites/s-coordinates-at-the-retained-instant" format="dita">how to read these coordinates</xref>.</p><section id="s-keep-catalogues-current-at-startup" outputclass="heading-level-3"><title>Keep catalogues current at startup</title><p>All evolving catalogues have a configurable policy. For example, add this to your command:</p><pre xml:space="preserve" outputclass="codeblock language-text">--update-catalogs if-stale --catalog-age comets=24 --catalog-age asteroids=48 --catalog-age openngc=720
+</pre><p>This checks only selected catalogues, at startup. Delays are in hours.
+A <xref href="CATALOG_UPDATES.dita#topic-en-catalog_updates" format="dita">local configuration file</xref> can retain these settings.
+The default <ph outputclass="code">never</ph> mode downloads nothing.
+<ph outputclass="code">--offline</ph> always forbids connections, even with <ph outputclass="code">force</ph>.
+The cache, a folder of stored copies, stays on the computer.
+It keeps the last validated copy if an update fails.
+CBAT observations remain local imports until reliable automatic access is validated.</p></section><section id="s-installation" outputclass="heading-level-2"><title>Installation</title><p>Python 3.11 or newer is required.
+Prerequisite: work in the project folder on the computer, outside Seestar storage.
+Each command below performs one installation step.</p></section><section id="s-windows-powershell" outputclass="heading-level-3"><title>Windows PowerShell</title><ol outputclass="start-1"><li><p>Create an isolated environment:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">py -m venv .venv
+</pre></li><li><p>Activate it:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\Activate.ps1
+</pre></li><li><p>Update the package installer:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">python -m pip install --upgrade pip
+</pre></li><li><p>Install the project:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">python -m pip install -e .
+</pre></li></ol></section><section id="s-linux-or-macos" outputclass="heading-level-3"><title>Linux or macOS</title><ol outputclass="start-1"><li><p>Create an isolated environment:</p><pre xml:space="preserve" outputclass="codeblock language-bash">python3 -m venv .venv
+</pre></li><li><p>Activate it:</p><pre xml:space="preserve" outputclass="codeblock language-bash">source .venv/bin/activate
+</pre></li><li><p>Update the package installer:</p><pre xml:space="preserve" outputclass="codeblock language-bash">python -m pip install --upgrade pip
+</pre></li><li><p>Install the project:</p><pre xml:space="preserve" outputclass="codeblock language-bash">python -m pip install -e .
+</pre></li></ol><p>Expected result: installation creates the <ph outputclass="code">gnu-astrolist</ph> command.
+You can also use <ph outputclass="code">python -m gnu_astrolist</ph>.
+An isolated environment keeps this project's Python tools separate from other software.</p></section><section id="s-examples-for-laval" outputclass="heading-level-2"><title>Examples for Laval</title></section><section id="s-variable-stars" outputclass="heading-level-3"><title>Variable stars</title><pre xml:space="preserve" outputclass="codeblock language-bash">gnu-astrolist \
+  --date 2026-08-15 \
+  --time-range 21:00-02:00 \
+  --timezone America/Toronto \
+  --lat 45.57 \
+  --lon -73.68 \
+  --az-min 15 \
+  --az-max 180 \
+  --min-altitude 20 \
+  --objects variable_stars \
+  --max-magnitude 8 \
+  --limit 50
+</pre><p>The end <ph outputclass="code">02:00</ph>, earlier than the start <ph outputclass="code">21:00</ph>, is automatically assigned to the next day.
+The IANA time-zone identifier is essential for correct civil-time conversion, including clock changes.
+IANA names zones such as <ph outputclass="code">America/Toronto</ph>.</p></section><section id="s-messier-objects" outputclass="heading-level-3"><title>Messier objects</title><pre xml:space="preserve" outputclass="codeblock language-bash">gnu-astrolist \
+  --date 2026-08-15 \
+  --time-range 21:00-02:00 \
+  --timezone America/Toronto \
+  --lat 45.57 \
+  --lon -73.68 \
+  --az-min 15 \
+  --az-max 180 \
+  --min-altitude 20 \
+  --objects messier
+</pre><p>All 110 Messier objects are considered by default.
+For example, add <ph outputclass="code">--max-magnitude 8</ph> to retain only apparent V magnitudes at most 8.
+The chosen convention for historically ambiguous M102 is NGC 5866.</p><p>Messier sizes and magnitudes prefer valid SIMBAD values, with OpenNGC as an offline fallback.
+These are astronomical data sources. The selected source appears in brackets beside each value.
+Add <ph outputclass="code">--details</ph> to display the bibliographic code or reference and retrieval date.</p></section><section id="s-bayer-and-flamsteed-designations" outputclass="heading-level-2"><title>Bayer and Flamsteed designations</title><p>Use <ph outputclass="code">--objects bayer</ph>, <ph outputclass="code">--objects flamsteed</ph>, or both together:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">gnu-astrolist --date 2026-11-17 --time-range 21:00-22:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 0 --az-max 360 --min-altitude 20 --objects bayer flamsteed --offline --limit 20
+</pre><p>The bundled HYG extracts contain 1,537 Bayer records and 2,737 Flamsteed records.
+Together, they contain 3,321 distinct HYG records, some with several names: <ph outputclass="code">α Lyr / 3 Lyr</ph> for Vega.
+Components sharing a name are not merged.
+Both choices also work with <ph outputclass="code">messier</ph>, <ph outputclass="code">caldwell</ph>, <ph outputclass="code">ngc</ph>, and <ph outputclass="code">variable_stars</ph>.</p><p>No magnitude limit applies to these selections by default.
+<ph outputclass="code">--max-magnitude</ph>, <ph outputclass="code">--all-magnitudes</ph>, TXT/PDF reports, and the Seestar option are supported.
+Embedded free fonts preserve Greek letters in PDFs.
+See the <xref href="../../../src/gnu_astrolist/data/STELLAR_SOURCE.md" format="markdown" scope="local">data notice</xref> and <xref href="TUTORIEL.dita#topic-en-tutoriel" format="dita">illustrated tutorial</xref>.
+These extracts do not cover all historical designations. Coordinates remain fixed at their J2000 reference.
+J2000 identifies the catalogue's reference epoch.</p></section><section id="s-check-seestar-s50-acquisitions" outputclass="heading-level-2"><title>Check Seestar S50 acquisitions</title><p>Add <ph outputclass="code">--seestar-path "E:\MyWorks"</ph> to display a <ph outputclass="strong">Seestar</ph> column on screen, in TXT, and in PDF object cards.
+The path can change each time.</p><pre xml:space="preserve" outputclass="codeblock language-powershell">gnu-astrolist --date 2026-08-15 --time-range 21:00-02:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 15 --az-max 180 --min-altitude 20 --objects messier caldwell ngc --offline --max-magnitude 8 --limit 20 --seestar-path "E:\MyWorks"
+</pre><p>Statuses distinguish a found stack, raw frames only, no recognised acquisition, and an incomplete check.
+A stack combines exposures; raw frames are individual exposures.
+The scanner reads names and metadata only. It writes no data, creates no cache, and changes no archives.
+Exports in protected source storage are rejected.
+Write reports elsewhere, for example in <ph outputclass="code">local/</ph> on the project disk.</p><p>An empty folder does not count.
+<ph outputclass="code">Non trouvé</ph> (“not found”) does not mean “never photographed”.
+See <xref href="SEESTAR.dita#topic-en-seestar" format="dita">Seestar recognition rules</xref> and the <xref href="TUTORIEL.dita#topic-en-tutoriel" format="dita">illustrated tutorial</xref> for statuses and limits.</p></section><section id="s-use-several-catalogues" outputclass="heading-level-2"><title>Use several catalogues</title><p>Supply several names after <ph outputclass="code">--objects</ph>, or repeat the option:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">gnu-astrolist --date 2026-08-15 --time-range 21:00-02:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 15 --az-max 180 --min-altitude 20 --objects messier caldwell ngc --offline --max-magnitude 8 --limit 20
+</pre><p><ph outputclass="code">--objects messier --objects ngc</ph> is also accepted.
+Repeated names and <ph outputclass="code">messier_objects</ph> add no duplicates.
+Deep-sky objects with the same explicit designation are merged: <ph outputclass="code">M31 / NGC224</ph> occupies one row.
+The Messier record takes priority over Caldwell, then NGC, regardless of requested order. Its provenance is retained.
+Distinct components remain separate.</p><p>You can add <ph outputclass="code">variable_stars</ph>.
+By default, variable stars retain their published maximum-brightness V limit of 8. Deep-sky objects have no default limit.
+<ph outputclass="code">--max-magnitude</ph> sets a shared limit. <ph outputclass="code">--all-magnitudes</ph> removes all limits.
+The <xref href="TUTORIEL.dita#topic-en-tutoriel" format="dita">tutorial</xref> and <xref href="../../architecture/decisions/0002-selection-multiple.en.md" format="markdown" scope="local">design decision</xref> explain aliases, missing values, and grouping limits.</p></section><section id="s-new-general-catalogue-ngc" outputclass="heading-level-2"><title>New General Catalogue (NGC)</title><p><ph outputclass="code">--objects ngc</ph> loads <ph outputclass="strong">8,098 NGC entries</ph> from the local OpenNGC copy, including separately identified components.
+Duplicates and entries marked nonexistent are excluded. This option does not include IC.</p><pre xml:space="preserve" outputclass="codeblock language-powershell">gnu-astrolist --date 2026-08-15 --time-range 21:00-02:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 15 --az-max 180 --min-altitude 20 --objects ngc --offline --max-magnitude 8 --limit 20
+</pre><p>Without <ph outputclass="code">--max-magnitude</ph>, no limit applies.
+The 4,592 entries without V remain available and display <ph outputclass="code">non disponible</ph> (“unavailable”). A numeric limit excludes them.
+<ph outputclass="code">--limit</ph> truncates display after selection and sorting. It does not reduce calculations.
+TXT/PDF exports and <ph outputclass="code">--details</ph> are supported.
+See the <xref href="../../../src/gnu_astrolist/data/NGC_SOURCE.md" format="markdown" scope="local">NGC notice</xref> and <xref href="TUTORIEL.dita#topic-en-tutoriel" format="dita">illustrated tutorial</xref> for conventions and limits.</p></section><section id="s-caldwell-objects" outputclass="heading-level-2"><title>Caldwell objects</title><p>All <ph outputclass="strong">109 Caldwell objects</ph> are available offline with <ph outputclass="code">--objects caldwell</ph>.
+They use OpenNGC, supplemented with usable SIMBAD V magnitudes.
+The <xref href="../../../src/gnu_astrolist/data/CALDWELL_SOURCE.md" format="markdown" scope="local">data notice</xref> describes sources, licences, composite objects, and limits.</p><pre xml:space="preserve" outputclass="codeblock language-powershell">gnu-astrolist --date 2026-08-15 --time-range 21:00-02:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 15 --az-max 180 --min-altitude 20 --objects caldwell --offline
+</pre><p>No magnitude limit applies by default.
+Objects without a published V magnitude stay included, sort after known magnitudes, and display <ph outputclass="code">non disponible</ph> (“unavailable”).
+<ph outputclass="code">--max-magnitude 8</ph> excludes them and retains V ≤ 8.
+<ph outputclass="code">--details</ph>, <ph outputclass="code">--output-txt</ph>, and <ph outputclass="code">--output-pdf</ph> also work.</p></section><section id="s-export-a-text-report" outputclass="heading-level-2"><title>Export a text report</title><p>Add <ph outputclass="code">--output-txt</ph> and the desired path to save a UTF-8 copy of the complete report.
+UTF-8 is a text encoding that preserves accents and symbols.
+The report also remains visible in the terminal. The parent folder must already exist.</p><p>By default, an existing file is rejected.
+Choose a new name, or add <ph outputclass="code">--overwrite</ph> to replace reports deliberately.
+Inputs, cache, software resources, and protected Seestar archives remain forbidden destinations, even with this option.
+TXT and PDF paths must differ.
+Each report is published atomically: a completed file becomes available in one filesystem operation.
+The two exports are not one shared transaction.
+See the <xref href="EXPORTS.dita#topic-en-exports" format="dita">protected export guide</xref>.</p><pre xml:space="preserve" outputclass="codeblock language-powershell">gnu-astrolist --date 2026-08-15 --time-range 21:00-02:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 15 --az-max 180 --min-altitude 20 --objects messier --output-txt soiree-2026-08-15.txt
+</pre></section><section id="s-export-a-pdf-report" outputclass="heading-level-2"><title>Export a PDF report</title><p><ph outputclass="code">--output-pdf</ph> produces a North American Letter document, 8.5 × 11 inches.
+Its layout includes observation settings, two weather summaries, the Moon summary, one readable card per object, methodological notes, and numbered footers.
+Embedded fonts preserve accents and astronomical symbols.</p><pre xml:space="preserve" outputclass="codeblock language-powershell">gnu-astrolist --date 2026-08-15 --time-range 21:00-02:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 15 --az-max 180 --min-altitude 20 --objects messier --output-pdf soiree-2026-08-15.pdf
+</pre><p>The report remains visible in the terminal.
+<ph outputclass="code">--output-txt</ph> and <ph outputclass="code">--output-pdf</ph> can be used together.
+For very long lists, use <ph outputclass="code">--limit</ph> to control the number of object cards in both outputs.
+Each file's parent folder must already exist.</p></section><section id="s-weather-conditions" outputclass="heading-level-2"><title>Weather conditions</title><p>At the start of the report, GNU Astrolist displays two forecast summaries:</p><ul><li><p><ph outputclass="strong">Soirée</ph> (“evening”): the first three hours after sunset.</p></li><li><p><ph outputclass="strong">Avant l'aube</ph> (“before dawn”): the last three hours before the following sunrise.</p></li></ul><p>General weather values come from <xref href="https://open-meteo.com/en/docs" scope="external" format="html">Open-Meteo</xref>.
+Cloud cover, temperature, humidity, and wind are averaged over each period.
+Precipitation risk is the highest forecast percentage during that period.
+Dew risk is a four-level estimate based on minimum temperature/dew-point difference and maximum humidity:</p><ul><li><p>Low: difference above 4 °C and humidity below 80%.</p></li><li><p>Moderate: difference at most 4 °C or humidity at least 80%.</p></li><li><p>High: difference at most 2 °C or humidity at least 90%.</p></li><li><p>Very high: difference at most 1 °C or humidity at least 95%.</p></li></ul><p>Since ECC-B, these comparisons use temperature, dew point, and humidity from the <ph outputclass="strong">same instant</ph>.
+Missing or invalid values are reported. They are never shifted to another hour or replaced with zero.
+Without a complete set of three, risk remains unknown.
+Other valid variables and the astronomical list remain available if a weather source fails.
+If solar times are missing, the report announces fallback periods of 20:00–23:00 and 03:00–06:00 local time.
+See the <xref href="METEO.dita#topic-en-meteo" format="dita">weather guide</xref> and <xref href="TUTORIEL.dita#topic-en-tutoriel" format="dita">illustrated tutorial</xref>.</p><p>Seeing and transparency come from <xref href="https://www.7timer.info/doc.php?lang=en" scope="external" format="html">7Timer! ASTRO</xref>, derived from the GFS weather model.
+Seeing describes atmospheric image blur. Transparency describes how well air lets light through.
+Categories 1 to 8 become a <ph outputclass="strong">quality index</ph> from 100 to 0%; higher values are favourable.
+Atmospheric stability is converted similarly from Lifted Index categories.
+These three percentages are normalised reading aids, neither probabilities nor on-site measurements.</p><p>Availability depends on service forecast horizons, including about three days for 7Timer! ASTRO.
+Either source can be independently unavailable. The report displays remaining values with a warning.
+Forecasts can change between runs.
+<ph outputclass="code">--offline</ph> disables all weather access and clearly reports unavailability without preventing astronomical calculations.</p></section><section id="s-moon-summary" outputclass="heading-level-2"><title>Moon summary</title><p>Before the observing list, the report gives:</p><ul><li><p>The Moon's phase at the requested interval's start.</p></li><li><p>Its illuminated percentage at that same instant.</p></li><li><p>Its daily illumination at local noon on the evening date.</p></li><li><p>Its local rise time during the selected civil date.</p></li><li><p>Its local set time during that date.</p></li></ul><p>The eight phase names are new Moon, waxing crescent, first quarter, waxing gibbous, full Moon, waning gibbous, last quarter, and waning crescent.
+Phase and illumination use Astropy's built-in lunar and solar ephemerides, which calculate celestial positions over time.
+Each percentage states its reference instant.
+The local-noon daily convention follows the <xref href="https://aa.usno.navy.mil/data/api" scope="external" format="html">US Naval Observatory</xref>.
+GNU Astrolist associates it with the evening date.
+If observation starts before noon, the preceding day's noon is used.
+An observation starting on 3 August at 00:00 therefore also shows the daily value for 2 August at 12:00.</p><p>Rise and set times follow the <xref href="https://aa.usno.navy.mil/faq/asa_glossary" scope="external" format="html">Astronomical Almanac</xref> convention.
+The Moon's apparent upper limb touches the astronomical horizon.
+The calculation adds these terms to the geometric topocentric altitude of the centre:</p><ul><li><p>Fixed standard horizontal refraction of 34 arcminutes.</p></li><li><p>Instantaneous lunar semidiameter, calculated from a 1,737.4 km reference radius and Astropy's topocentric distance.</p></li></ul><p>An <ph outputclass="strong">arcminute</ph> is one sixtieth of a degree. The <ph outputclass="strong">semidiameter</ph> is half the apparent diameter.
+The radius comes from <xref href="https://svs.gsfc.nasa.gov/4720" scope="external" format="html">NASA's lunar reference model</xref>.
+Refraction is a fixed almanac correction instead of Astropy's <ph outputclass="code">AltAz</ph> refraction model.
+<xref href="https://docs.astropy.org/en/stable/api/astropy.coordinates.AltAz.html" scope="external" format="html">Astropy's documentation</xref> warns that its model becomes inaccurate below about 5° and potentially nonphysical near the horizon.</p><p>This standard convention ignores actual temperature, pressure, humidity, terrain, observer-height horizon dip, and local obstructions.
+Times can therefore still differ by a few minutes between published services.
+If no crossing occurs during the local date, the report says so.
+It also states whether the Moon stays above or below the horizon all day.</p></section><section id="s-information-in-the-table" outputclass="heading-level-2"><title>Information in the table</title><p>For each retained object, the table gives:</p><ul><li><p>Type and constellation.</p></li><li><p>Apparent size in arcminutes, when published.</p></li><li><p>Reference V magnitude.</p></li><li><p>Date of maximum solar separation and, separately, best seasonal visibility.</p></li><li><p>Time it rises above <ph outputclass="code">--min-altitude</ph> and falls below that threshold.</p></li><li><p>Altitude at the start and end of the requested interval.</p></li></ul><p>Threshold-crossing times are estimated to the minute from five-minute samples, in the time zone supplied by <ph outputclass="code">--timezone</ph>.
+If a crossing falls on another day than the start date, the table adds its date as <ph outputclass="code">MM-DD</ph>.
+<ph outputclass="code">Toujours</ph> (“always”) means the object stays above the threshold throughout the 60-hour search around the start.</p></section><section id="s-seasonal-dates" outputclass="heading-level-3"><title>Seasonal dates</title><p><ph outputclass="strong">Séparation solaire maximale</ph> (“maximum solar separation”) is the day of greatest geometric angular separation between object and Sun.
+GNU Astrolist estimates it from daily samples at 12:00 UTC.
+UTC is the reference time used here.
+This date is independent of the observing site. It is not a physical opposition for a deep-sky object.</p><p><ph outputclass="strong">Meilleure visibilité saisonnière</ph> (“best seasonal visibility”) is when the object's upper culmination is closest to local civil midnight.
+Upper culmination is its highest daily crossing of the local meridian.
+The calculation compares local sidereal time with object right ascension at each midnight of the year.
+These quantities describe Earth's rotation relative to the stars and an object's celestial longitude.
+The result therefore depends on the supplied longitude and time zone.
+It is a seasonal indication, not a complete forecast.
+It does not yet consider twilight, Moon, weather, refraction, or local horizon.
+Civil time and its seasonal changes can also shift the result by about one day.</p><p>These two dates are never merged.
+They can differ by several weeks for an object far from the ecliptic, the apparent path of the Sun.
+<ph outputclass="strong">Opposition</ph> is reserved for Solar System bodies where that physical configuration applies.
+No Messier object or variable star currently receives an opposition date.</p></section><section id="s-meaning-of-the-field-of-view" outputclass="heading-level-2"><title>Meaning of the field of view</title><p>Users choose both horizontal boundaries, without having to calculate or supply the centre.
+GNU Astrolist calculates it as follows:</p><ul><li><p>Horizontal width: distance from <ph outputclass="code">--az-min</ph> to <ph outputclass="code">--az-max</ph>, from north towards east.</p></li><li><p>Horizontal centre: exact midpoint between those boundaries.</p></li><li><p>Vertical centre: <ph outputclass="code">(minimum altitude + maximum altitude) ÷ 2</ph>.</p></li><li><p>Vertical field height: <ph outputclass="code">maximum altitude - minimum altitude</ph>.</p></li></ul><p>The vertical field starts at <ph outputclass="code">--min-altitude</ph> and ends at <ph outputclass="code">--max-altitude</ph>, <ph outputclass="strong">90° by default</ph>.
+With <ph outputclass="code">--az-min 15 --az-max 180 --min-altitude 20</ph>, the centre is at azimuth <ph outputclass="code">97.5°</ph>, altitude <ph outputclass="code">55°</ph>.
+Horizontal width is <ph outputclass="code">165°</ph>; vertical height is <ph outputclass="code">70°</ph>.</p><p>Boundaries can cross north: <ph outputclass="code">--az-min 350 --az-max 15</ph> gives a <ph outputclass="code">25°</ph> field centred on <ph outputclass="code">2.5°</ph>.
+For the whole horizon, use <ph outputclass="code">--az-min 0 --az-max 360</ph>.</p><p>Both chosen boundaries always determine the horizontal centre.
+To move the vertical centre, use advanced option <ph outputclass="code">--alt-center</ph>, only without an explicit <ph outputclass="code">--max-altitude</ph>.
+The old name <ph outputclass="code">--fov-v</ph> remains an alias for <ph outputclass="code">--min-altitude</ph>, preserving early prototype commands.</p><p>For a telescope that avoids the zenith, choose, for example, a <ph outputclass="strong">20° to 80°</ph> zone:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">gnu-astrolist --date 2026-11-17 --time-range 21:00-22:00 --lat 45 --lon 0 --az-min 0 --az-max 360 --min-altitude 20 --max-altitude 80 --objects messier --offline --limit 20
+</pre><p>The centre is then 50°, without moving the lower boundary of 20°.
+Both boundaries are inclusive and must satisfy <ph outputclass="code">0 ≤ minimum ≤ maximum ≤ 90</ph>.
+Non-finite values and an explicit <ph outputclass="code">--max-altitude</ph>/<ph outputclass="code">--alt-center</ph> combination are rejected before network access, cache use, or export.
+Without a new ceiling, the old advanced centre keeps its behaviour.</p><p>An object is retained if it is in the Alt/Az field at at least one sampled instant.
+<ph outputclass="code">--sample-minutes</ph> adjusts the step.
+An object can therefore exceed the ceiling at other times, including displayed start/end times.
+This filter guarantees neither an entire exposure nor telescope control. The satellite step remains separate.
+See the <xref href="TUTORIEL.dita#topic-en-tutoriel/s-choose-a-maximum-altitude" format="dita">illustrated ceiling tutorial</xref>.</p></section><section id="s-main-options" outputclass="heading-level-2"><title>Main options</title><p>This translated reference explains the options. Actual command names and French interface output remain unchanged.</p><pre xml:space="preserve" outputclass="codeblock language-text">--date YYYY-MM-DD            Local start date
+--time-range HH:MM-HH:MM      Local time interval
+--timezone ZONE              IANA time zone (default: UTC)
+--lat / --lon                Geographic coordinates in degrees
+--elevation-m M              Site elevation
+--az-min DEG                 Starting azimuth boundary
+--az-max DEG                 Ending azimuth boundary
+--min-altitude DEG           Minimum altitude; --fov-v is an alias
+--max-altitude DEG           Maximum altitude (default: 90°)
+--alt-center DEG             Optional advanced vertical centre override
+--objects CATALOGUE [...]    variable_stars, messier, caldwell, ngc, bayer, flamsteed, asteroids, comets
+                            satellites, debris
+--asteroids-file JSON        Replace bundled orbits with a local SBDB response
+--comets-file FILE           Replace comet orbits with a local MPC file
+--cbat-file CSV              Add locally transcribed, dated CBAT/ICQ observations
+--satellite-elements-file F  Local GP CSV/JSON elements, optionally gzip
+--satcat-file F              Local SATCAT metadata
+--unoosa-file CSV            Local UN register excerpts in the documented format
+--satellite-step-seconds S   Satellite step in seconds (default: 5)
+--satellite-max-epoch-hours H Maximum EPOCH difference (default: 168 hours)
+--satellite-optical-only     Simultaneous field + illumination + solar-altitude filter
+--satellite-max-sun-altitude DEG  Solar ceiling for the optical filter (default: -6)
+--update-catalogs MODE       never (default), if-stale, or force; --offline takes priority
+--catalog-age SOURCE=HOURS   Delay per catalogue or provider; repeatable
+--catalog-max-age-hours H    Shared delay for all catalogues
+--catalog-cache-dir FOLDER   Cache of validated copies on the computer
+--catalog-config JSON       Optional local update configuration
+--max-magnitude MAG         V or total comet threshold; default 8 for GCVS, none otherwise
+--all-magnitudes             Disable the selected catalogue's limit
+--sample-minutes MIN         Search step (default: 10)
+--limit N                    Truncate display only, after sorting
+--offline                    Disable weather and network IERS updates
+--details                    Show full size and magnitude provenance
+--output-txt FILE            Save the complete report as UTF-8 text
+--output-pdf FILE            Create a formatted 8.5 × 11 inch Letter PDF
+--seestar-path FOLDER        Check Seestar acquisitions read-only
+</pre><p><ph outputclass="code">gnu-astrolist --help</ph> gives the current list.
+The engine processes catalogues in blocks to control memory.
+It rejects configurations exceeding 2,000 sampled instants for fixed objects and small bodies; satellites have the separate limit described below.</p></section><section id="s-what-supports-the-architecture" outputclass="heading-level-2"><title>What supports the architecture?</title><p>The architecture deliberately separates five responsibilities: argument parsing, civil time, catalogue loading, astronomical calculation, and rendering.
+Rendering means presenting calculated results.
+This separation makes each part testable. It allows new catalogues or output formats without rewriting the engine.</p><p>Fixed positions use catalogue ICRS/J2000 coordinates, a celestial reference frame and epoch.
+Astropy performs the <xref href="https://docs.astropy.org/en/stable/coordinates/index.html" scope="external" format="html">transformation to horizontal <ph outputclass="code">AltAz</ph> coordinates</xref> for a specific site and instant.
+The calculation is vectorised: all preselected stars are transformed for all sampled instants in one operation.</p><p>Asteroids use a separate orbital engine, described in the <xref href="ASTEROIDS.dita#topic-en-asteroids" format="dita">asteroid guide</xref>, then share the same output renderers.</p><p>The package uses a <ph outputclass="code">src/</ph> layout, <ph outputclass="code">pyproject.toml</ph>, and a <ph outputclass="code">console_scripts</ph> entry point.
+These follow the <xref href="https://packaging.python.org/en/latest/guides/creating-command-line-tools/" scope="external" format="html">Python Packaging Authority guide</xref>.
+An entry point makes the program available as a terminal command.</p></section><section id="s-known-prototype-limits" outputclass="heading-level-2"><title>Known prototype limits</title><ul><li><p>For variable stars, displayed magnitude is the GCVS <ph outputclass="strong">published historical maximum brightness</ph>, not predicted brightness for the selected date.</p></li><li><p>Messier objects prefer valid SIMBAD dimensions and V magnitudes, then OpenNGC fallback values. Some dimensions exist in neither source. M102 is identified as NGC 5866.</p></li><li><p>Only entries whose primary band is <ph outputclass="code">V</ph> are included in the GCVS selection. GCVS groups visual, photovisual, and Johnson V measurements under this code.</p></li><li><p>Selection uses discrete samples. An object crossing a small field quickly between samples can be missed. To reduce the step, lower <ph outputclass="code">--sample-minutes</ph>.</p></li><li><p>Object selection applies no atmospheric refraction, obstacles, twilight, light pollution, or real instrument limits. Weather summaries are informative and do not change selection.</p></li><li><p>The Moon summary applies only the fixed standard refraction described above. It does not model local atmospheric conditions.</p></li><li><p>Stars are treated as fixed ICRS positions from J2000 coordinates. The prototype does not apply proper motion, the slow change in stellar position.</p></li><li><p>Bundled GCVS data come from the version published by VizieR. VSX is a more current live database, but network integration is outside this first version's scope.</p></li></ul></section><section id="s-tests-and-quality" outputclass="heading-level-2"><title>Tests and quality</title><p>To reproduce development/release versions, use the <xref href="../../../requirements/README.en.md" format="markdown" scope="local">four hashed lock files</xref> in an environment without system packages.
+A lock file records exact tool versions and integrity hashes.
+See <xref href="../../LIVRAISON_REPRODUCTIBLE.en.md" format="markdown" scope="local">ECC-D</xref> for tested versions, reconstruction, and the release inventory.</p><p>Settings are checked before updates, weather requests, and exports.
+NaN/infinity, unrepresentable steps, and exceeded budgets produce a command error.
+Limits are 2,000 instants for fixed objects/small bodies and 20,000 for satellites. <ph outputclass="code">--limit</ph> does not reduce them.
+Ground-site elevation must be between −1,000 and 10,000 m.
+See the <xref href="PARAMETRES.dita#topic-en-parametres" format="dita">ECC-C parameter guide</xref> and illustrated tutorial.</p><ol outputclass="start-1"><li><p>Install development dependencies:</p><pre xml:space="preserve" outputclass="codeblock language-bash">python -m pip install -e .[dev]
+</pre></li><li><p>Run the tests:</p><pre xml:space="preserve" outputclass="codeblock language-bash">pytest
+</pre></li><li><p>Run the code checker:</p><pre xml:space="preserve" outputclass="codeblock language-bash">ruff check .
+</pre></li></ol><p>Expected result: passing checks or explicit failures to investigate.
+These instructions are not evidence of a new test run during documentation migration.</p></section><section id="s-data-and-licences" outputclass="heading-level-2"><title>Data and licences</title><p>Code is distributed under GNU GPL version 3 or later.
+GCVS data remain attributed to their authors and the VizieR service.
+The OpenNGC-derived Messier catalogue remains under <ph outputclass="code">CC BY-SA 4.0</ph>.
+These data are not relicensed under the software's GPL.
+The SIMBAD cache remains attributed to CDS and is not placed under GPL.
+See <xref href="../../../src/gnu_astrolist/data/CATALOG_SOURCE.md" format="markdown" scope="local"><ph outputclass="code">CATALOG_SOURCE.md</ph></xref>, <xref href="../../../src/gnu_astrolist/data/MESSIER_SOURCE.md" format="markdown" scope="local"><ph outputclass="code">MESSIER_SOURCE.md</ph></xref>, and <xref href="../../../src/gnu_astrolist/data/SIMBAD_SOURCE.md" format="markdown" scope="local"><ph outputclass="code">SIMBAD_SOURCE.md</ph></xref>.
+Online forecasts remain attributed to Open-Meteo and 7Timer!.
+Their documentation linked above describes sources and terms of use.
+Original legal texts and data notices remain unchanged.</p></section><section id="s-contribute" outputclass="heading-level-2"><title>Contribute</title><p>Contributions are welcome.
+See the <xref href="../../../CONTRIBUTING.en.md" format="markdown" scope="local">contribution guide</xref>, <xref href="../../../ROADMAP.en.md" format="markdown" scope="local">roadmap</xref>, and <xref href="../../../CODE_OF_CONDUCT.en.md" format="markdown" scope="local">code of conduct</xref>.</p><p>Approved post-audit improvements are labelled <ph outputclass="strong">ECC-A to ECC-I</ph> in the roadmap and use ECC methods.
+They were completed in the branch described in this history. Review and merges remain separate operations.
+See the <xref href="../../DEVELOPPEMENT_ECC.en.md" format="markdown" scope="local">ECC method</xref>.</p><p>The development framework is described in <xref href="../../../AGENTS.en.md" format="markdown" scope="local">AGENTS.md</xref>, <xref href="INSTALL.dita#topic-en-install" format="dita">installation</xref>, and the <xref href="../../README.en.md" format="markdown" scope="local">documentation index</xref>.
+Also see <xref href="../../../GOVERNANCE.en.md" format="markdown" scope="local">governance</xref>, <xref href="../../../DCO.md" format="markdown" scope="local">DCO</xref>, <xref href="../../../PRIVACY.en.md" format="markdown" scope="local">privacy</xref>, <xref href="../../../SECURITY.en.md" format="markdown" scope="local">security</xref>, and <xref href="../../../LICENSE-NOTICE.en.md" format="markdown" scope="local">licence notice</xref>.</p><p>The <xref href="TUTORIEL.dita#topic-en-tutoriel" format="dita">illustrated tutorial</xref> describes the Caldwell path and local checks.
+The owner authorised publication of the plan and ECC-D to ECC-I work on their branch.
+Code work stayed in local copies.
+Merges nº 10 → nº 11 → nº 12 were subsequently explicitly authorised, with green checks before each merge.
+No GitHub setting changed.</p><p><xref href="../../QUALITE.en.md" format="markdown" scope="local">ECC-E checks</xref> measure line and branch coverage, progressively check types, and scan for secrets and vulnerable dependencies.
+Coverage shows which code the tests execute; it does not prove scientific correctness.</p><p>ECC-G separates the <xref href="../../APPLICATION.en.md" format="markdown" scope="local">application service and reports</xref>.
+It restores IERS settings on exit and preserves existing commands.
+IERS provides Earth-orientation information used in calculations.</p><p>ECC-H adds <xref href="../../SCIENCE_SATELLITE_REFERENCES.en.md" format="markdown" scope="local">frozen satellite references</xref> and <xref href="../../PERFORMANCES.en.md" format="markdown" scope="local">reproducible time/memory measurements</xref>.</p><p>ECC-I specifies <xref href="../../../PRIVACY.en.md" format="markdown" scope="local">privacy</xref>, attribution, <xref href="../../RELEASE.en.md" format="markdown" scope="local">release procedure</xref>, and <xref href="../../GOUVERNANCE_VERIFIEE.en.md" format="markdown" scope="local">observed governance</xref>.</p><p>ECC-F coordinates updates through a lock, which prevents competing operations from running together.
+<xref href="CACHE.dita#topic-en-cache" format="dita">Cache retention</xref> can be simulated with <ph outputclass="code">gnu-astrolist-cache --cache-dir local/catalog-cache --keep 2</ph>.
+<ph outputclass="code">--apply</ph> explicitly performs removal. Seestar archives are protected.</p><p>Historical ECC-D to ECC-I validation: 716 passing local tests, 90.34% coverage, and five green GitHub checks on <ph outputclass="code">a3804fe</ph>.
+See <xref href="https://github.com/steveprudhomme/gnuastrolist/pull/12" scope="external" format="html">PR nº 12</xref>.
+Python 3.11 minimum, four audited lock files, and no real Seestar archive used.</p><p>The integration path into <ph outputclass="code">main</ph> followed PR nº 9 (ECC-A), nº 10 (ECC-B), nº 11 (ECC-C), then nº 12 (ECC-D to ECC-I).
+Checks were verified on each new base and on <ph outputclass="code">main</ph> after integration.
+See the <xref href="../../../ROADMAP.en.md" format="markdown" scope="local">roadmap</xref>.
+These are historical records, not new executions or current remote checks during this documentary work.</p></section><section id="s-release-versioning" outputclass="heading-level-2"><title>Release versioning</title><p>The project uses SemVer, a three-part version numbering system:</p><ul><li><p>Fixed bug → patch release.</p></li><li><p>Compatible improvement or new feature → minor release.</p></li><li><p>Compatibility break → major release.</p></li></ul><p><xref href="../../../changes/README.en.md" format="markdown" scope="local">Change fragments</xref> retain categories and feed release notes.
+The highest level applies once per release.</p><pre xml:space="preserve" outputclass="codeblock language-powershell">python -B scripts/versioning.py check
+python -B scripts/versioning.py preview
+</pre><p>Run these commands from the source tree.
+The documented preview proposes 0.12.0 for pending changes without changing the current version, 0.11.0.
+Synchronised preparation is explicit. Creating a tag or GitHub Release remains a separate action.
+See the <xref href="../../VERSIONNAGE.en.md" format="markdown" scope="local">versioning guide</xref>.</p></section></body></topic>

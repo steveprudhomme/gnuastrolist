@@ -1,5 +1,14 @@
 # ADR 0007 — Service d’application et rapport partagé (ECC-G)
 
+[English version](0007-service-application-rapport.en.md)
+
+Une ADR consigne une décision d’architecture. CLI désigne l’interface en ligne de commande.
+IERS fournit les données d’orientation terrestre. Un monkeypatch remplace temporairement un objet pendant un test.
+L’injection consiste à fournir les fonctions utilisées par un composant.
+Un DTO est un objet de transfert de données. Une API est une interface de programmation.
+Une copie profonde duplique aussi les objets imbriqués.
+Un verrou réentrant permet au même fil d’exécution d’entrer plusieurs fois dans la zone protégée.
+
 - Statut : accepté dans le périmètre local du plan `a814a49`, sous revue du pilote.
 - Date : 2026-11-17.
 - Lots : ECC-G.1 à ECC-G.5.
@@ -41,8 +50,8 @@ de ressources reste indépendant et conserve son mécanisme de restauration.
 ## Conséquences et alternatives
 
 L’application possède une frontière testable sans CLI ni calcul astronomique
-réel. L’injection comporte plusieurs fonctions, mais rend visibles les points
-de collaboration; elle évite une résolution implicite dans les globals.
+réel. L’injection comporte plusieurs fonctions, mais rend visibles les points de collaboration.
+Elle évite une résolution implicite dans les variables globales.
 Un module utilitaire simplement appelé depuis l’ancien `_run` aurait laissé
 l’essentiel de l’orchestration couplé au parseur et aux exports.
 

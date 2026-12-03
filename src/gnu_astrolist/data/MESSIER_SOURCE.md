@@ -1,5 +1,10 @@
 # Provenance du catalogue Messier embarqué
 
+[English version](MESSIER_SOURCE.en.md)
+
+Une magnitude décrit la luminosité. La bande V désigne la plage de mesure utilisée ici.
+Une empreinte SHA-256 permet de vérifier le contenu d'un fichier.
+
 - Catalogue source : OpenNGC
 - Auteur et mainteneur : Mattia Verga et contributeurs
 - Dépôt : <https://github.com/mattiaverga/OpenNGC>
@@ -15,18 +20,18 @@
 
 ## Transformation
 
-Le script `scripts/build_messier_catalog.py` sélectionne les entrées portant un
-numéro Messier, convertit les coordonnées sexagésimales ICRS/J2000 en degrés et
-conserve le numéro Messier, la désignation OpenNGC, le type, la constellation,
-les dimensions angulaires disponibles, le nom usuel éventuel et la magnitude
-apparente en bande V. Le fichier résultant contient les numéros M1 à M110,
+Le script `scripts/build_messier_catalog.py` sélectionne les entrées portant un numéro Messier.
+Il convertit les coordonnées sexagésimales ICRS/J2000 en degrés. Ces coordonnées utilisent des heures ou degrés, des minutes et des secondes.
+ICRS/J2000 identifie le repère de ces positions.
+Le script conserve le numéro Messier, la désignation OpenNGC, le type, la constellation et les dimensions angulaires disponibles.
+Il conserve aussi le nom usuel éventuel et la magnitude apparente en bande V. Le fichier résultant contient les numéros M1 à M110,
 ordonnés numériquement.
 
 Depuis la version 0.5.0, les dimensions et magnitudes V sont enrichies avec un
-cache SIMBAD. Une valeur SIMBAD valide est prioritaire; OpenNGC demeure la
+cache SIMBAD, une réponse conservée localement. Une valeur SIMBAD valide est prioritaire; OpenNGC demeure la
 source principale des autres champs et le repli hors ligne pour les valeurs
 absentes. La provenance est enregistrée séparément pour chaque taille et chaque
-magnitude. Consultez `SIMBAD_SOURCE.md` pour la requête, le cache et les règles
+magnitude. Consultez la [notice SIMBAD](SIMBAD_SOURCE.md) pour la requête, le cache et les règles
 de sélection.
 
 Les codes de type (`G`, `GCl`, `OCl`, `PN`, `Neb`, etc.) sont ceux d'OpenNGC.

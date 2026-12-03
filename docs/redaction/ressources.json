@@ -1,0 +1,136 @@
+{
+  "archive": "kit_ressources_gratuites_redaction_francais.zip",
+  "archive_sha256": "17eb4703b6ae77490525760412d0f3bf84deea3b532551814e64f2e4b926eee6",
+  "examined_on": "2026-12-03",
+  "kit_edition": "2026-11-17",
+  "contains_full_publications": false,
+  "download_script_executed": false,
+  "entries": [
+    {
+      "dossier": "01_WCAG",
+      "fichier": "WCAG_2_2_FR.html",
+      "titre": "WCAG 2.2 - traduction française",
+      "url": "https://www.w3.org/Translations/WCAG22-fr-20260922/",
+      "format": "html",
+      "local_publication_available": false,
+      "full_text_reviewed": false
+    },
+    {
+      "dossier": "01_WCAG",
+      "fichier": "WCAG_3_1_5_Explications_EN.html",
+      "titre": "Critère 3.1.5 - explications",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html",
+      "format": "html",
+      "local_publication_available": false,
+      "full_text_reviewed": false
+    },
+    {
+      "dossier": "02_Canada",
+      "fichier": "CAN_ASC_3_1_2025.docx",
+      "titre": "Norme langage clair canadienne - Word",
+      "url": "https://accessibilite.canada.ca/sites/default/files/2025-10/norme-langageclair-3_1-2025-nnc.docx",
+      "format": "docx",
+      "local_publication_available": false,
+      "full_text_reviewed": false
+    },
+    {
+      "dossier": "02_Canada",
+      "fichier": "CAN_ASC_3_1_2025.html",
+      "titre": "Norme langage clair canadienne - HTML",
+      "url": "https://accessibilite.canada.ca/normes-et-guides-techniques/base-de-donnees-des-normes-et-des-guides-techniques/can-asc-312025-langage-clair?mode=full-html",
+      "format": "html",
+      "local_publication_available": false,
+      "full_text_reviewed": false
+    },
+    {
+      "dossier": "03_Quebec/Primaire",
+      "fichier": "Programme_primaire.pdf",
+      "titre": "Programme primaire",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/primaire/programmes/PFEQ-francais-langue-enseignement-primaire.pdf",
+      "format": "pdf",
+      "local_publication_available": false,
+      "full_text_reviewed": false
+    },
+    {
+      "dossier": "03_Quebec/Primaire",
+      "fichier": "Progression_primaire.pdf",
+      "titre": "Progression primaire",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/primaire/progressions-apprentissages/PFEQ-progression-apprentissages-francais-langue-enseignement-primaire.pdf",
+      "format": "pdf",
+      "local_publication_available": false,
+      "full_text_reviewed": false
+    },
+    {
+      "dossier": "03_Quebec/Primaire",
+      "fichier": "Evaluation_primaire.pdf",
+      "titre": "Cadre évaluation primaire",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/cadres-evaluation/primaire/francais/PFEQ-cadre-evaluation-francais-langue-enseignement-primaire.pdf",
+      "format": "pdf",
+      "local_publication_available": false,
+      "full_text_reviewed": false
+    },
+    {
+      "dossier": "03_Quebec/Primaire",
+      "fichier": "Programme_primaire_2027_2028.pdf",
+      "titre": "Programme actualisé 2027-2028 primaire",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/primaire/programmes/PFEQ-Programme-francais-langue-enseignement-primaire.pdf",
+      "format": "pdf",
+      "local_publication_available": false,
+      "full_text_reviewed": false
+    },
+    {
+      "dossier": "03_Quebec/Secondaire",
+      "fichier": "Programme_secondaire_cycle1.pdf",
+      "titre": "Programme secondaire premier cycle",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/secondaire/programmes/PFEQ-francais-langue-enseignement-premier-cycle-secondaire.pdf",
+      "format": "pdf",
+      "local_publication_available": false,
+      "full_text_reviewed": false
+    },
+    {
+      "dossier": "03_Quebec/Secondaire",
+      "fichier": "Programme_secondaire_cycle2.pdf",
+      "titre": "Programme secondaire deuxième cycle",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/secondaire/programmes/PFEQ-francais-langue-enseignement-deuxieme-cycle-secondaire.pdf",
+      "format": "pdf",
+      "local_publication_available": false,
+      "full_text_reviewed": false
+    },
+    {
+      "dossier": "03_Quebec/Secondaire",
+      "fichier": "Progression_secondaire.pdf",
+      "titre": "Progression secondaire",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/secondaire/progressions-apprentissages/PFEQ-progression-apprentissages-francais-langue-enseignement-secondaire.pdf",
+      "format": "pdf",
+      "local_publication_available": false,
+      "full_text_reviewed": false
+    },
+    {
+      "dossier": "03_Quebec/Secondaire",
+      "fichier": "Evaluation_secondaire.pdf",
+      "titre": "Cadre évaluation secondaire",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/cadres-evaluation/secondaire/francais/PFEQ-cadre-evaluation-francais-langue-enseigement-secondaire.pdf",
+      "format": "pdf",
+      "local_publication_available": false,
+      "full_text_reviewed": false
+    },
+    {
+      "dossier": "03_Quebec/Secondaire",
+      "fichier": "Programme_secondaire_2027_2028.pdf",
+      "titre": "Programme actualisé 2027-2028 secondaire",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/secondaire/programmes/PFEQ-Programme-francais-langue-enseignement-secondaire.pdf",
+      "format": "pdf",
+      "local_publication_available": false,
+      "full_text_reviewed": false
+    },
+    {
+      "dossier": "04_Francais_technique",
+      "fichier": "simple_french_GitHub.zip",
+      "titre": "Projet ouvert Simple French (non officiel)",
+      "url": "https://github.com/quantumsheep/simple-french/archive/refs/heads/main.zip",
+      "format": "zip",
+      "local_publication_available": false,
+      "full_text_reviewed": false
+    }
+  ]
+}

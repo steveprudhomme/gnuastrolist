@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "retrieved_date": "2026-12-03",
+  "timezone": "America/Toronto",
+  "installation": "Portable extraction only; no system PATH change or service installation",
+  "tools": [
+    {
+      "name": "DITA Open Toolkit",
+      "version": "4.4.2",
+      "license": "Apache-2.0",
+      "download_url": "https://github.com/dita-ot/dita-ot/releases/download/4.4.2/dita-ot-4.4.2.zip",
+      "metadata_url": "https://api.github.com/repos/dita-ot/dita-ot/releases/tags/4.4.2",
+      "release_url": "https://github.com/dita-ot/dita-ot/releases/tag/4.4.2",
+      "archive": "dita-ot-4.4.2.zip",
+      "size_bytes": 54023991,
+      "sha256": "9b2b2a1d883cf25eb690eb7fa2386d37c04ce4fd55f606dd853660c45d18c3a3",
+      "official_checksum": "sha256:9b2b2a1d883cf25eb690eb7fa2386d37c04ce4fd55f606dd853660c45d18c3a3",
+      "checksum_source": "Official GitHub release asset digest",
+      "checksum_verified": true,
+      "executable": "dita-ot-4.4.2/bin/dita.bat",
+      "preserved_license_notices": [
+        "dita-ot-4.4.2/LICENSE",
+        "dita-ot-4.4.2/NOTICES.txt"
+      ],
+      "smoke_test": {
+        "exit_code": 0,
+        "java_home_scope": "Current process only",
+        "command": "dita.bat --version",
+        "output": "DITA-OT version 4.4.2"
+      },
+      "generation_status": {
+        "en": "The --version test passes. The Windows .bat launcher reaches the cmd length limit during generation; direct Java launch is handled separately.",
+        "fr": "Le test --version réussit. Le lanceur Windows .bat atteint la limite de longueur cmd pendant la génération; le lancement Java direct est géré séparément."
+      }
+    },
+    {
+      "name": "Eclipse Temurin OpenJDK JRE",
+      "version": "21.0.13.1+2-LTS",
+      "platform": "windows-x64",
+      "implementation": "hotspot",
+      "java_feature_version": 21,
+      "license": "GPL-2.0-only WITH Classpath-exception-2.0",
+      "additional_license_notices": "OpenJDK assembly exception and third-party terms retained in legal/",
+      "download_url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip",
+      "metadata_url": "https://api.adoptium.net/v3/assets/latest/21/hotspot?architecture=x64&image_type=jre&os=windows&vendor=eclipse",
+      "release_url": "https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.13.1%2B2",
+      "archive": "OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip",
+      "size_bytes": 49108427,
+      "sha256": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1",
+      "official_checksum": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1",
+      "checksum_url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip.sha256.txt",
+      "checksum_file": "temurin.sha256.txt",
+      "checksum_verified": true,
+      "java_home": "jdk-21.0.13.1+2-jre",
+      "executable": "jdk-21.0.13.1+2-jre/bin/java.exe",
+      "preserved_license_notices": [
+        "jdk-21.0.13.1+2-jre/NOTICE",
+        "jdk-21.0.13.1+2-jre/legal"
+      ],
+      "smoke_test": {
+        "exit_code": 0,
+        "command": "java.exe -version",
+        "output": "OpenJDK Runtime Environment Temurin-21.0.13.1+2"
+      }
+    },
+    {
+      "name": "GNU Texinfo",
+      "version": "7.1",
+      "distribution_package_version": "7.1-3build2",
+      "platform": "Ubuntu via WSL",
+      "extraction_directory": "texinfo/root",
+      "wrapper": "scripts/run_texi2any_wsl.py",
+      "wrapper_sha256": "c1436c5c495759bbd1b6de5b25e96f6c3282ddf245444feba0e8f06561787352",
+      "upstream_url": "https://www.gnu.org/software/texinfo/",
+      "license": "GPL-3.0-or-later",
+      "additional_license_notices": "Debian packaging and documentation have separate terms; see the preserved copyright notices.",
+      "preserved_license_notices": [
+        "texinfo/root/usr/share/doc/texinfo/copyright"
+      ],
+      "packages": [
+        {
+          "archive": "texinfo/packages/libtext-unidecode-perl_1.30-3_all.deb",
+          "size_bytes": 104954,
+          "sha256": "6595aa8edd7f2de116acd4043652697346fa8e157e9fdf14ada152a0ce04f0b2",
+          "download_url": "https://archive.ubuntu.com/ubuntu/pool/universe/libt/libtext-unidecode-perl/libtext-unidecode-perl_1.30-3_all.deb",
+          "official_checksum": "6595aa8edd7f2de116acd4043652697346fa8e157e9fdf14ada152a0ce04f0b2",
+          "checksum_verified": true,
+          "verification_status": "verified_against_Ubuntu_apt_metadata"
+        },
+        {
+          "archive": "texinfo/packages/texinfo_7.1-3build2_all.deb",
+          "size_bytes": 1272972,
+          "sha256": "d45be908b080a764422bf8dc337381b7ba697e4dae0fd59a862f97588a9ef71a",
+          "download_url": "https://archive.ubuntu.com/ubuntu/pool/universe/t/texinfo/texinfo_7.1-3build2_all.deb",
+          "official_checksum": "d45be908b080a764422bf8dc337381b7ba697e4dae0fd59a862f97588a9ef71a",
+          "checksum_verified": true,
+          "verification_status": "verified_against_Ubuntu_apt_metadata"
+        },
+        {
+          "archive": "texinfo/packages/texinfo-lib_7.1-3build2_amd64.deb",
+          "size_bytes": 132830,
+          "sha256": "f583b109e8450309deec697639c6dc019eda24f1c38fdabdaa96b843a232cbbb",
+          "download_url": "https://archive.ubuntu.com/ubuntu/pool/universe/t/texinfo/texinfo-lib_7.1-3build2_amd64.deb",
+          "official_checksum": "f583b109e8450309deec697639c6dc019eda24f1c38fdabdaa96b843a232cbbb",
+          "checksum_verified": true,
+          "verification_status": "verified_against_Ubuntu_apt_metadata"
+        }
+      ],
+      "metadata_status": "verified_against_Ubuntu_noble_apt_metadata",
+      "smoke_test": {
+        "exit_code": 0,
+        "output": "texi2any (GNU texinfo) 7.1",
+        "mode": "portable Perl implementation; TEXINFO_XS=omit; no TeX engine invoked"
+      },
+      "notes": {
+        "fr": "Paquets extraits localement; aucun paquet installé dans le système. Génération Info vérifiée sans LaTeX.",
+        "en": "Packages extracted locally; no system package installed. Info generation checked without LaTeX."
+      }
+    }
+  ],
+  "artifact_base": "local/publication-tools",
+  "path_policy": {
+    "en": "Paths are relative to artifact_base; no personal paths are published.",
+    "fr": "Chemins relatifs au dossier artifact_base; aucun chemin personnel publié."
+  }
+}

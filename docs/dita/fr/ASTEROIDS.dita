@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA 1.3 Base Topic//EN" "basetopic.dtd">
+<topic id="topic-fr-asteroids" xml:lang="fr-CA"><title>Préparer une observation d'astéroïdes</title><prolog><metadata><othermeta name="source" content="docs/ASTEROIDS.md" /><othermeta name="source-sha256" content="b12acb6aa44ef42e3833513f609c7e18fdfcb162f1a641f7ba0c0c75058870c8" /></metadata></prolog><body><p><xref href="../en/ASTEROIDS.dita#topic-en-asteroids" format="dita">English version</xref></p><p><ph outputclass="code">--objects asteroids</ph> utilise les 1 000 premiers astéroïdes numérotés de la copie JPL embarquée.
+Les orbites et leurs noms sont locaux. Aucun téléchargement n'est nécessaire pendant le calcul.
+Ce catalogue peut être combiné avec
+<ph outputclass="code">messier</ph>, <ph outputclass="code">caldwell</ph>, <ph outputclass="code">ngc</ph>, <ph outputclass="code">bayer</ph>, <ph outputclass="code">flamsteed</ph> et <ph outputclass="code">variable_stars</ph>.</p><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\python -m gnu_astrolist --date 2026-11-17 --time-range 21:00-22:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 0 --az-max 360 --min-altitude 10 --objects asteroids messier --max-magnitude 10 --offline --limit 20 --output-txt local/asteroides.txt --output-pdf local/asteroides.pdf
+</pre><ol outputclass="start-1"><li><p>Créer <ph outputclass="code">local</ph> dans le projet avant l'export.</p></li><li><p>Exécuter la commande ci-dessus.</p></li></ol><p>Résultat attendu : les sorties restent sur l'ordinateur.
+<ph outputclass="code">--seestar-path "E:\MyWorks"</ph> est facultatif et consulte uniquement les noms et
+métadonnées des archives en lecture seule. La présence d'une archive n'indique
+pas qu'un astéroïde est encore au même endroit dans le ciel.</p><section id="s-ce-qui-est-calculé" outputclass="heading-level-2"><title>Ce qui est calculé</title><p>Un échantillon est une position calculée à un instant donné.
+Pour chaque échantillon horaire, le moteur résout l'équation de Kepler avec le paramètre gravitationnel solaire Astropy.
+Il propage les éléments osculateurs à deux corps en TDB, une échelle de temps dynamique.
+Ces éléments décrivent l'orbite à un instant donné.
+Il convertit l'écliptique J2000 en équatorial J2000.
+Il utilise ensuite les positions Terre/Soleil du modèle intégré Astropy.
+Il applique le temps de lumière itératif.
+Il transforme enfin les coordonnées vers le site d'observation.
+Les hauteurs sont topocentriques : elles sont calculées depuis le site d'observation.
+Elles ne comprennent pas la réfraction atmosphérique, la déviation de la lumière par l'air.
+La rotation utilise une obliquité J2000 constante de 23,439291111°.</p><p>La magnitude exprime la luminosité apparente : un nombre plus petit indique un objet plus brillant.
+La magnitude visuelle est estimée par la forme exponentielle H-G de Bowell
+(1989), avec distances héliocentrique/observateur et angle de phase :</p><pre xml:space="preserve" outputclass="codeblock language-text">V ≈ H + 5 log10(r Δ) − 2,5 log10((1−G) Φ1 + G Φ2)
+Φ1 = exp(−3,33 tan(α/2)^0,63)
+Φ2 = exp(−1,87 tan(α/2)^1,22)
+</pre><p>Ce modèle ne prévoit ni rotation de l'objet, ni extinction atmosphérique,
+ni variations physiques particulières. La valeur G=0,15 est supposée si elle
+manque, et cette hypothèse apparaît avec <ph outputclass="code">--details</ph>. Sans H, aucune magnitude
+n'est inventée : l'objet reste admissible sans limite V, mais est exclu si une
+limite est demandée. <ph outputclass="code">--all-magnitudes</ph> désactive le filtre.</p><p>Le symbole <ph outputclass="strong">≈</ph> distingue cette estimation des magnitudes publiées des autres
+catalogues. Le tri retient la magnitude la plus brillante parmi les échantillons
+dans le champ. L'<ph outputclass="strong">Instant V estimée (local)</ph> indique cet échantillon. Avec une
+limite V, il faut être dans le champ et assez brillant au même instant.
+Cela ne garantit pas un passage entre deux échantillons; réduire
+<ph outputclass="code">--sample-minutes</ph> pour un objet rapide. Les coordonnées RA/Dec, ascension droite et déclinaison, sont topocentriques GCRS à cet instant.
+Ce ne sont pas des coordonnées ICRS fixes.
+GCRS et ICRS désignent deux systèmes de référence astronomiques.</p></section><section id="s-limites-temporelles-et-précision" outputclass="heading-level-2"><title>Limites temporelles et précision</title><p>L'époque orbitale est la date de référence des éléments de l'orbite.
+Les dates doivent rester à <ph outputclass="strong">±365 jours de chaque époque orbitale</ph>, et entre
+1900 et 2100 pour le modèle planétaire intégré. Pour cette copie, l'époque est
+le <ph outputclass="strong">9 juin 2026 à 00:00 TDB</ph>, soit une plage admise du 9 juin 2025 au 9 juin 2027
+en TDB. Les dates CLI sont converties depuis l'heure locale : attention aux bords.
+Si une orbite est périmée, le calcul échoue explicitement avant les exports.</p><p>Cette borne est une précaution de fonctionnement, <ph outputclass="strong">pas une garantie de précision</ph>.
+Le modèle ignore les perturbations planétaires, les incertitudes orbitales et
+les effets non gravitationnels. Un passage proche d'une planète peut rendre
+l'approximation mauvaise, même près de l'époque. Vérifier la position dans
+JPL Horizons pour le pointage précis, les objets géocroiseurs et les approches
+rapprochées. Le logiciel ne calcule aucun risque d'impact.</p><p>Les franchissements de hauteur des astéroïdes sont interpolés uniquement dans
+la plage demandée. Une case vide ne signifie pas « toujours au-dessus ».
+Les dates de visibilité saisonnière, séparation solaire maximale et opposition
+restent vides : les formules des objets fixes ne leur sont pas appliquées.</p></section><section id="s-actualiser-ou-étendre-avec-un-fichier-local" outputclass="heading-level-2"><title>Actualiser ou étendre avec un fichier local</title><p>Préparer une réponse JSON de SBDB Query 1.0 avec les champs décrits dans la
+<xref href="../../../src/gnu_astrolist/data/ASTEROID_SOURCE.md" format="markdown" scope="local">notice source</xref>, puis ajouter :</p><pre xml:space="preserve" outputclass="codeblock language-text">--objects asteroids --asteroids-file local/orbites-sbdb.json
+</pre><p>Ce fichier <ph outputclass="strong">remplace</ph> la sélection embarquée; il n'est jamais modifié.
+Il peut contenir davantage de numéros ou des éléments plus récents. Toutes les
+orbites doivent être valides pour la plage demandée; une erreur ou un doublon
+fait refuser le fichier entier. Les comètes, objets non numérotés, orbites ouvertes
+et autres formats ne sont pas pris en charge. Le rapport indique l'effectif et
+les époques du fichier réellement utilisé. La date de récupération reste inconnue
+si le fichier ne contient pas <ph outputclass="code">astrolist_retrieved_on</ph>.</p></section><section id="s-comparaison-indépendante-reproductible" outputclass="heading-level-2"><title>Comparaison indépendante reproductible</title><p>Les tests réutilisent six échantillons publics JPL Horizons : Ceres (1), Vesta (4)
+et Eros (433), aux JD UTC 2461362.583333333 et 2461362.625, soit le 18 novembre
+2026 à 02:00 et 03:00 UTC. Site géodésique : longitude −73,68°, latitude 45,57°,
+altitude 0 km; centre <ph outputclass="code">coord@399</ph>; élévation sans réfraction <ph outputclass="code">APPARENT=AIRLESS</ph>.
+Le fichier <xref href="../../../tests/data/asteroid_horizons.json" format="json" scope="local">de référence</xref> conserve paramètres,
+valeurs extraites, date et empreintes des réponses brutes. <ph outputclass="code">COMMAND='1;'</ph>, <ph outputclass="code">'4;'</ph>
+ou <ph outputclass="code">'433;'</ph> distingue bien les astéroïdes des planètes. <ph outputclass="code">CSV_FORMAT=YES</ph> et
+<ph outputclass="code">CAL_FORMAT=JD</ph>; quantités <ph outputclass="code">4,9,20</ph>; API Horizons 1.3. Données publiques JPL.</p><p>Sous Astropy 7.2, le plus grand écart angulaire des six positions est inférieur
+à <ph outputclass="strong">13,2 secondes d'arc</ph>; l'écart de magnitude est inférieur à <ph outputclass="strong">0,001</ph>.
+Les seuils de régression sont 20″ et 0,01 magnitude pour absorber les différences
+de tables terrestres et de versions Astropy. Ces quelques cas ne valident pas
+toutes les orbites ni toute la plage de dates. Aucun appel réseau dans ces tests.</p><p>Références : <xref href="https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html" scope="external" format="html">SBDB Query</xref>,
+<xref href="https://ssd-api.jpl.nasa.gov/doc/horizons.html" scope="external" format="html">Horizons</xref>,
+<xref href="https://ssd.jpl.nasa.gov/faq.html" scope="external" format="html">avertissements SSD sur la propagation</xref>,
+<xref href="https://sbpy.readthedocs.io/en/latest/api/sbpy.photometry.HG.html" scope="external" format="html">modèle H-G et référence Bowell dans sbpy</xref>,
+<xref href="https://docs.astropy.org/en/stable/api/astropy.coordinates.get_body_barycentric.html" scope="external" format="html">positions des corps Astropy</xref>.</p></section></body></topic>

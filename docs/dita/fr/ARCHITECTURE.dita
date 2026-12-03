@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA 1.3 Base Topic//EN" "basetopic.dtd">
+<topic id="topic-fr-architecture" xml:lang="fr-CA"><title>Architecture</title><prolog><metadata><othermeta name="source" content="docs/ARCHITECTURE.md" /><othermeta name="source-sha256" content="7fb35a2746e757cbb1a708369ee00c40651c2c6eb3d24caa679fe6e189e3d62e" /></metadata></prolog><body><p><xref href="../en/ARCHITECTURE.dita#topic-en-architecture" format="dita">English version</xref></p><p>Architecture décrit la répartition des responsabilités du programme.
+CLI désigne l’interface en ligne de commande. La magnitude mesure la luminosité; V désigne la bande photométrique visuelle.
+IERS fournit les données d’orientation terrestre. UTC est la référence temporelle commune utilisée en interne.
+Une grille temporelle est une suite d’instants de calcul. Une empreinte est un identifiant calculé du contenu d’un fichier.
+Un cache conserve des copies réutilisables. Une génération rassemble un ensemble cohérent de ces copies.
+La publication atomique rend le fichier terminé visible en un seul remplacement.
+La propagation calcule une position à un autre instant. H-G désigne ici le modèle de luminosité des astéroïdes.
+Le seeing décrit les effets atmosphériques sur la netteté des images.
+Alt/Az désigne la hauteur au-dessus de l’horizon et l’azimut, la direction horizontale.
+SGP4 calcule le mouvement orbital. TEME et ITRS sont des repères de coordonnées; ITRS tourne avec la Terre.
+GP désigne les éléments orbitaux de perturbations générales; SATCAT fournit les métadonnées du catalogue.
+Une ADR consigne le contexte, le choix et les conséquences d’une décision d’architecture.</p><p>Le paquet suit une structure <ph outputclass="code">src/</ph> et expose <ph outputclass="code">gnu-astrolist</ph> ainsi que
+<ph outputclass="code">python -m gnu_astrolist</ph>. <ph outputclass="code">cli.py</ph> valide les arguments et protège les destinations. <ph outputclass="code">application.py</ph>
+orchestre les composants via un service testable :</p><pre xml:space="preserve" outputclass="codeblock language-text">arguments → application + time_utils + models → catalog → visibilité → ReportData
+                                                                    ↓
+                                                           output / pdf_output
+                                    moon et weather → résumés du rapport
+</pre><p>Ce schéma textuel synthétique décrit les responsabilités, pas une capture ni un résultat astronomique.
+Les arguments traversent l’application, les outils temporels et les modèles. Les catalogues et la visibilité alimentent <ph outputclass="code">ReportData</ph>.
+Les résumés lunaires et météo rejoignent ce rapport, utilisé par les rendus texte et PDF.</p><p><ph outputclass="code">models.py</ph> définit les objets indépendamment des fournisseurs. <ph outputclass="code">catalog.py</ph>
+charge les CSV compressés via les ressources Python, puis filtre en magnitude.
+<ph outputclass="code">visibility.py</ph> calcule les positions avec Astropy et enrichit les objets
+retenus. <ph outputclass="code">moon.py</ph> traite les conventions lunaires. <ph outputclass="code">weather.py</ph> isole les
+appels météo et leurs pannes. Les rendus texte et PDF utilisent les mêmes valeurs.</p><p>Depuis ECC-B, <ph outputclass="code">weather.py</ph> valide le transport et normalise les mesures sous
+forme de lignes indexées par instant UTC. Les agrégations par période gardent
+les variables indépendantes; la rosée exige un trio complet au même instant.
+Les erreurs attendues deviennent <ph outputclass="code">WeatherDataError</ph>, les données partielles
+produisent des avertissements et les erreurs de programmation restent visibles.
+<ph outputclass="code">WeatherSummary.available</ph> reconnaît toute grandeur affichable, pas seulement
+nuages/seeing. Les rendus partagent ces états sans nouveau format de rapport.
+Voir les <xref href="METEO.dita#topic-fr-meteo" format="dita">contrôles, unités et périodes de repli</xref>.</p><p><ph outputclass="code">validation.py</ph> fournit les domaines numériques, la validation du site et des
+fenêtres, ainsi que le comptage entier des grilles temporelles UTC. La CLI appelle
+le précontrôle avant la configuration IERS et l'actualisation; les moteurs
+réutilisent ces fonctions avant Astropy. Les âges CLI/JSON sont normalisés par
+<ph outputclass="code">updates.validate_max_ages()</ph> avant toute actualisation. Les lecteurs gardent la
+validation scientifique des données, distincte de ce précontrôle ECC-C.
+Voir <xref href="PARAMETRES.dita#topic-fr-parametres" format="dita">PARAMETRES.md</xref>.</p><p>Les générateurs de catalogues dans <ph outputclass="code">scripts/</ph> ne sont pas appelés au démarrage.
+<ph outputclass="code">build_ngc_catalog.py</ph> exige un fichier source local et contrôle son empreinte;
+<ph outputclass="code">load_ngc_catalog()</ph> réutilise le modèle du ciel profond et le chargeur commun.
+<ph outputclass="code">selection.py</ph> normalise les catalogues demandés, regroupe les désignations
+identiques et définit les filtres par catalogue. Les rendus utilisent
+<ph outputclass="code">CatalogSelection</ph> pour décrire une sélection multiple et les alias des fiches.
+<ph outputclass="code">seestar.py</ph> inventorie en mémoire les noms et métadonnées des acquisitions,
+protège l'espace source contre les exports et annote les résultats affichés.
+Les statuts sont partagés par les rendus TXT/PDF. Sans option Seestar, cet
+inventaire n'est pas lancé et les sorties gardent leur format précédent.</p><p><ph outputclass="code">report_files.py</ph> centralise les contrôles ECC-A des entrées et destinations,
+avant les effets de la CLI puis avant chaque publication. Il protège également
+le paquet installé et le cache de la commande. <ph outputclass="code">staged_report()</ph> prépare un
+fichier voisin et publie chaque rapport atomiquement, avec remplacement explicite
+uniquement (<ph outputclass="code">--overwrite</ph> dans la CLI). TXT et PDF restent indépendants; le rendu
+PDF réutilise ce composant. Voir les <xref href="EXPORTS.dita#topic-fr-exports" format="dita">règles et limites des exports</xref>.</p><p><ph outputclass="code">NamedStar</ph> représente les fiches HYG, indépendamment des maxima GCVS et des
+objets du ciel profond. <ph outputclass="code">stellar_names.py</ph> normalise les désignations explicites.
+La sélection multiple réunit Bayer/Flamsteed par clé HYG de la révision embarquée;
+les identités GCVS/NGC ne sont pas inférées. Le moteur astronomique stellaire reste commun.</p><p><ph outputclass="code">asteroids.py</ph> sépare les orbites mobiles des objets fixes. Il lit une réponse
+SBDB locale, propage les positions par échantillon et estime les magnitudes H-G.
+Le filtre V est appliqué simultanément au champ; la fiche <ph outputclass="code">AsteroidTarget</ph> est
+créée après ce calcul, avec l'instant de référence. Les rendus partagent le
+symbole d'estimation et cet instant. Le moteur fixe refuse ces fiches pour éviter
+tout calcul saisonnier erroné. Voir la <xref href="../../architecture/decisions/0003-asteroides.md" format="markdown" scope="local">décision 0003</xref>
+et les <xref href="ASTEROIDS.dita#topic-fr-asteroids" format="dita">limites scientifiques</xref>.
+Les tests ne doivent pas dépendre de leurs services distants. Une nouvelle
+méthode ou source doit avoir une notice, des exemples vérifiables et des tests.</p><p><ph outputclass="code">moving.py</ph> partage la géométrie Terre/Soleil/site, le temps de lumière et la
+sélection simultanée champ/magnitude des astéroïdes et comètes. <ph outputclass="code">comets.py</ph>
+lit les colonnes MPC, propage les trois coniques par variables universelles
+et garde la photométrie totale distincte de V. Les observations CBAT locales
+restent un enrichissement daté du résultat; elles ne servent pas au filtre.</p><p><ph outputclass="code">updates.py</ph> décrit les sources évolutives et construit des générations de cache
+validées avant activation atomique. <ph outputclass="code">data_builders/</ph> contient les générateurs
+installables; les anciens scripts restent des points d'entrée compatibles.
+<ph outputclass="code">catalog_resources.py</ph> active temporairement les copies de la commande et
+vide les caches mémoire à l'entrée et à la sortie. Les ressources distribuées
+ne sont pas écrasées. La CLI valide ses paramètres et protège les destinations
+Seestar avant tout appel d'actualisation. Le mode hors ligne est fixé avant
+les conversions temporelles, la météo ou les téléchargements de catalogues.</p><p>Voir la <xref href="../../architecture/decisions/0004-cometes-actualisations.md" format="markdown" scope="local">décision 0004</xref>.</p><p><ph outputclass="code">satellites.py</ph> utilise SGP4 et le repère TEME pour les objets artificiels,
+avec soustraction du site en ITRS avant Alt/Az. Son pas en secondes est distinct
+des catalogues lents. <ph outputclass="code">satcat.py</ph> joint les métadonnées par NORAD et COSPAR,
+puis les extraits administratifs UNOOSA par COSPAR explicite. <ph outputclass="code">SatelliteTarget</ph>
+reste sans magnitude; géométrie solaire et immatriculation ne sont pas de la photométrie.</p><p><ph outputclass="code">satellite_updates.py</ph> maintient une génération GP/SATCAT commune et l'état des
+requêtes du fournisseur. Les règles CelesTrak (délais minimaux, compression,
+arrêt sur statut non 200) s'appliquent avant publication dans le cache protégé.
+La <xref href="../../architecture/decisions/0005-satellites-registres.md" format="markdown" scope="local">décision 0005</xref> décrit les limites.</p><p>ECC-G : voir <xref href="../../APPLICATION.md" format="markdown" scope="local">APPLICATION.md</xref> et l’<xref href="../../architecture/decisions/0007-service-application-rapport.md" format="markdown" scope="local">ADR 0007</xref>.</p><p>ALTMAX ajoute seulement une limite au champ partagé : la CLI et le service
+valident les mêmes bornes dans <ph outputclass="code">FieldOfView</ph>. Les moteurs continuent à appeler
+<ph outputclass="code">contains()</ph>; les rendus lisent les bornes effectives, avec une note publique
+commune sur l'inclusion partielle. Aucun nouveau calcul d'orbite ou pilote matériel.</p><section id="s-publication-du-manuel-dans-quatre-formats" outputclass="heading-level-2"><title>Publication du manuel dans quatre formats</title><p>Chaque carte <ph outputclass="code">docs/publication/manual-{lang}.ditamap</ph> assemble 18 rubriques : 15 générales, deux commandes et une notice.
+Les guides Markdown alimentent les rubriques générales générées; les commandes et notices sont éditées directement en DITA.
+<ph outputclass="code">scripts/publish_manual.py</ph> publie PDF, HTML5, <ph outputclass="code">man</ph> et GNU Info depuis cet assemblage commun, sans LaTeX.
+DITA-OT 4.4.2 utilise PDF2 avec Apache FOP 2.11 pour le PDF et HTML5 pour le Web.
+Le rendu interne produit les pages <ph outputclass="code">man</ph>; la conversion Texinfo et GNU Texinfo 7.1 produisent Info.
+La sortie exige un nouveau dossier sous <ph outputclass="code">local/</ph>; les outils utilisent des instantanés pour préserver les entrées.
+Une publication incomplète renvoie un code non nul, sans installation automatique ni accès USB.
+L'ancien nom <ph outputclass="code">build_manual_tex.py</ph> reste un relais, soumis à vérification du PDF.
+Les rapports astronomiques ReportLab restent distincts et le numéro courant reste <ph outputclass="code">0.11.0</ph>.
+Voir la <xref href="../../architecture/decisions/0009-publication-dita.md" format="markdown" scope="local">décision 0009</xref> et le <xref href="../../PUBLICATION.md" format="markdown" scope="local">guide de publication</xref>.
+La <xref href="../../redaction/README.md" format="markdown" scope="local">charte bilingue</xref> reste obligatoire; les preuves finales sont consignées séparément.</p></section></body></topic>

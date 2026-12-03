@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="370" viewBox="0 0 1100 370" role="img" aria-labelledby="title desc">
+<title id="title">Lire un guide dans les deux langues Read a guide in both languages</title>
+<desc id="desc">Schéma explicatif bilingue. Choisir une tâche, lire les mêmes étapes en français et en anglais, puis vérifier le résultat. Bilingual explanatory diagram. Choose one task, read matching French and English steps, then check the result.</desc>
+<rect width="1100" height="370" rx="18" fill="#f8fafc"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#18344a">
+<text x="26" y="38" font-size="24" font-weight="bold">Un guide clair dans chaque langue  A clear guide in each language</text>
+<rect x="26" y="70" width="320" height="170" rx="12" fill="#dce8f0"/>
+<rect x="390" y="70" width="320" height="170" rx="12" fill="#d7eade"/>
+<rect x="754" y="70" width="320" height="170" rx="12" fill="#f4e4bf"/>
+<text x="46" y="107" font-size="21" font-weight="bold">1. Choisir une tâche</text>
+<text x="46" y="139" font-size="19">Choose one task</text>
+<text x="46" y="184" font-size="18">Apprendre ou agir</text>
+<text x="46" y="214" font-size="18">Learn or complete a task</text>
+<text x="357" y="160" font-size="30">→</text>
+<text x="410" y="107" font-size="21" font-weight="bold">2. Lire les étapes</text>
+<text x="410" y="139" font-size="19">Read the steps</text>
+<text x="410" y="184" font-size="18">Français et anglais cohérents</text>
+<text x="410" y="214" font-size="18">Matching French and English</text>
+<text x="721" y="160" font-size="30">→</text>
+<text x="774" y="107" font-size="21" font-weight="bold">3. Vérifier le résultat</text>
+<text x="774" y="139" font-size="19">Check the result</text>
+<text x="774" y="184" font-size="18">Même exemple et mêmes unités</text>
+<text x="774" y="214" font-size="18">Same example and units</text>
+<text x="26" y="283" font-size="18">Tutoriel · Guide pratique · Référence · Explication · Dépannage par symptôme</text>
+<text x="26" y="313" font-size="18">Tutorial · How to guide · Reference · Explanation · Troubleshooting by symptom</text>
+<text x="26" y="348" font-size="16">Schéma explicatif  Explanatory diagram — aucune capture fabriquée  no fabricated screenshot</text>
+</g></svg>

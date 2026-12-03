@@ -1,0 +1,3 @@
+type = "improvement"
+summary = "Publier les manuels PDF complets français et anglais dans le dépôt et ajouter leurs liens directs dans les README."
+breaking = false

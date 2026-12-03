@@ -1,0 +1,86 @@
+.\" SPDX-FileCopyrightText: 2026 Steve Prud'Homme
+.\" SPDX-License-Identifier: GPL-3.0-or-later
+.\" Generated from DITA; edit the .dita source, not this file.
+.TH GNU-ASTROLIST-CACHE 1 "2026-12-03" "GNU Astrolist" "GNU Astrolist"
+.SH "NOM"
+gnu\-astrolist\-cache \- examiner ou réduire un cache local de catalogues
+.SH "SYNOPSIS"
+
+        gnu\-astrolist\-cache
+\-\-cache\-dir DIRECTORY [\-\-keep COUNT] [\-\-apply] [\-\-seestar\-path DIRECTORY]
+.SH "DESCRIPTION"
+Cette commande gère uniquement un cache GNU Astrolist reconnu. Un cache conserve des copies locales des catalogues. Une génération réunit un catalogue, ses métadonnées et ses sources sauvegardées. Une famille regroupe les générations d'un catalogue; satellites et débris partagent leur famille.
+.PP
+Par défaut, la commande simule la rétention, c'est\-à\-dire le choix des copies à conserver. Elle ne télécharge rien et ne supprime rien. Seule l'option \-\-apply autorise les suppressions. Elle ne crée pas un cache vide et ne purge pas un dossier quelconque.
+.PP
+La vérification contrôle notamment les fichiers permis, les métadonnées, les empreintes et le contenu des catalogues. Une empreinte identifie le contenu d'un fichier. La commande refuse un contenu inconnu plutôt que de deviner s'il peut être supprimé.
+.SH "OPTIONS"
+.TP
+.B "\-h, \-\-help"
+Afficher l'aide et quitter, sans lire ni modifier le cache.
+.TP
+.B "\-\-cache\-dir DIRECTORY"
+Racine obligatoire d'un cache existant et contrôlé. Aucun dossier par défaut. Les chemins relatifs partent du dossier courant. La racine du système, le dossier personnel et les contenus inconnus sont refusés. Les liens symboliques, jonctions, fichiers spéciaux et fichiers avec liens physiques sont refusés.
+.TP
+.B "\-\-keep COUNT"
+Nombre de générations valides à conserver par famille; défaut : 1. Entier supérieur ou égal à 1. Les générations sont classées par date de récupération validée, pas par simple date du dossier. Satellites et débris partagent la même famille. Si aucune génération valide n'existe dans une famille présente, toute suppression est refusée.
+.TP
+.B "\-\-apply"
+Appliquer le plan de suppression au cache indiqué. Sans cette option, seule une simulation est affichée. L'application peut supprimer les générations valides excédentaires et les générations invalides reconnues. Cette suppression ne possède pas d'annulation automatique. Relire d'abord la simulation avec les mêmes paramètres et conserver une sauvegarde locale si nécessaire.
+.TP
+.B "\-\-seestar\-path DIRECTORY"
+Déclarer une racine Seestar existante à protéger en lecture seule. Aucune racine par défaut. Le cache ne doit jamais se trouver dans ces archives ni sur le support Seestar. Cette option protège des chemins; elle n'inventorie pas les acquisitions et ne rend pas le disque matériellement non inscriptible.
+.SH "EXEMPLES"
+Prérequis : un cache GNU Astrolist existant sous local/catalog\-cache, sur l'ordinateur et hors archives. Ces exemples ne créent pas de cache et ne contactent aucun fournisseur.
+.PP
+1. Examiner le plan en conservant deux générations valides par famille.
+.PP
+.nf
+gnu\-astrolist\-cache \-\-cache\-dir local/catalog\-cache \-\-keep 2
+.fi
+.PP
+Résultat attendu : DRY RUN (no changes), puis KEEP et éventuellement WOULD REMOVE. Aucun fichier n'est supprimé.
+.PP
+2. Seulement après revue et autorisation, appliquer la suppression proposée.
+.PP
+.nf
+gnu\-astrolist\-cache \-\-cache\-dir local/catalog\-cache \-\-keep 2 \-\-apply
+.fi
+.PP
+Résultat attendu : APPLIED, puis KEEP et éventuellement REMOVED. Cette seconde commande supprime réellement des fichiers; ne pas l'exécuter pour simplement lire ce manuel.
+.SH "FICHIERS"
+Les générations reconnues résident sous la racine explicite \-\-cache\-dir. Elles contiennent le catalogue, metadata.json et les sources déclarées source\- suivies de leur empreinte. Certaines familles admettent des fichiers associés précis. Les fichiers de verrou et d'état fournisseur reconnus sont conservés.
+.PP
+La simulation ne crée pas de verrou et n'écrit pas de rapport. Avec \-\-apply, la commande verrouille le cache avant l'application. Elle vérifie de nouveau les identités des chemins avant chaque lot. Les fichiers retirés ne sont pas déplacés vers une corbeille.
+.SH "CODE DE SORTIE"
+0 : simulation ou application terminée, même si aucune suppression n'est nécessaire; aide affichée.
+.PP
+2 : paramètres invalides ou rétention refusée pour erreur de fichier, validation, chemin ou attente du verrou. Les exceptions imprévues peuvent produire une trace Python et un code non nul.
+.SH "DIAGNOSTICS"
+DRY RUN (no changes) indique une simulation sans modification. KEEP désigne une génération conservée. WOULD REMOVE désigne une suppression proposée.
+.PP
+APPLIED indique que l'application du plan s'est terminée. REMOVED désigne une génération retirée. Leurs libellés restent en anglais dans l'interface actuelle.
+.PP
+Cache retention refused indique un refus. Un fichier inconnu ou une famille sans copie valide peut le provoquer. Vérifier le dossier choisi; ne pas contourner les contrôles en renommant un fichier inconnu.
+.PP
+Si une erreur ou une interruption survient pendant l'application, certaines suppressions peuvent déjà être réalisées. Inspecter le cache avant une nouvelle tentative. Aucun retour arrière global n'est garanti.
+.SH "LIMITES"
+La commande est strictement hors réseau; elle ne possède ni option \-\-offline ni option \-\-overwrite. Elle ne vérifie pas les futurs services distants. Une génération valide au sens logiciel ne prouve pas la précision astronomique des données.
+.PP
+La simulation peut devenir périmée si un autre processus change le cache. Avec \-\-apply, la commande recalcule et vérifie le plan sous verrou. Un plan affiché auparavant ne constitue pas un engagement sur une application ultérieure.
+.PP
+Ne jamais utiliser cette commande sur un disque ou des archives Seestar. Aucun cache, fichier temporaire, rapport, suppression ou changement d'attribut n'y est autorisé. La protection dépend des chemins déclarés et ne change pas les permissions du disque. Une redirection du shell peut écrire hors du contrôle de l'application.
+.PP
+La rétention ne change pas les licences et ne reconstitue pas une source manquante. Conserver les avis de droits et les références avant toute redistribution. Les limites orbitales et les magnitudes inconnues restent applicables dans gnu\-astrolist.
+.PP
+Le manuel textuel suit la charte bilingue sans certification WCAG, ISO ou STE. Les essais avec un débutant et les contrôles d'accessibilité du rendu restent distincts des tests logiciels.
+.SH "VOIR AUSSI"
+gnu\-astrolist(1), man(1), man(7).
+.PP
+Dans le dépôt : docs/man/README.md, docs/CATALOG_UPDATES.md, docs/SEESTAR.md, PRIVACY.md et LICENSE\-NOTICE.md.
+.PP
+Dépôt : https://github.com/steveprudhomme/gnuastrolist
+.SH "AUTEURS"
+Steve Prud'homme et les personnes contributrices de GNU Astrolist.
+.SH "LICENCE"
+Logiciel original : GPL\-3.0\-or\-later. Lire le texte original LICENSE. Les données conservent leurs conditions propres, décrites dans LICENSE\-NOTICE.md et les notices de sources. Ce manuel ne remplace pas les textes juridiques.

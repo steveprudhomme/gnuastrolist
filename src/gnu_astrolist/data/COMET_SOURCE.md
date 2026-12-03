@@ -1,5 +1,10 @@
 # Comètes MPC et informations CBAT/ICQ
 
+[English version](COMET_SOURCE.en.md)
+
+Une orbite décrit le trajet d'un objet. Son époque est la date de référence de ses éléments.
+Une magnitude décrit la luminosité. Une empreinte SHA-256 permet de vérifier le contenu d'un fichier.
+
 Source orbitale : **IAU Minor Planet Center**, fichier public
 [CometEls.txt](https://minorplanetcenter.net/iau/MPCORB/CometEls.txt), récupéré le
 **2026-11-17**. SHA-256 brut :
@@ -22,16 +27,26 @@ catégorie astéroïdale. Il ne prétend pas contenir toutes les comètes connue
 Les fragments et les objets perdus ou interstellaires gardent leurs désignations.
 La présence d'une orbite ne garantit pas une activité ou une survie actuelle.
 
+Prérequis : disposer du fichier source historique et de son empreinte.
+
+1. Depuis la racine du projet, exécuter la commande suivante.
+
 ```powershell
 python scripts/build_comet_catalog.py --source local/comet-source/CometEls.txt --output src/gnu_astrolist/data/comets.txt.gz
 ```
+
+Résultat attendu : le générateur crée `comets.txt.gz` depuis les sources locales.
 
 Pour une nouvelle source vérifiée, fournir son SHA-256 réel via
 `--expected-sha256`. Le fichier et l'empreinte d'origine sont nécessaires pour
 reproduire cette copie historique; le fichier MPC en ligne évolue.
 
 Le [format officiel MPC](https://docs.minorplanetcenter.net/mpc-ops-docs/orbits/comet-orbit-format/)
-est « Ephemerides and Orbital Elements », pas le format ECS. Colonnes en base 1 :
+est « Ephemerides and Orbital Elements », pas le format ECS.
+Les numéros de colonnes commencent à 1.
+TT et TDB sont deux échelles de temps astronomiques distinctes.
+AU signifie unité astronomique, une distance fondée sur la distance Terre–Soleil.
+Le périhélie est le point de l'orbite le plus proche du Soleil.
 
 | Champs | Colonnes et unités |
 | --- | --- |
@@ -42,13 +57,12 @@ est « Ephemerides and Orbital Elements », pas le format ECS. Colonnes en base 
 | H, k | 92–95 magnitude absolue totale; 97–100 pente cométaire |
 | Désignation/nom, référence | 103–158; 160 et suivantes |
 
-Le temps de périhélie TT est converti en TDB pour la propagation. L'époque
+Le temps de périhélie TT est converti en TDB pour la propagation, le calcul des positions suivantes. L'époque
 orbitale reste contrôlée en TT. Les valeurs absentes ne deviennent jamais zéro.
 Une ligne incorrecte ou un doublon de désignation fait refuser le fichier.
 
-Au 17 novembre 2026, pour la plage locale de l'exemple Laval, **952 orbites**
-sont exploitables; cinq fragments n'ont pas d'époque et 1I a une époque trop
-ancienne. Les six exclusions sont annoncées dans le rapport. Le choix des
+Au 17 novembre 2026, pour la plage locale de l'exemple Laval, **952 orbites** sont exploitables.
+Cinq fragments n'ont pas d'époque et 1I a une époque trop ancienne. Les six exclusions sont annoncées dans le rapport. Le choix des
 orbites est recalculé pour chaque plage, sans utiliser la date du téléchargement
 comme substitut à l'époque.
 

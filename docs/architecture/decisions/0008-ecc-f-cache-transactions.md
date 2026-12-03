@@ -1,14 +1,23 @@
 # 0008 — ECC-F : sérialiser les transactions et séparer la rétention
 
+[English version](0008-ecc-f-cache-transactions.en.md)
+
+Un cache conserve des copies réutilisables. Une génération rassemble un ensemble cohérent de fichiers du cache.
+La rétention détermine quelles anciennes copies restent disponibles.
+La publication atomique rend la génération terminée visible en un seul remplacement.
+La réentrance permet au même fil d’exécution d’entrer plusieurs fois dans la zone protégée.
+Un descripteur est une référence vers un fichier ouvert. `fork` crée un processus enfant sur les systèmes compatibles.
+Un décorateur enveloppe une fonction avec un comportement commun. CLI désigne l’interface en ligne de commande.
+
 - Date : 2026-11-17
 - Statut : retenu pour l'implémentation locale ECC-F
 - Plan : `a814a49`, ECC-F.1 à ECC-F.5
 
 ## Contexte
 
-Le renommage atomique protège la publication d'une génération. Il ne protège
-pas la décision prise avant le téléchargement : deux processus peuvent lire le
-même état fournisseur et envoyer la même requête. Satellites et débris partagent
+Le renommage atomique protège la publication d’une génération.
+Il ne protège pas la décision prise avant le téléchargement.
+Deux processus peuvent lire le même état fournisseur et envoyer la même requête. Satellites et débris partagent
 leur état CelesTrak; un verrou distinct par alias laisserait subsister ce risque.
 Les générations historiques s'accumulent sans rétention automatique.
 
@@ -47,9 +56,8 @@ Conserver l'état fournisseur et le fichier de verrou.
 
 Le verrou global privilégie la simplicité et la sécurité fournisseur au débit.
 Une actualisation longue peut faire échouer un autre écrivain après 120 secondes
-d'attente. Les caches distincts restent indépendants. Le verrou est coopératif,
-prévu pour un dossier privé sur système de fichiers local; il ne constitue pas
-une défense contre un acteur disposant des mêmes droits de modification.
+d'attente. Les caches distincts restent indépendants. Le verrou est coopératif, prévu pour un dossier privé sur système de fichiers local.
+Il ne constitue pas une défense contre un acteur disposant des mêmes droits de modification.
 
 La suppression n'est pas une transaction globale : une panne peut laisser une
 génération partiellement retirée. La liste blanche et le refus des temporaires
