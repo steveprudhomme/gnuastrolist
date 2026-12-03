@@ -31,6 +31,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
+  "markdown-it-py==4.3.0",
   "build>=1.2,<2",
   "pytest>=8.0,<10",
   "pypdf>=5.0,<7",

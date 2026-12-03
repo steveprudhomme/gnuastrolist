@@ -1,7 +1,22 @@
 # Architecture
 
+[English version](ARCHITECTURE.en.md)
+
+Architecture décrit la répartition des responsabilités du programme.
+CLI désigne l’interface en ligne de commande. La magnitude mesure la luminosité; V désigne la bande photométrique visuelle.
+IERS fournit les données d’orientation terrestre. UTC est la référence temporelle commune utilisée en interne.
+Une grille temporelle est une suite d’instants de calcul. Une empreinte est un identifiant calculé du contenu d’un fichier.
+Un cache conserve des copies réutilisables. Une génération rassemble un ensemble cohérent de ces copies.
+La publication atomique rend le fichier terminé visible en un seul remplacement.
+La propagation calcule une position à un autre instant. H-G désigne ici le modèle de luminosité des astéroïdes.
+Le seeing décrit les effets atmosphériques sur la netteté des images.
+Alt/Az désigne la hauteur au-dessus de l’horizon et l’azimut, la direction horizontale.
+SGP4 calcule le mouvement orbital. TEME et ITRS sont des repères de coordonnées; ITRS tourne avec la Terre.
+GP désigne les éléments orbitaux de perturbations générales; SATCAT fournit les métadonnées du catalogue.
+Une ADR consigne le contexte, le choix et les conséquences d’une décision d’architecture.
+
 Le paquet suit une structure `src/` et expose `gnu-astrolist` ainsi que
-`python -m gnu_astrolist`. `cli.py` valide les arguments et protège les destinations; `application.py`
+`python -m gnu_astrolist`. `cli.py` valide les arguments et protège les destinations. `application.py`
 orchestre les composants via un service testable :
 
 ```text
@@ -10,6 +25,10 @@ arguments → application + time_utils + models → catalog → visibilité → 
                                                            output / pdf_output
                                     moon et weather → résumés du rapport
 ```
+
+Ce schéma textuel synthétique décrit les responsabilités, pas une capture ni un résultat astronomique.
+Les arguments traversent l’application, les outils temporels et les modèles. Les catalogues et la visibilité alimentent `ReportData`.
+Les résumés lunaires et météo rejoignent ce rapport, utilisé par les rendus texte et PDF.
 
 `models.py` définit les objets indépendamment des fournisseurs. `catalog.py`
 charge les CSV compressés via les ressources Python, puis filtre en magnitude.

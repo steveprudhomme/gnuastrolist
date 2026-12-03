@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA 1.3 Base Topic//EN" "basetopic.dtd">
+<topic id="topic-en-exports" xml:lang="en"><title>TXT and PDF reports: protect files — ECC-A</title><prolog><metadata><othermeta name="source" content="docs/EXPORTS.en.md" /><othermeta name="source-sha256" content="eb657da81cfa207c59020b7f97543bc9c27e4dc860b0d7d56c0edbefa8b62642" /></metadata></prolog><body><p><xref href="../fr/EXPORTS.dita#topic-fr-exports" format="dita">Version française</xref></p><p>The program displays its report in the terminal, the window where you enter commands.
+<ph outputclass="code">--output-txt</ph> saves a UTF-8 text copy. <ph outputclass="code">--output-pdf</ph> creates a formatted PDF.
+The destination folder must already exist. The two files must have different paths.</p><section id="s-create-a-new-report" outputclass="heading-level-2"><title>Create a new report</title><p>Prerequisite: open the project folder on the computer, outside the Seestar storage.</p><ol outputclass="start-1"><li><p>If needed, create <ph outputclass="code">local</ph>:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">New-Item -ItemType Directory -Force local
+</pre></li><li><p>Run this example:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">gnu-astrolist --date 2026-08-15 --time-range 21:00-22:00 --lat 45 --lon 0 --az-min 0 --az-max 360 --min-altitude 20 --objects messier --max-magnitude -20 --offline --output-txt local/soiree.txt --output-pdf local/soiree.pdf
+</pre></li></ol><p>Expected result: this example deliberately produces an empty list because of <ph outputclass="code">--max-magnitude -20</ph>.
+The reports still contain their summaries when the list is empty.
+For a real observing list, remove or change this filter. Replace the example date.</p></section><section id="s-deliberately-replace-an-older-report" outputclass="heading-level-2"><title>Deliberately replace an older report</title><p>By default, an existing file is rejected before updates, weather requests, and calculations.
+To keep the older file, choose a different name.
+To allow replacement, add <ph outputclass="code">--overwrite</ph> to the command.
+This option applies to both requested outputs. Check both names before using it.
+It never allows the collisions or protected destinations listed below.</p><p>The program does not inspect file content to recognise an “older report”.
+With <ph outputclass="code">--overwrite</ph>, any ordinary output file allowed by these checks can be replaced.
+Do not select another personal document as an output.</p></section><section id="s-destinations-that-are-always-rejected" outputclass="heading-level-2"><title>Destinations that are always rejected</title><ul><li><p>The same file for TXT and PDF, even through two different paths.</p></li><li><p>An output matching a declared input: <ph outputclass="code">--catalog-config</ph>, <ph outputclass="code">--asteroids-file</ph>, <ph outputclass="code">--comets-file</ph>, <ph outputclass="code">--cbat-file</ph>, <ph outputclass="code">--satellite-elements-file</ph>, <ph outputclass="code">--satcat-file</ph>, or <ph outputclass="code">--unoosa-file</ph>.</p></li><li><p>Files in the software package and the command's cache folder, which stores downloaded copies.</p></li><li><p>Symbolic links, junctions, or other reparse points in an output path. These filesystem features can redirect a path.</p></li><li><p>Files with multiple hard links, which give several names to one file, and special files.</p></li><li><p>Protected Seestar archives when <ph outputclass="code">--seestar-path</ph> is supplied: the source root and, on a separate Windows volume, that whole volume.</p></li></ul><p>Collision checks use resolved paths and file identities.
+Rejections appear as command errors. No report is written for a collision detected before processing.
+Active resources and caches remain inputs, not export destinations.</p></section><section id="s-atomic-writing-of-each-report" outputclass="heading-level-2"><title>Atomic writing of each report</title><p>An <ph outputclass="strong">atomic</ph> publication makes one completed file available in a single filesystem operation.
+TXT and PDF are each prepared in a temporary file beside their destination.
+After writing finishes, the destination is checked again before publication.
+If writing or publication fails, the affected older file remains intact.
+The temporary file is removed when the system allows this.</p><p>Without <ph outputclass="code">--overwrite</ph>, publication also rejects a file that appeared after the initial check.
+Windows uses a rename operation without replacement.
+POSIX systems create a hard link, then remove the temporary name.
+If the filesystem cannot perform this operation, export fails. It does not fall back to destructive writing.</p><p><ph outputclass="strong">The two exports are not one shared transaction.</ph>
+TXT can succeed before PDF fails. The completed TXT then remains available.
+Atomicity does not promise recovery from hardware failure or abrupt process termination.
+A temporary file can remain after such termination.</p><p>These checks do not provide hardware protection against malicious path changes during operations.
+The real Seestar disk is never used for tests and must remain read-only.</p></section><section id="s-python-api" outputclass="heading-level-2"><title>Python API</title><p>An <ph outputclass="strong">API</ph> is the interface other Python code uses to call these functions.
+<ph outputclass="code">report_files.validate_report_paths()</ph> checks inputs, outputs, Seestar root, cache, and resources without writing.
+<ph outputclass="code">report_files.staged_report()</ph> provides the temporary file and publishes the report under the same policy.
+The PDF API accepts <ph outputclass="code">overwrite=False</ph>, <ph outputclass="code">input_paths=()</ph>, and <ph outputclass="code">protected_roots=()</ph>.
+Direct callers must supply their inputs and Seestar root through the inventory.
+The command-line interface supplies its complete context automatically.</p></section></body></topic>

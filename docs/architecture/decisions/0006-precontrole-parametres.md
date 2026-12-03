@@ -1,5 +1,13 @@
 # 0006 — Précontrôle numérique et grilles temporelles partagés
 
+[English version](0006-precontrole-parametres.en.md)
+
+CLI désigne l’interface en ligne de commande. Le budget limite le nombre d’instants de calcul.
+Une grille temporelle est une suite d’instants de calcul. UTC est la référence temporelle commune utilisée en interne.
+IERS fournit les données d’orientation terrestre. Une API est une interface de programmation.
+Une fonction pure renvoie un résultat qui dépend seulement de ses entrées.
+Un cycle d’import apparaît lorsque des modules dépendent l’un de l’autre pendant leur chargement.
+
 Statut : accepté pour le lot ECC-C, le 17 novembre 2026.
 
 ## Contexte
@@ -28,7 +36,7 @@ dans `validation.py` reste réservé au typage pour éviter un cycle à l'exécu
 ## Conséquences
 
 Les API et la CLI partagent les limites décrites dans [PARAMETRES.md](../../PARAMETRES.md).
-La borne exacte de 2 000 instants devient utilisable. Les réglages invalides
-sont refusés avant effets; une erreur ultérieure de contenu scientifique ne
-constitue pas une transaction annulant les opérations précédentes. Les tests
+La borne exacte de 2 000 instants devient utilisable.
+Les réglages invalides sont refusés avant effets.
+Une erreur ultérieure de contenu scientifique ne constitue pas une transaction annulant les opérations précédentes. Les tests
 restent déterministes, hors réseau, sur des archives synthétiques.

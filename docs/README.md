@@ -1,5 +1,23 @@
 # Documentation
 
+[English](README.en.md)
+
+## Choisir un parcours
+
+- Pour apprendre, suivre le [tutoriel illustré](TUTORIEL.md).
+- Pour réaliser une tâche, commencer par [l'installation](../INSTALL.md), puis choisir un guide ci-dessous.
+- Pour vérifier une option, consulter [les paramètres](PARAMETRES.md) et [les pages man](man/README.md).
+- Pour lire la référence complète, ouvrir [le guide utilisateur](GUIDE_UTILISATEUR.md).
+- Pour comprendre les calculs et l'organisation, lire [l'architecture](ARCHITECTURE.md).
+- Pour résoudre un problème, choisir [le symptôme observé](DEPANNAGE.md).
+
+Le [manuel DITA 1.3](dita/README.md) assemble les rubriques françaises et anglaises.
+Le [manuel PDF et ses sources LaTeX](latex/README.md) utilisent ces mêmes rubriques.
+La [charte de rédaction](redaction/README.md) s'applique à tous les textes du projet.
+Le [suivi de migration](redaction/MIGRATION.md) distingue les révisions des vérifications encore ouvertes.
+
+## Guides et références
+
 - [Environnements et livraison reproductibles — ECC-D](LIVRAISON_REPRODUCTIBLE.md).
 - [Installation](../INSTALL.md) et [guide utilisateur](../README.md).
 - [Tutoriel reproductible](TUTORIEL.md).

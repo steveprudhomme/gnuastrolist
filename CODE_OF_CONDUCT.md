@@ -1,16 +1,17 @@
 # Code de conduite
 
-Nous voulons une communauté accueillante, curieuse et rigoureuse. Les
-participants doivent traiter les autres avec respect, accueillir la critique
-constructive et reconnaître les sources scientifiques et logicielles.
+[English version](CODE_OF_CONDUCT.en.md)
 
-Le harcèlement, les attaques personnelles, la discrimination, l'intimidation et
-la publication d'informations privées ne sont pas acceptés. Les désaccords
-techniques doivent porter sur les idées, les données et les compromis.
+Nous voulons une communauté accueillante, curieuse et rigoureuse.
+Les participants doivent traiter les autres avec respect et accueillir la critique constructive.
+Ils doivent reconnaître les sources scientifiques et logicielles.
 
-Signalez un problème de conduite aux responsables du projet par un canal privé
-lorsqu'il en existe un; sinon, utilisez l'outil de signalement confidentiel de
-la plateforme qui héberge le projet. Les responsables peuvent corriger,
-masquer ou retirer un contenu et limiter la participation afin de protéger la
-communauté.
+Le harcèlement, les attaques personnelles, la discrimination et l'intimidation ne sont pas acceptés.
+La publication d'informations privées n'est pas acceptée.
+Les désaccords techniques doivent porter sur les idées, les données et les compromis.
+
+Si un canal privé existe, signalez un problème de conduite aux responsables par ce canal.
+Sinon, utilisez l'outil de signalement confidentiel de la plateforme qui héberge le projet.
+Les responsables peuvent corriger, masquer ou retirer un contenu.
+Ils peuvent limiter la participation afin de protéger la communauté.
 

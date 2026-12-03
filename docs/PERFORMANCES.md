@@ -1,17 +1,35 @@
 # ECC-H — Mesures reproductibles et budgets
 
+[English version](PERFORMANCES.en.md)
+
+Un benchmark mesure les performances selon un scénario défini. La CI exécute automatiquement les contrôles des modifications.
+La médiane est la valeur centrale des temps mesurés. L’instrumentation enregistre l’utilisation des ressources.
+RSS mesure la mémoire résidente du processus. IERS fournit les données d’orientation terrestre.
+Une empreinte est un identifiant calculé du contenu d’un fichier. Une fixture fournit des données de test fixes.
+Un venv est un environnement Python isolé; un worktree est une copie de travail locale distincte.
+La magnitude mesure la luminosité. Alt/Az désigne la hauteur au-dessus de l’horizon et la direction horizontale.
+Un TLE décrit les éléments orbitaux sur deux lignes. L’astrométrie concerne les mesures de position.
+Les liens symboliques, jonctions et liens physiques peuvent donner un autre chemin à un fichier ou dossier.
+Une socket permet une connexion réseau. Une FIFO POSIX est un fichier spécial de communication.
+La publication atomique rend le fichier terminé visible en un seul remplacement.
+
 Le benchmark compare quatre charges fixes hors réseau. Aucun seuil de temps
 n'est imposé à pytest ou à la CI. Les budgets ci-dessous servent à déclencher
 une analyse locale après une nouvelle mesure sur une machine comparable.
 
 ## Protocole
 
-Exécuter depuis la racine du projet avec l’environnement isolé ECC-D :
+Prérequis : utiliser l’environnement isolé ECC-D depuis la racine du projet.
+
+1. Définir le chemin des sources avec la première commande.
+2. Lancer la mesure avec la deuxième commande.
 
 ```powershell
 $env:PYTHONPATH=(Resolve-Path src).Path
 local/ecc-dev/Scripts/python.exe scripts/benchmark.py --repeat 3 --output local/benchmark-results.json
 ```
+
+Résultat attendu : le script publie les mesures dans `local/benchmark-results.json`, si les contrôles de destination réussissent.
 
 Le script crée un processus neuf pour chaque répétition. Les imports et la
 préparation des rapports/inventaires sont exclus du chronomètre. La destination
@@ -103,9 +121,13 @@ Ces budgets sont des objectifs de non-régression pour cette taille et ce poste,
 pas des plafonds contractuels ni des assertions de CI. Les maxima CLI autorisés
 ne sont pas tous mesurés ici et la croissance n'est pas extrapolée linéairement.
 
-Pour investiguer un dépassement : répéter trois fois au calme, vérifier les
-effectifs, comparer les versions et les avertissements, puis profiler la charge
-concernée. Ne pas augmenter automatiquement un budget pour faire passer un
+Pour examiner un dépassement :
+
+1. Répéter trois fois la mesure, avec peu d’autres activités.
+2. Vérifier les effectifs.
+3. Comparer les versions et les avertissements.
+4. Profiler la charge concernée pour localiser l’utilisation des ressources.
+ Ne pas augmenter automatiquement un budget pour faire passer un
 résultat. Le JSON ne contient ni chemin personnel, ni nom de machine, ni archive
 Seestar réelle. Les mesures Linux et d'un autre matériel restent à effectuer.
 
@@ -132,19 +154,16 @@ et une FIFO POSIX. Aucun nouveau masquage d'avertissement. Ruff, XML du SVG,
 différences sans erreurs d'espacement et deux reconstructions identiques de la
 fixture réussissent. Les tests ordinaires n'ont pas besoin de Skyfield dans
 ces environnements. Les environnements du pilote sont restés inchangés.
-Ni compilation de distribution ni nouveau contrôle de typage applicatif n'est
-nécessaire à ces fichiers de test et de mesure; aucune validation distante ou
-observationnelle n'est revendiquée. Les fichiers communs d'avancement restent
+Ni compilation de distribution ni nouveau contrôle de typage applicatif n’est nécessaire à ces fichiers de test et de mesure.
+Aucune validation distante ou observationnelle n’est revendiquée. Les fichiers communs d'avancement restent
 sous la responsabilité du pilote.
 
 ### Correctifs ciblés après revue
 
 Les preuves JSON et mesures ci-dessus restent celles du script initial
 (`script_sha256` conservé), avant les protections de sorties. Les mesures n'ont
-pas été réétiquetées comme une nouvelle campagne. Le correctif ajoute la
-politique IERS explicite pour Python 3.10, les validations préalables, le
-remplacement volontaire et la publication atomique partagés par les deux
-scripts au moyen d'un auxiliaire standard indépendant de GNU Astrolist/Astropy.
+pas été réétiquetées comme une nouvelle campagne. Le correctif ajoute la politique IERS explicite pour Python 3.10, les validations préalables, le remplacement volontaire et la publication atomique.
+Les deux scripts partagent ces protections au moyen d’un auxiliaire standard indépendant de GNU Astrolist/Astropy.
 La fixture scientifique a été recalculée avec le venv Skyfield local; seules
 les empreintes des scripts changent, les 38 positions restent identiques.
 Le contrôle ciblé porte sur les références et les sorties, avec dépendance
@@ -155,10 +174,8 @@ avertissements de précision sont visibles.
 
 Après correctif, les seuls tests ciblés `tests/test_scientific_references.py`
 réussissent dans les deux environnements fournis par le pilote : **56 réussis,
-3 ignorés, 1 avertissement ERFA** chacun. Les trois cas ignorés nécessitent la
-création de liens symboliques Windows; les liens physiques sont réellement
-testés et les jonctions sont également couvertes par métadonnées simulées.
-Les tests vérifient les refus avant calcul, les alias de source, la publication
-atomique interrompue, une création concurrente de destination, le remplacement
-explicite et l'horodatage dynamique. Le contexte IERS est vérifié après succès
+3 ignorés, 1 avertissement ERFA** chacun. Les trois cas ignorés nécessitent la création de liens symboliques Windows.
+Les liens physiques sont réellement testés; les jonctions sont également couvertes par métadonnées simulées.
+Les tests vérifient les refus avant calcul, les alias de source et la publication atomique interrompue.
+Ils vérifient aussi une création concurrente de destination, le remplacement explicite et l’horodatage dynamique. Le contexte IERS est vérifié après succès
 et erreur. Les suites complètes ne sont pas réexécutées pour ce correctif ciblé.

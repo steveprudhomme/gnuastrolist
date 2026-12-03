@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA 1.3 Base Topic//EN" "basetopic.dtd">
+<topic id="topic-en-install" xml:lang="en"><title>Installation and development</title><prolog><metadata><othermeta name="source" content="INSTALL.en.md" /><othermeta name="source-sha256" content="64fcd98cffdec41e57b03ed28421260c4e8fbd7de6f7a2ae947e4c0ec8d448a4" /></metadata></prolog><body><p><xref href="../fr/INSTALL.dita#topic-fr-install" format="dita">Version française</xref></p><p>Python 3.11 or later is required.
+From the repository root, create an isolated environment; catalogues are included in the package.</p><p>For reproducible development or releases, use the <xref href="../../../requirements/README.en.md" format="markdown" scope="local">lock files with hashes</xref>.
+Choose the file for your platform and Python version.
+The commands below freely install versions within compatible ranges, without locking every version.</p><p>An isolated environment separates project dependencies from other software.
+A lock file fixes versions; hashes help verify downloaded files.</p><ol outputclass="start-1"><li><p>Create the environment:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">py -m venv .venv
+</pre></li><li><p>Install the project and development tools:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\python -m pip install -e ".[dev]"
+</pre></li><li><p>Run the tests:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\python -m pytest
+</pre></li><li><p>Check the code with Ruff:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\python -m ruff check .
+</pre></li><li><p>Build the package:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\python -m build
+</pre></li></ol><p>Expected result: tests and Ruff pass; the build produces package archives.</p><p>On Linux/macOS, use <ph outputclass="code">python3 -m venv .venv</ph>.
+Then replace <ph outputclass="code">.venv\Scripts\python</ph> with <ph outputclass="code">.venv/bin/python</ph>.</p><p>Initial installation downloads dependencies.
+Astronomical calculations and catalogues then work with <ph outputclass="code">--offline</ph>.
+Without that option, requested coordinates are sent to weather providers; see <xref href="../../../PRIVACY.en.md" format="markdown" scope="local">privacy</xref>.</p><p>See the <xref href="TUTORIEL.dita#topic-en-tutoriel" format="dita">tutorial</xref> for a complete example.
+The <xref href="../../VALIDATION.en.md" format="markdown" scope="local">validation checks</xref> explain the scope of tests.</p></body></topic>

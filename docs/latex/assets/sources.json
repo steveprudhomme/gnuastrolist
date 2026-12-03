@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "renderer": "sharp",
+  "renderer_version": "0.35.5",
+  "width": 2200,
+  "density": 220,
+  "images": [
+    {
+      "source": "docs/images/asteroides.svg",
+      "source_sha256": "2c6572b68f1f52efe4ebcb0185ff3d8eb5b6918638f6de93e5ac25ef93b9b0d9",
+      "output": "docs/latex/assets/asteroides.png",
+      "output_sha256": "68ae26f5cefde6134d916956adfb76b6f8e5a389c4c8be5f04f0f26d51e3a696"
+    },
+    {
+      "source": "docs/images/bayer-flamsteed.svg",
+      "source_sha256": "acc13b8fbea7eb9b6627fd60ac093312649499280a4d87d3c02000dfa90f2b4d",
+      "output": "docs/latex/assets/bayer-flamsteed.png",
+      "output_sha256": "fb739181af1d906f75b26897ceb3070a7d0fe7c6d7ddbfc0df1743b4161e3943"
+    },
+    {
+      "source": "docs/images/cache-ecc-f.svg",
+      "source_sha256": "cab3d582e60c1d005ea874d06cdb058df320c774e327636fad8b0450bf497a9e",
+      "output": "docs/latex/assets/cache-ecc-f.png",
+      "output_sha256": "971334d1f5c002c7dc83d92a398b09d12b46785a41d896fe47cfde7e1a74ed15"
+    },
+    {
+      "source": "docs/images/caldwell-parcours.svg",
+      "source_sha256": "c85638d1039ba3d63311dce8b372bc44d7bcd1e5f7e803807794ac35fa2e0a07",
+      "output": "docs/latex/assets/caldwell-parcours.png",
+      "output_sha256": "df9829e1284385cd34aea83e91465ea1a5f19e2bee8cbc21ab3e2bef4abe5ce5"
+    },
+    {
+      "source": "docs/images/catalogues-mise-a-jour.svg",
+      "source_sha256": "c00fb289f92416956bd4e312d0b2df0c5ae9cfe38ee78e73683ffdceb9107214",
+      "output": "docs/latex/assets/catalogues-mise-a-jour.png",
+      "output_sha256": "ca4446ca15c89fdf030ac21748cf9561f3b21ccb04ab015cecb49f641c1623ad"
+    },
+    {
+      "source": "docs/images/cometes-sources.svg",
+      "source_sha256": "f074fcba5dc5aeaca1f4754f3e110a8b8808cdb94e2c4ad288285e4e82597f71",
+      "output": "docs/latex/assets/cometes-sources.png",
+      "output_sha256": "c63591b096580e19c553277e314880817409cba23eb31101a98714ef871d262f"
+    },
+    {
+      "source": "docs/images/documentation-bilingue.svg",
+      "source_sha256": "6e8c04b34b3dd58f9028f11bdf1ba50a5e05ba47bad85ad64df33a1d61648a2b",
+      "output": "docs/latex/assets/documentation-bilingue.png",
+      "output_sha256": "854c975c71e0bafb8bdb293721b3a6fcdd1b6af731e6dc56a8e5be41ff9ae330"
+    },
+    {
+      "source": "docs/images/ecc-g-application.svg",
+      "source_sha256": "2ccfe7d6dfd59c4df75816409cde16540c16b1278fad0b1eace258c97f603d84",
+      "output": "docs/latex/assets/ecc-g-application.png",
+      "output_sha256": "a143960c653eaeef37623519ed56ea0043d8ed754ef71dcf8203a45ed3eaafcf"
+    },
+    {
+      "source": "docs/images/ecc-h-reference.svg",
+      "source_sha256": "9eb22b5ae4302b6bc612927f29aeef5a8994723896f6556e39ab76157c58b282",
+      "output": "docs/latex/assets/ecc-h-reference.png",
+      "output_sha256": "70bab571d6a3ed49fca838f4a53944f72800c37c52d9aa009a009788cfc7757a"
+    },
+    {
+      "source": "docs/images/environnement-ecc-d.svg",
+      "source_sha256": "aff398be8243042ec5f404892850eafb9b809fde90a4d43995048152ccf9d48d",
+      "output": "docs/latex/assets/environnement-ecc-d.png",
+      "output_sha256": "f15862fd423df67969ad9bfbc527b42dd18595969f53cb32fb2c8f372c26d179"
+    },
+    {
+      "source": "docs/images/exports-proteges-ecc-a.svg",
+      "source_sha256": "c067458c44f48a87384cdb74387e543218a1c5ab79dbbc7c95e5da984d777a8f",
+      "output": "docs/latex/assets/exports-proteges-ecc-a.png",
+      "output_sha256": "a52f51f1afb6a00fbb2e17ae2f7487671f4d59beb2429edbffc11c0a1affaa01"
+    },
+    {
+      "source": "docs/images/meteo-fiable-ecc-b.svg",
+      "source_sha256": "7abf40e52e3cb17b5f91b5d0ba18c57cff47208cb0a9d1df946ee3667c1f1810",
+      "output": "docs/latex/assets/meteo-fiable-ecc-b.png",
+      "output_sha256": "3a387c2a47f6987b4627397586f2a838a67d53444df9c1a944a807c82c6891af"
+    },
+    {
+      "source": "docs/images/multiple-catalogues.svg",
+      "source_sha256": "c49e7beb9a5cfa4486ea7044bd52333b6b19e143f57ef58203a0ce63a3a8b2ba",
+      "output": "docs/latex/assets/multiple-catalogues.png",
+      "output_sha256": "d5d7392c67dfa6c3ae89e3031fba91638e3b8f9824b3307f6424478c5c6b4d14"
+    },
+    {
+      "source": "docs/images/ngc-selection.svg",
+      "source_sha256": "cd6b729cb188bd539b5c4c45df80fa4299b90be7dd1943b9efd909682dbe2ac2",
+      "output": "docs/latex/assets/ngc-selection.png",
+      "output_sha256": "6119d1f7d910f78fb8f9340343c7942843c723e740327a9cacaa5a81b3b52850"
+    },
+    {
+      "source": "docs/images/parametres-ecc-c.svg",
+      "source_sha256": "3216a5c7da422ce3ea55348fba718de8b0da54b8260fcb711db1e8fd2f603fa6",
+      "output": "docs/latex/assets/parametres-ecc-c.png",
+      "output_sha256": "631cc9f3078d99f2a26dbe21b9916ec97850be5a4c1ab31fcd03cb7ce7af1bae"
+    },
+    {
+      "source": "docs/images/parcours-ecc.svg",
+      "source_sha256": "db087dbe9331c5654a8288afa4e6042b7ef820116c4389daf92052cd1b3cf827",
+      "output": "docs/latex/assets/parcours-ecc.png",
+      "output_sha256": "52192e0f71daacd9509c882e02a5caad9f18e0436c415028688cfdd6704e8a25"
+    },
+    {
+      "source": "docs/images/plafond-hauteur.svg",
+      "source_sha256": "2d406fca7cc3566b43b197742ffedd192184119fdc5ef9420961a05fcf3a2064",
+      "output": "docs/latex/assets/plafond-hauteur.png",
+      "output_sha256": "44b69e1340b0c582fe132fa6b047ac280e1233472b282185bf7954e574a38249"
+    },
+    {
+      "source": "docs/images/pratiques-ecc-i.svg",
+      "source_sha256": "57b3ca9fd1b7942e29604db20d76c99bb4f44854196fdf4694dfba32bc86b9c7",
+      "output": "docs/latex/assets/pratiques-ecc-i.png",
+      "output_sha256": "ac3acf36ad145e89e6fdaab29114edc13fb62bba3eaabd12114d4853e5c876fc"
+    },
+    {
+      "source": "docs/images/premiers-pas.svg",
+      "source_sha256": "802bca111d5fac23807a2d084f9c08f788e2e89125674232a97ac61eed7ea0e2",
+      "output": "docs/latex/assets/premiers-pas.png",
+      "output_sha256": "0a32d32dcd72e1ddc80eaf2f26f1807139425346d4f767731e861105031dccec"
+    },
+    {
+      "source": "docs/images/qualite-ecc-e.svg",
+      "source_sha256": "5bf1bf46a1d274c62c154adf5b317fc9725375186e5ee1306a6c188ab8e43747",
+      "output": "docs/latex/assets/qualite-ecc-e.png",
+      "output_sha256": "20b7248a093e09abdf7ecfe9b5c4b2ec64892aad3c2cf47df01eef66fd77c8e3"
+    },
+    {
+      "source": "docs/images/satellite-position.svg",
+      "source_sha256": "a3f4a3c5f1e8c68859c7257e87481141aec4efaa2026ea9af8b57bb1fdc7f22c",
+      "output": "docs/latex/assets/satellite-position.png",
+      "output_sha256": "bd71375325960f3c39f36cfb35c42fb2e27728b5938364621a832f76d49b5297"
+    },
+    {
+      "source": "docs/images/satellites-identites.svg",
+      "source_sha256": "4cddc67a07128f9217857729c13498b2c7eba94929b7e8cddb4ca7bd59aad801",
+      "output": "docs/latex/assets/satellites-identites.png",
+      "output_sha256": "64f05787e5ddaddf738ee38cedbc350c3a3ebb10f1e021e93b1dc8b975d84ff4"
+    },
+    {
+      "source": "docs/images/seestar-lecture-seule.svg",
+      "source_sha256": "84a7cd756b17ed8a6b136a2988070c571d11eb3d1ffe936202cdb9b6d04708b7",
+      "output": "docs/latex/assets/seestar-lecture-seule.png",
+      "output_sha256": "720032d80386333be5e703e948b874c79ecf5fa08128bdeb5f0e6c90f8c0093d"
+    },
+    {
+      "source": "docs/images/validation-locale.svg",
+      "source_sha256": "4b892461bc7263e46aad8ac6bf935f4098613ff83649b0f86d49fd7beb51fac8",
+      "output": "docs/latex/assets/validation-locale.png",
+      "output_sha256": "2f3f6b8a9dd3ea5d060924d05967c9aa9f27d944233c9fb18a4b9285ee2df3bc"
+    },
+    {
+      "source": "docs/images/versionnage.svg",
+      "source_sha256": "0efeaef621eaaa544cfa3e7cb6ae7ce3fa67b19dd9ef8d10bdbb03d84d8f7b43",
+      "output": "docs/latex/assets/versionnage.png",
+      "output_sha256": "5df4a00bb00f164b285169a3e2748ceac69b03f3a42ea99994d4e10086f25f51"
+    }
+  ]
+}

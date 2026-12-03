@@ -1,0 +1,607 @@
+{
+  "baseline_date": "2026-12-03",
+  "baseline_markdown_count": 59,
+  "records": [
+    {
+      "source": ".github/ISSUE_TEMPLATE/bug.md",
+      "english": ".github/ISSUE_TEMPLATE/bug.md",
+      "mode": "bilingual_inline",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": ".github/ISSUE_TEMPLATE/proposition.md",
+      "english": ".github/ISSUE_TEMPLATE/proposition.md",
+      "mode": "bilingual_inline",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": ".github/pull_request_template.md",
+      "english": ".github/pull_request_template.md",
+      "mode": "bilingual_inline",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "AGENTS.md",
+      "english": "AGENTS.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "CHANGELOG.md",
+      "english": "CHANGELOG.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "CODE_OF_CONDUCT.md",
+      "english": "CODE_OF_CONDUCT.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "CONTRIBUTING.md",
+      "english": "CONTRIBUTING.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "DCO.md",
+      "english": "DCO.en.md",
+      "mode": "preserve_original_and_explain",
+      "revision": "original_preserved_with_bilingual_explanation",
+      "translation": "bilingual_explanation",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "GOVERNANCE.md",
+      "english": "GOVERNANCE.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "INSTALL.md",
+      "english": "INSTALL.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "LICENSE-NOTICE.md",
+      "english": "LICENSE-NOTICE.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "MAINTAINERS.md",
+      "english": "MAINTAINERS.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "PRIVACY.md",
+      "english": "PRIVACY.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "README.md",
+      "english": "README.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "ROADMAP.md",
+      "english": "ROADMAP.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "SECURITY.md",
+      "english": "SECURITY.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "changes/README.md",
+      "english": "changes/README.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/APPLICATION.md",
+      "english": "docs/APPLICATION.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/ARCHITECTURE.md",
+      "english": "docs/ARCHITECTURE.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/ASTEROIDS.md",
+      "english": "docs/ASTEROIDS.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/CACHE.md",
+      "english": "docs/CACHE.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/CATALOG_UPDATES.md",
+      "english": "docs/CATALOG_UPDATES.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/COMETS.md",
+      "english": "docs/COMETS.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/DEVELOPPEMENT_ECC.md",
+      "english": "docs/DEVELOPPEMENT_ECC.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/EXPORTS.md",
+      "english": "docs/EXPORTS.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/GOUVERNANCE_VERIFIEE.md",
+      "english": "docs/GOUVERNANCE_VERIFIEE.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/LIVRAISON_REPRODUCTIBLE.md",
+      "english": "docs/LIVRAISON_REPRODUCTIBLE.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/METEO.md",
+      "english": "docs/METEO.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/PARAMETRES.md",
+      "english": "docs/PARAMETRES.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/PERFORMANCES.md",
+      "english": "docs/PERFORMANCES.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/QUALITE.md",
+      "english": "docs/QUALITE.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/README.md",
+      "english": "docs/README.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/RELEASE.md",
+      "english": "docs/RELEASE.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/SATELLITES.md",
+      "english": "docs/SATELLITES.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/SCIENCE_SATELLITE_REFERENCES.md",
+      "english": "docs/SCIENCE_SATELLITE_REFERENCES.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/SEESTAR.md",
+      "english": "docs/SEESTAR.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/TUTORIEL.md",
+      "english": "docs/TUTORIEL.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/VALIDATION.md",
+      "english": "docs/VALIDATION.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/VERSIONNAGE.md",
+      "english": "docs/VERSIONNAGE.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/architecture/decisions/0001-catalogues.md",
+      "english": "docs/architecture/decisions/0001-catalogues.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/architecture/decisions/0002-selection-multiple.md",
+      "english": "docs/architecture/decisions/0002-selection-multiple.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/architecture/decisions/0003-asteroides.md",
+      "english": "docs/architecture/decisions/0003-asteroides.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/architecture/decisions/0004-cometes-actualisations.md",
+      "english": "docs/architecture/decisions/0004-cometes-actualisations.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/architecture/decisions/0005-satellites-registres.md",
+      "english": "docs/architecture/decisions/0005-satellites-registres.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/architecture/decisions/0006-precontrole-parametres.md",
+      "english": "docs/architecture/decisions/0006-precontrole-parametres.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/architecture/decisions/0007-service-application-rapport.md",
+      "english": "docs/architecture/decisions/0007-service-application-rapport.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "docs/architecture/decisions/0008-ecc-f-cache-transactions.md",
+      "english": "docs/architecture/decisions/0008-ecc-f-cache-transactions.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "requirements/README.md",
+      "english": "requirements/README.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "src/gnu_astrolist/data/ASTEROID_SOURCE.md",
+      "english": "src/gnu_astrolist/data/ASTEROID_SOURCE.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "src/gnu_astrolist/data/CALDWELL_SOURCE.md",
+      "english": "src/gnu_astrolist/data/CALDWELL_SOURCE.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "src/gnu_astrolist/data/CATALOG_SOURCE.md",
+      "english": "src/gnu_astrolist/data/CATALOG_SOURCE.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "src/gnu_astrolist/data/COMET_SOURCE.md",
+      "english": "src/gnu_astrolist/data/COMET_SOURCE.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "src/gnu_astrolist/data/FONT_SOURCE.md",
+      "english": "src/gnu_astrolist/data/FONT_SOURCE.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "src/gnu_astrolist/data/HYG_LICENSE.md",
+      "english": "src/gnu_astrolist/data/HYG_LICENSE.en.md",
+      "mode": "preserve_original_and_explain",
+      "revision": "original_preserved_with_bilingual_explanation",
+      "translation": "bilingual_explanation",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "src/gnu_astrolist/data/MESSIER_SOURCE.md",
+      "english": "src/gnu_astrolist/data/MESSIER_SOURCE.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "src/gnu_astrolist/data/NGC_SOURCE.md",
+      "english": "src/gnu_astrolist/data/NGC_SOURCE.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "src/gnu_astrolist/data/SIMBAD_SOURCE.md",
+      "english": "src/gnu_astrolist/data/SIMBAD_SOURCE.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "src/gnu_astrolist/data/SPACE_OBJECT_SOURCE.md",
+      "english": "src/gnu_astrolist/data/SPACE_OBJECT_SOURCE.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    },
+    {
+      "source": "src/gnu_astrolist/data/STELLAR_SOURCE.md",
+      "english": "src/gnu_astrolist/data/STELLAR_SOURCE.en.md",
+      "mode": "language_pair",
+      "revision": "revised",
+      "translation": "translated",
+      "beginner_trial": "not_run",
+      "accessibility_audit": "not_run",
+      "mechanical_pair_check": "passed_2026-12-03"
+    }
+  ],
+  "application_language": "French",
+  "english_runtime_interface_delivered": false,
+  "runtime_localisation": "Separate implementation and tests are required; guides retain actual displayed labels.",
+  "formal_iso_review": "open_full_text_unavailable",
+  "review_date": "2026-12-03",
+  "scope_note": "59 original Markdown files; new paired guides are checked separately by check_documentation.py.",
+  "review_limits": [
+    "Beginner trials not run.",
+    "No complete accessibility audit.",
+    "Formal ISO review remains open."
+  ]
+}

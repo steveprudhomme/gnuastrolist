@@ -1,29 +1,39 @@
 # Préparer une observation d'astéroïdes
 
-`--objects asteroids` utilise les 1 000 premiers astéroïdes numérotés de la
-copie JPL embarquée. Les orbites et leurs noms sont locaux. Aucun téléchargement
-n'est nécessaire pendant le calcul. Ce catalogue peut être combiné avec
+[English version](ASTEROIDS.en.md)
+
+`--objects asteroids` utilise les 1 000 premiers astéroïdes numérotés de la copie JPL embarquée.
+Les orbites et leurs noms sont locaux. Aucun téléchargement n'est nécessaire pendant le calcul.
+Ce catalogue peut être combiné avec
 `messier`, `caldwell`, `ngc`, `bayer`, `flamsteed` et `variable_stars`.
 
 ```powershell
 .venv\Scripts\python -m gnu_astrolist --date 2026-11-17 --time-range 21:00-22:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 0 --az-max 360 --min-altitude 10 --objects asteroids messier --max-magnitude 10 --offline --limit 20 --output-txt local/asteroides.txt --output-pdf local/asteroides.pdf
 ```
 
-Créer `local` dans le projet avant l'export. Les sorties restent sur l'ordinateur.
+1. Créer `local` dans le projet avant l'export.
+2. Exécuter la commande ci-dessus.
+
+Résultat attendu : les sorties restent sur l'ordinateur.
 `--seestar-path "E:\MyWorks"` est facultatif et consulte uniquement les noms et
 métadonnées des archives en lecture seule. La présence d'une archive n'indique
 pas qu'un astéroïde est encore au même endroit dans le ciel.
 
 ## Ce qui est calculé
 
-Pour chaque échantillon horaire, le moteur résout l'équation de Kepler avec
-le paramètre gravitationnel solaire Astropy, propage les éléments osculateurs
-à deux corps en TDB, convertit l'écliptique J2000 en équatorial J2000, puis utilise
-les positions Terre/Soleil du modèle intégré Astropy. Il applique le temps de
-lumière itératif et transforme les coordonnées vers le site d'observation.
-Les hauteurs sont topocentriques et sans réfraction atmosphérique.
+Un échantillon est une position calculée à un instant donné.
+Pour chaque échantillon horaire, le moteur résout l'équation de Kepler avec le paramètre gravitationnel solaire Astropy.
+Il propage les éléments osculateurs à deux corps en TDB, une échelle de temps dynamique.
+Ces éléments décrivent l'orbite à un instant donné.
+Il convertit l'écliptique J2000 en équatorial J2000.
+Il utilise ensuite les positions Terre/Soleil du modèle intégré Astropy.
+Il applique le temps de lumière itératif.
+Il transforme enfin les coordonnées vers le site d'observation.
+Les hauteurs sont topocentriques : elles sont calculées depuis le site d'observation.
+Elles ne comprennent pas la réfraction atmosphérique, la déviation de la lumière par l'air.
 La rotation utilise une obliquité J2000 constante de 23,439291111°.
 
+La magnitude exprime la luminosité apparente : un nombre plus petit indique un objet plus brillant.
 La magnitude visuelle est estimée par la forme exponentielle H-G de Bowell
 (1989), avec distances héliocentrique/observateur et angle de phase :
 
@@ -44,11 +54,13 @@ catalogues. Le tri retient la magnitude la plus brillante parmi les échantillon
 dans le champ. L'**Instant V estimée (local)** indique cet échantillon. Avec une
 limite V, il faut être dans le champ et assez brillant au même instant.
 Cela ne garantit pas un passage entre deux échantillons; réduire
-`--sample-minutes` pour un objet rapide. Les coordonnées RA/Dec de la fiche interne
-sont topocentriques GCRS à cet instant, pas des coordonnées ICRS fixes.
+`--sample-minutes` pour un objet rapide. Les coordonnées RA/Dec, ascension droite et déclinaison, sont topocentriques GCRS à cet instant.
+Ce ne sont pas des coordonnées ICRS fixes.
+GCRS et ICRS désignent deux systèmes de référence astronomiques.
 
 ## Limites temporelles et précision
 
+L'époque orbitale est la date de référence des éléments de l'orbite.
 Les dates doivent rester à **±365 jours de chaque époque orbitale**, et entre
 1900 et 2100 pour le modèle planétaire intégré. Pour cette copie, l'époque est
 le **9 juin 2026 à 00:00 TDB**, soit une plage admise du 9 juin 2025 au 9 juin 2027

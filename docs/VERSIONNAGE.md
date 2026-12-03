@@ -1,6 +1,8 @@
 # Versionnage par type de changement
 
-Le propriétaire a choisi **SemVer**, le 17 novembre 2026. Le numéro s'écrit
+[English version](VERSIONNAGE.en.md)
+
+Le propriétaire a choisi **SemVer**, le versionnage sémantique, le 17 novembre 2026. Le numéro s'écrit
 `MAJEUR.MINEUR.CORRECTIF`. Le projet reste un prototype tant qu'il est en `0.x`;
 les règles ci-dessous ne constituent pas une garantie scientifique ou matérielle.
 
@@ -18,6 +20,8 @@ effet sur le numéro. Un ticket ouvert ne suffit pas à augmenter une version.
 
 ## Déclarer un changement
 
+Un fragment est une courte fiche de changement au format structuré TOML.
+
 Dans une copie des sources, ajouter un fichier unique sous `changes/`, en même
 temps que le code et ses tests :
 
@@ -31,7 +35,8 @@ Le nom utilise minuscules, chiffres, tirets, points ou traits de soulignement,
 et se termine par `.toml`. Le résumé est public, sur un paragraphe non vide.
 Les clés inconnues et types invalides sont refusés. Voir [changes/README.md](../changes/README.md).
 
-La CI exige un fragment en attente ajouté ou modifié pour les changements de
+La CI désigne les contrôles automatiques d'intégration continue.
+Elle exige un fragment en attente ajouté ou modifié pour les changements de
 code (`src/`, `scripts/`), de dépendances/politique (`pyproject.toml`,
 `versioning.toml`) ou de workflows. Une modification de documentation seule
 peut ne pas préparer de livraison; ajouter un fragment si elle doit y figurer.
@@ -61,22 +66,27 @@ la prévision est **0.12.0**, mais la version courante reste **0.11.0**.
    python -B scripts/versioning.py prepare --date 2026-11-17
    ```
 
-4. Sur instruction du mainteneur, remplacer la date d'exemple par celle de
-   livraison et demander l'application :
+4. Sur instruction du mainteneur, remplacer la date d'exemple par celle de livraison.
+5. Demander l'application avec cette date :
 
    ```powershell
    python -B scripts/versioning.py prepare --date 2026-11-17 --apply
    ```
 
-5. Relire le diff. L'outil synchronise `pyproject.toml`, `__version__` et
-   `CHANGELOG.md`. Il conserve les notes existantes, ouvre une nouvelle section
-   « Non publié » et marque les fragments traités avec `released_in`.
-6. Commiter, ouvrir la PR de livraison et attendre revue et contrôles verts.
-   La CI reconstruit en mémoire le plan depuis sa base Git, vérifie le numéro
-   et les fichiers préparés, puis refuse du code supplémentaire dans cette PR.
-7. Après fusion et validation du commit final, le mainteneur crée le tag
-   correspondant et la Release selon [RELEASE.md](RELEASE.md), sur instruction
-   explicite. Aucun tag, signature, push ou Release n'est créé par cet outil.
+6. Relire le diff, la liste des modifications de fichiers.
+7. Commiter la préparation.
+8. Ouvrir la demande d'intégration, ou PR, de livraison.
+9. Attendre la revue et les contrôles verts.
+10. Après fusion et validation du commit final, suivre le [guide de livraison](RELEASE.md) pour le tag et la Release.
+
+Le mainteneur crée le tag et la Release sur instruction explicite.
+L'outil ne crée aucun tag, signature, push ou Release.
+Il synchronise `pyproject.toml`, `__version__` et `CHANGELOG.md`.
+Il conserve les notes existantes et ouvre une nouvelle section « Non publié ».
+Il marque les fragments traités avec `released_in`.
+La CI reconstruit en mémoire le plan depuis sa base Git.
+Elle vérifie le numéro et les fichiers préparés.
+Elle refuse ensuite du code supplémentaire dans cette PR.
 
 Les préversions et suffixes de développement ne sont pas automatisés par cette
 première version du mécanisme : seules les livraisons canoniques `X.Y.Z` sont

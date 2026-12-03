@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA 1.3 Base Topic//EN" "basetopic.dtd">
+<topic id="topic-fr-install" xml:lang="fr-CA"><title>Installation et développement</title><prolog><metadata><othermeta name="source" content="INSTALL.md" /><othermeta name="source-sha256" content="597af538f839b01dd28df5b93010b643f7972b36674f7207b4c58725319581cb" /></metadata></prolog><body><p><xref href="../en/INSTALL.dita#topic-en-install" format="dita">English version</xref></p><p>Python 3.11 ou plus récent est requis. Depuis la racine du dépôt, créer un
+environnement isolé; les catalogues sont inclus dans le paquet.</p><p>Pour un développement ou une livraison reproductible, utiliser les
+<xref href="../../../requirements/README.md" format="markdown" scope="local">verrous avec empreintes</xref> de la plateforme et version
+Python choisies. Les commandes ci-dessous restent une installation libre
+dans les plages compatibles, sans verrouillage de toutes les versions.</p><p>Un environnement isolé sépare les dépendances du projet des autres logiciels.
+Un verrou fixe les versions; les empreintes permettent de vérifier les fichiers téléchargés.</p><ol outputclass="start-1"><li><p>Créer l'environnement :</p><pre xml:space="preserve" outputclass="codeblock language-powershell">py -m venv .venv
+</pre></li><li><p>Installer le projet et ses outils de développement :</p><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\python -m pip install -e ".[dev]"
+</pre></li><li><p>Exécuter les tests :</p><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\python -m pytest
+</pre></li><li><p>Vérifier le code avec Ruff :</p><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\python -m ruff check .
+</pre></li><li><p>Construire le paquet :</p><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\python -m build
+</pre></li></ol><p>Résultat attendu : les tests et Ruff réussissent; la construction produit les archives du paquet.</p><p>Sous Linux/macOS, utiliser <ph outputclass="code">python3 -m venv .venv</ph>, puis remplacer
+<ph outputclass="code">.venv\Scripts\python</ph> par <ph outputclass="code">.venv/bin/python</ph>.</p><p>L'installation initiale télécharge les dépendances. Le calcul astronomique et
+les catalogues fonctionnent ensuite avec <ph outputclass="code">--offline</ph>. Sans cette option, les
+coordonnées demandées sont envoyées aux fournisseurs météo; voir la <xref href="../../../PRIVACY.md" format="markdown" scope="local">confidentialité</xref>.</p><p>Voir le <xref href="TUTORIEL.dita#topic-fr-tutoriel" format="dita">tutoriel</xref> pour un exemple complet et les
+<xref href="../../VALIDATION.md" format="markdown" scope="local">contrôles de validation</xref> pour la portée des tests.</p></body></topic>

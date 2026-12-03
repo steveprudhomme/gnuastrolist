@@ -1,5 +1,10 @@
 # ADR 0001 — Catalogues du ciel profond et magnitudes absentes
 
+[English version](0001-catalogues.en.md)
+
+Une ADR consigne une décision d’architecture. La magnitude mesure la luminosité; V désigne la bande photométrique visuelle.
+Une empreinte est un identifiant calculé du contenu d’un fichier.
+
 Statut : implémenté localement, soumis à revue.
 
 Extension NGC : le modèle commun et les conventions de magnitude absente sont
@@ -16,10 +21,10 @@ nébuleuses et amas n'ont pas de magnitude V exploitable dans les sources retenu
 ## Décision
 
 Utiliser un modèle commun `DeepSkyObject`, en conservant `MessierObject` comme
-alias compatible. Charger les catalogues locaux séparément, avec leurs noms,
-désignations, coordonnées et provenance. Une magnitude absente vaut `None`;
-elle apparaît « non disponible », passe après les valeurs connues au tri et
-est exclue d'un filtre numérique. Sans filtre, l'objet reste sélectionnable.
+alias compatible.
+Charger les catalogues locaux séparément, avec leurs noms, désignations, coordonnées et provenance.
+Une magnitude absente vaut `None`. Elle apparaît « non disponible » et passe après les valeurs connues au tri.
+Elle est exclue d’un filtre numérique. Sans filtre, l’objet reste sélectionnable.
 
 Conserver OpenNGC comme base Caldwell et consulter SIMBAD en lot pour les V
 absentes. Écarter les qualités D/E du complément. Ne pas substituer une bande B,

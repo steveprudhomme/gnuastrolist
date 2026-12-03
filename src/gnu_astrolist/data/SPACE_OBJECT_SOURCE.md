@@ -1,5 +1,10 @@
 # Satellites artificiels et débris : sources et conditions
 
+[English version](SPACE_OBJECT_SOURCE.en.md)
+
+Les données GP décrivent une orbite pour prévoir des positions. SATCAT fournit des fiches descriptives et ne remplace pas les données orbitales.
+L'époque est la date de référence des éléments orbitaux. Une empreinte SHA-256 permet de vérifier le contenu d'un fichier.
+
 Source numérique : **CelesTrak / T. S. Kelso**, éléments GP et SATCAT publics,
 récupérés le **2026-11-17**. Les quatre réponses CSV ont été conservées localement.
 Leur provenance et leurs empreintes figurent aussi dans `space_objects.json.gz`.
@@ -23,8 +28,8 @@ https://celestrak.org/satcat/records.php?GROUP=cosmos-2251-debris&FORMAT=CSV
 ## Périmètre et transformation
 
 Cette sélection partielle contient **737 jeux GP** et **1 873 fiches SATCAT**.
-Les fiches SATCAT comptent 68 charges utiles PAY, 90 corps de fusées R/B et
-1 715 débris DEB, y compris des entrées historiques sans éléments GP actuels.
+Les fiches SATCAT comptent 68 charges utiles PAY, 90 corps de fusées R/B et 1 715 débris DEB.
+Elles comprennent des entrées historiques sans éléments GP actuels.
 Ce ne sont ni le SATCAT complet ni tous les objets immatriculés à l'ONU.
 Le groupe `visual` est une sélection du fournisseur; aucune magnitude n'est
 déduite de son nom. Les 737 époques vont du 29 octobre au 17 novembre 2026 UTC.
@@ -35,9 +40,15 @@ triés par NORAD. Seuls des doublons strictement identiques entre groupes peuven
 SATCAT et identités sont validés avant compression gzip déterministe.
 La version interne du conteneur est 1; les types PAY/R/B/DEB viennent de SATCAT.
 
+Prérequis : disposer des quatre CSV historiques et de leur `manifest.json` dans le répertoire source.
+
+1. Depuis la racine du projet, exécuter la commande suivante.
+
 ```powershell
 python scripts/build_space_catalog.py --source-dir local/satellite-source --output src/gnu_astrolist/data/space_objects.json.gz
 ```
+
+Résultat attendu : le générateur crée `space_objects.json.gz` depuis les sources locales.
 
 Le répertoire source contient les quatre CSV et un `manifest.json` avec, pour
 chacun, `file`, `url`, `sha256`, `count`, `retrieved_on`. Le générateur vérifie les
@@ -48,11 +59,12 @@ reproduire cette copie. Ne pas remplacer sa date par celle d'une reconstruction.
 
 Les [champs GP](https://celestrak.org/NORAD/documentation/gp-data-formats.php)
 utilisent les noms OMM : époque UTC, éléments moyens SGP4, repère TEME,
-centre EARTH. Ces quatre conventions peuvent être omises par CelesTrak et
+centre EARTH.
+SGP4 calcule les positions à partir des éléments orbitaux. Un repère définit le système des coordonnées. Ces quatre conventions peuvent être omises par CelesTrak et
 sont alors appliquées comme documenté; une valeur explicite incompatible
 est refusée. Les [champs SATCAT](https://celestrak.org/satcat/satcat-format.php)
 décrivent les identifiants internationaux, types, propriétaire codé et dates.
-La surface radar RCS n'est jamais convertie en magnitude optique.
+La surface radar RCS n'est jamais convertie en magnitude optique, qui décrit la luminosité visible.
 
 Les droits des producteurs et l'attribution CelesTrak sont conservés. Aucune
 licence CC ou déclaration de domaine public n'est ajoutée à ces données.
@@ -72,7 +84,8 @@ Les réglages et le repli sont décrits dans [le guide](../../../docs/SATELLITES
 ## Registre UNOOSA
 
 Le [registre des objets lancés dans l'espace](https://www.unoosa.org/oosa/en/spaceobjectregister/resources/index.html)
-est une source administrative, pas une éphéméride. Son index de recherche a
+est une source administrative, pas une éphéméride.
+Une éphéméride prévoit les positions au cours du temps. L'index de recherche du registre a
 répondu HTTP 403 pendant ce lot; aucun export exploitable n'a été validé.
 Les [conditions UNOOSA](https://www.unoosa.org/oosa/en/aboutus/terms-of-use.html)
 distinguent consultation personnelle et redistribution des contenus.

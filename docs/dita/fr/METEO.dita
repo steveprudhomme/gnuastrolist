@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA 1.3 Base Topic//EN" "basetopic.dtd">
+<topic id="topic-fr-meteo" xml:lang="fr-CA"><title>Météo fiable et données partielles — ECC-B</title><prolog><metadata><othermeta name="source" content="docs/METEO.md" /><othermeta name="source-sha256" content="7e397974d63bcb481281042e4fd33499fd89a50ee5eb757187bf3de2f39b8963" /></metadata></prolog><body><p><xref href="../en/METEO.dita#topic-en-meteo" format="dita">English version</xref></p><p>GNU Astrolist complète la liste astronomique avec deux sources : Open-Meteo pour les conditions civiles et 7Timer!
+ASTRO pour les indices astronomiques.
+Ces prévisions restent informatives : elles ne filtrent pas les objets.
+Le seeing décrit le flou causé par l'atmosphère.
+La transparence décrit comment l'air laisse passer la lumière.
+Un indice est une note de comparaison, pas une probabilité.</p><section id="s-données-complètes-partielles-ou-indisponibles" outputclass="heading-level-2"><title>Données complètes, partielles ou indisponibles</title><p>Une réponse valide est conservée variable par variable.
+Une température peut donc être affichée même si les nuages sont inconnus.
+La transparence peut rester disponible sans seeing.
+Une valeur manquante n'est jamais remplacée par zéro.
+Un véritable zéro reste une mesure valide.</p><p>Les valeurs nulles, de mauvais type, non finies ou hors du domaine accepté sont omises avec un avertissement <ph outputclass="strong">données partielles</ph>.
+Une série de longueur différente de la liste des heures est écartée entièrement.
+Le logiciel ne devine pas à quelle heure rattacher ses valeurs.
+Une chronologie invalide, dupliquée ou non croissante rend la série du fournisseur inutilisable.</p><p>Les avertissements portent sur la réponse reçue, pas seulement sur la plage où une valeur s'affiche.
+Une absence dans une période n'efface pas les mesures valides de l'autre.
+Si les deux sources sont indisponibles, les résumés météo le disent. La liste astronomique reste produite pour les erreurs attendues de transport ou de données.
+Une erreur de programmation inattendue n'est pas silencieusement transformée en panne météo.</p><p>Ces états et avertissements sont identiques dans le terminal et les rapports TXT/PDF.
+Les cellules inconnues utilisent un tiret. <ph outputclass="code">--offline</ph> conserve sa priorité.
+Aucune requête météo n'est alors effectuée.</p></section><section id="s-rosée--comparer-les-mêmes-instants" outputclass="heading-level-2"><title>Rosée : comparer les mêmes instants</title><p>Le calcul retient seulement les instants où <ph outputclass="strong">température, point de rosée et humidité sont tous trois valides</ph>.
+Le point de rosée est la température à laquelle la vapeur d'eau peut commencer à se condenser.</p><p>Exemple synthétique, pas une vraie prévision :</p><simpletable><sthead><stentry>Heure</stentry><stentry>Température</stentry><stentry>Point de rosée</stentry><stentry>Humidité</stentry><stentry>Utilisation pour la rosée</stentry></sthead><strow><stentry>21 h</stentry><stentry>5 °C</stentry><stentry>Manquant</stentry><stentry>70 %</stentry><stentry>Trio incomplet : écarté</stentry></strow><strow><stentry>22 h</stentry><stentry>20 °C</stentry><stentry>10 °C</stentry><stentry>70 %</stentry><stentry>Trio complet : conservé</stentry></strow></simpletable><p>L'écart exploitable vaut 20 − 10 = 10 °C.
+On ne compare jamais les 5 °C de 21 h aux 10 °C de 22 h.
+Dans cet exemple, le niveau est « faible » <ph outputclass="strong">pour la seule mesure complète</ph>, avec un avertissement sur les données manquantes.
+Ce n'est pas une garantie pour les heures non mesurées.</p><p>Les seuils existants sont conservés :</p><ul><li><p>Très élevé : écart minimal au plus de 1 °C ou humidité maximale au moins de 95 %.</p></li><li><p>Élevé : écart au plus de 2 °C ou humidité au moins de 90 %.</p></li><li><p>Modéré : écart au plus de 4 °C ou humidité au moins de 80 %.</p></li><li><p>Faible : sinon.
+Ces extrêmes sont pris parmi les trios complets de la période.
+Sans trio complet, le risque reste inconnu, jamais « faible » par défaut.</p></li></ul></section><section id="s-heures-et-périodes-de-repli" outputclass="heading-level-2"><title>Heures et périodes de repli</title><p>UTC est le temps de référence utilisé ici. <ph outputclass="code">Z</ph> indique un décalage UTC nul.</p><p>Les horodatages munis d'un décalage UTC ou de <ph outputclass="code">Z</ph> sont convertis dans le fuseau du site.
+Le décalage n'est pas simplement remplacé.
+Une heure civile sans décalage doit exister et désigner un instant unique; les heures ambiguës ou inexistantes d'un changement d'heure sont refusées.
+Le logiciel n'invente pas le choix d'heure d'été/hiver.
+Deux occurrences d'une heure avec des décalages explicites différents peuvent désigner deux instants distincts valides.</p><p>Avec les horaires solaires valides, la soirée couvre les trois heures suivant le coucher du Soleil. La période avant l'aube couvre les trois heures précédant son lever le lendemain.
+Si ces horaires manquent, les plages conventionnelles <ph outputclass="strong">20–23 h</ph> et <ph outputclass="strong">3–6 h locales</ph> sont utilisées et annoncées par un avertissement.
+Elles ne prouvent pas l'existence d'une nuit ou d'une aube, notamment aux pôles.
+Des horaires solaires valides peuvent encore servir aux indices 7Timer même si les mesures horaires Open-Meteo sont inutilisables.</p><p>La moyenne civile utilise les valeurs valides de chaque variable dans la période, bords inclus, sans interpolation.
+L'interpolation est une estimation entre des valeurs connues.
+Les précipitations utilisent le maximum prévu.
+Les indices de qualité 7Timer restent les conversions déjà documentées dans le <xref href="README.dita#topic-fr-readme" format="dita">README</xref>; ce ne sont pas des probabilités ni des mesures sur place.</p></section><section id="s-contrôles-techniques-de-lecture" outputclass="heading-level-2"><title>Contrôles techniques de lecture</title><p>La réponse est limitée à <ph outputclass="strong">2 Mio</ph>, avec un délai de socket de 10 secondes par requête.
+Ce délai limite une attente réseau, pas forcément la durée totale de la requête.
+Les séries utilisées sont limitées à <ph outputclass="strong">1 000 échantillons</ph>.
+Le client demande une réponse sans compression et refuse les encodages HTTP inattendus; il ne décompresse pas une réponse non sollicitée.
+Un JSON invalide, une clé dupliquée ou une constante JSON non standard NaN/Infinity est rejeté.</p><p>Les domaines ci-dessous sont des garde-fous d'acceptation de l'application, pas une validation scientifique exhaustive de la prévision :</p><simpletable><sthead><stentry>Champ consommé</stentry><stentry>Domaine accepté</stentry><stentry>Unité attendue si fournie</stentry></sthead><strow><stentry>Température et point de rosée</stentry><stentry>−150 à 100</stentry><stentry>°C</stentry></strow><strow><stentry>Nuages, humidité, probabilité de précipitations</stentry><stentry>0 à 100</stentry><stentry>%</stentry></strow><strow><stentry>Vent</stentry><stentry>0 à 1 000</stentry><stentry>km/h</stentry></strow><strow><stentry>Seeing et transparence</stentry><stentry>Catégories entières 1 à 8</stentry><stentry>Catégories ASTRO</stentry></strow><strow><stentry>Indice de soulèvement</stentry><stentry>−10, −6, −4, −1, 2, 6, 10, 15</stentry><stentry>Catégories ASTRO</stentry></strow><strow><stentry>Échéance ASTRO</stentry><stentry>0 à 72 heures depuis l'initialisation</stentry><stentry>Heures</stentry></strow></simpletable><p>Les booléens et chaînes numériques ne sont pas traités comme des mesures.
+Si <ph outputclass="code">hourly_units</ph> est fourni, une unité absente ou incompatible écarte la variable concernée; aucune conversion arbitraire n'est effectuée.
+Sans ce dictionnaire, les unités explicitement demandées au fournisseur sont utilisées.</p><p>Les tests emploient exclusivement des réponses synthétiques et ne prouvent pas la disponibilité actuelle des services.
+Ce lot n'ajoute ni archive météo, ni fournisseur, ni cache.
+Les protections d'export ECC-A et la lecture seule des archives Seestar restent applicables.</p></section></body></topic>

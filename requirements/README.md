@@ -1,5 +1,12 @@
 # Verrous de développement et livraison — ECC-D
 
+[English version](README.en.md)
+
+Le constructeur du manuel DITA utilise `markdown-it-py==4.3.0`.
+Cette dépendance de développement est déjà présente dans les quatre verrous.
+Son ajout explicite ne change pas les versions ni les empreintes verrouillées.
+
+Un verrou fixe les versions des dépendances. Une empreinte permet de vérifier l'intégrité d'un fichier.
 Ces quatre fichiers fixent les versions et empreintes pour Windows/Linux x86-64,
 Python 3.11/3.13. Ils incluent les outils de développement; ce ne sont pas des
 contraintes universelles pour toutes les plateformes ou architectures.
@@ -26,11 +33,14 @@ local/ecc-dev/Scripts/python -m pip install uv==0.13.9
 local/ecc-dev/Scripts/python scripts/lock_dependencies.py
 ```
 
-Relire les différences, exécuter les audits et les tests des quatre cibles,
-puis committer les verrous ensemble. Ne pas modifier à la main les empreintes
+1. Relire les différences.
+2. Exécuter les audits des quatre cibles.
+3. Exécuter les tests des quatre cibles.
+4. Committer les verrous ensemble. Ne pas modifier à la main les empreintes
 ni ignorer un échec d'audit. La résolution consulte les métadonnées publiques
 PyPI; les tests ordinaires ne les interrogent pas.
 
+Un SBOM est un inventaire structuré des composants logiciels.
 Après construction, `scripts/environment_manifest.py` produit dans `local/`
 l'inventaire des dépendances d'exécution, licences déclarées et empreintes des
 archives et verrous. Les licences inconnues restent inconnues. Cet inventaire

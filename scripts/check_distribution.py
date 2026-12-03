@@ -72,7 +72,27 @@ def main() -> None:
             for resource in ('versioning.toml', 'changes/README.md', 'changes/altmax.toml',
                              'changes/versioning.toml', 'scripts/versioning.py',
                              'tests/test_versioning.py', 'docs/VERSIONNAGE.md',
-                             'docs/images/versionnage.svg'):
+                             'docs/images/versionnage.svg', 'README.en.md',
+                             'AGENTS.en.md', 'docs/redaction/README.md',
+                             'docs/redaction/README.en.md', 'docs/redaction/migration.json',
+                             'docs/redaction/ressources.json', 'docs/DEPANNAGE.md',
+                             'docs/DEPANNAGE.en.md', 'docs/images/documentation-bilingue.svg',
+                             'docs/dita/manual-fr.ditamap', 'docs/dita/manual-en.ditamap',
+                             'docs/dita/fr/README.dita', 'docs/dita/en/README.dita',
+                             'docs/man/fr/man1/gnu-astrolist.1',
+                             'docs/man/en/man1/gnu-astrolist.1',
+                             'docs/man/fr/man1/gnu-astrolist-cache.1',
+                             'docs/man/en/man1/gnu-astrolist-cache.1',
+                             'docs/man/fr/gnu-astrolist.dita',
+                             'docs/man/en/gnu-astrolist.dita',
+                             'scripts/build_dita_manual.py', 'scripts/build_man_pages.py',
+                             'scripts/check_documentation.py',
+                             'docs/GUIDE_UTILISATEUR.md', 'docs/GUIDE_UTILISATEUR.en.md',
+                             'docs/latex/manuel-fr.tex', 'docs/latex/manuel-en.tex',
+                             'docs/latex/manifest.json', 'docs/latex/assets/sources.json',
+                             'docs/latex/assets/documentation-bilingue.png',
+                             'docs/man/manual-fr.ditamap', 'docs/man/manual-en.ditamap',
+                             'scripts/build_manual_tex.py', 'scripts/build_manual_images.cjs'):
                 assert any(k.endswith('/' + resource) for k in files), (path, resource)
             assert any(k.endswith('/tests/data/asteroid_horizons.json') for k in files), path
             assert any(k.endswith('/tests/data/comet_horizons.json') for k in files), path

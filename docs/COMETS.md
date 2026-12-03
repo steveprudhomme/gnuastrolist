@@ -1,11 +1,14 @@
 # Comètes : MPC et observations CBAT
 
-Le catalogue `comets` charge les orbites du Minor Planet Center. Le fichier
+[English version](COMETS.en.md)
+
+Le catalogue `comets` charge les orbites du Minor Planet Center (MPC). Le fichier
 embarqué compte 958 entrées cométaires après exclusion des 15 objets A/.
 La [notice source](../src/gnu_astrolist/data/COMET_SOURCE.md) conserve les droits,
 unités, date, empreinte et méthode de reconstruction.
 
-Créer `local` dans le dossier du projet, puis utiliser par exemple :
+1. Créer `local` dans le dossier du projet.
+2. Exécuter cet exemple :
 
 ```powershell
 .venv\Scripts\python -m gnu_astrolist --date 2026-11-17 --time-range 21:00-22:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 0 --az-max 360 --min-altitude 10 --objects comets asteroids --max-magnitude 18 --offline --limit 20 --output-txt local/cometes.txt --output-pdf local/cometes.pdf
@@ -19,13 +22,20 @@ bandes. Les intitulés et les valeurs des rapports expliquent cette différence.
 
 ## Position et lumière
 
+La magnitude exprime la luminosité : un nombre plus petit indique un objet plus brillant.
+V désigne une bande de mesure visuelle.
+Le périhélie est le point de l'orbite le plus proche du Soleil.
+Une conique décrit ici la forme d'une orbite : ellipse, parabole ou hyperbole.
+Alt/Az désigne la hauteur au-dessus de l'horizon et l'azimut, la direction horizontale.
+
 Le moteur résout les variables universelles de Kepler à partir du périhélie :
 fonctions de Stumpff et encadrement monotone, pour les ellipses, paraboles et
 hyperboles. Les tests analytiques incluent une parabole exacte et la continuité
 près de e=1; la copie MPC actuelle contient des ellipses et hyperboles.
 Le Soleil et la Terre utilisent le modèle Astropy intégré. Temps de lumière,
 position du site et transformations vers Alt/Az sont communs aux astéroïdes.
-Les coordonnées RA/Dec de la fiche calculée sont GCRS à l'instant retenu.
+Les coordonnées RA/Dec sont l'ascension droite et la déclinaison.
+La fiche calculée utilise le système de référence GCRS à l'instant retenu.
 
 La magnitude totale est estimée avec les paramètres du fichier MPC :
 `m ≈ H + 5 log10(Δ) + 2,5 k log10(r)`, distances en AU. Ici k est l'exposant
@@ -41,6 +51,7 @@ passage entre deux échantillons peut être manqué. Réduire le pas pour un obj
 rapide. Les franchissements de hauteur sont recherchés seulement dans la plage.
 Les dates saisonnières et d'opposition ne sont pas calculées pour les comètes.
 
+L'époque est la date de référence des éléments orbitaux.
 Une époque MPC est requise à ±365 jours de toute la plage, avec le modèle
 planétaire limité à 1900–2100. Les orbites sans époque ou périmées sont exclues
 **avec effectif annoncé**, sans inventer d'époque. Si aucune n'est exploitable,
@@ -49,8 +60,10 @@ Actualiser le téléchargement ne rend pas récente une époque ancienne.
 
 ## Actualiser les orbites ou utiliser son fichier
 
-Ajouter `--update-catalogs if-stale --catalog-age comets=24` pour une vérification
-au démarrage, en enlevant `--offline` afin d'autoriser la connexion. Voir les
+1. Enlever `--offline` pour autoriser la connexion.
+2. Ajouter `--update-catalogs if-stale --catalog-age comets=24` pour une vérification au démarrage.
+
+Voir les
 [réglages de tous les catalogues](CATALOG_UPDATES.md).
 
 `--comets-file local/CometEls.txt` ou un fichier `.gz` remplace la copie orbitale

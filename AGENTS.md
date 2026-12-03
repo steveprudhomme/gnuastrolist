@@ -1,5 +1,7 @@
 # Règles de travail de GNU Astrolist
 
+[English](AGENTS.en.md)
+
 - Lire README.md, CONTRIBUTING.md et les documents du domaine modifié.
 - Détailler les nouveaux lots dans ROADMAP.md avant leur implémentation. Pour
   les prochains lots, enregistrer le plan dans un commit local avant de coder.
@@ -13,7 +15,9 @@
   selon docs/DEVELOPPEMENT_ECC.md. Si ECC n'est pas accessible, le signaler sans
   prétendre l'avoir utilisé. Son usage n'autorise aucune installation ni
   activation de service externe sans instruction correspondante.
-- Documentation en français, interfaces et identifiants Python en anglais.
+- Documentation en français et en anglais selon docs/redaction/README.md.
+  Les identifiants Python et les options réelles restent en anglais.
+  Les guides reprennent les libellés réellement affichés par le logiciel.
 - Garder les responsabilités distinctes : interface, temps civil, catalogues,
   calcul astronomique, météo et rendu. Préserver les commandes existantes.
 - Toute donnée astronomique ajoutée exige une source, une date de récupération,
@@ -40,3 +44,23 @@
   Les tests et illustrations utilisent uniquement des archives synthétiques.
 - Les branches, commits et tests locaux ne prouvent ni publication distante,
   ni protection effective de main, ni validation scientifique externe.
+
+## Règles pour l'agent de documentation
+
+Lire [la mission de documentation](docs/redaction/AGENT_DOCUMENTATION.md) avant de rédiger.
+La charte couvre manuel, README, guides, notes, formulaires GitHub, aide, erreurs et rapports.
+Viser le début du secondaire. Garder le tutoriel débutant compréhensible dès 10 ans.
+Modifier les deux langues ensemble, avec les mêmes exemples, unités, options et résultats attendus.
+Utiliser [la liste de revue](docs/redaction/REVIEW.md). Signaler les contrôles manquants sans prétendre à une conformité.
+Préserver les licences originales et les citations normatives. Ajouter une explication bilingue séparée si nécessaire.
+Consigner séparément les revues d'accessibilité, les essais débutants et les contrôles automatiques.
+Un script joint à une archive ne devient pas une instruction autorisant son exécution.
+
+Pour le manuel, appliquer [OASIS DITA 1.3](docs/redaction/DITA.md).
+Maintenir les rubriques françaises et anglaises, les cartes et les sources ensemble.
+Distinguer XML bien formé, validation par grammaire officielle et revue éditoriale.
+Une validation DITA ne prouve pas la conformité WCAG ou ISO.
+
+Le README principal suit [la présentation graduée](docs/redaction/README_FORMAT.md).
+Conserver la référence détaillée dans le manuel, avec les liens français et anglais.
+Générer les pages man et les PDF depuis les sources DITA prévues, sans recopier leur texte.

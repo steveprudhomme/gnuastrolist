@@ -1,16 +1,74 @@
 # Validation
 
+[English version](VALIDATION.en.md)
+
+Ce journal conserve les résultats historiques et les états intermédiaires.
+Ils décrivent l'étape consignée, sans prouver une nouvelle exécution des mêmes contrôles aujourd'hui.
+La CI désigne les contrôles automatiques d'intégration continue sur GitHub.
+Une wheel est une archive d'installation Python. Une sdist est une archive des sources.
+Les tables IERS décrivent l'orientation terrestre. ERFA fournit des routines de calcul astronomique.
+Les tests synthétiques utilisent des exemples construits, pas des observations réelles.
+
+## DOC-R à DOC-V — Bilan local du 3 décembre 2026
+
+Plans enregistrés avant réalisation : `03dee68`, `9229cdd`, `23dfec3`,
+`17bf431`, `52e91dd`, `0d24203` et `61c32ac`.
+Les 59 documents initiaux sont suivis dans l'inventaire de migration.
+Le README progressif conserve son ancienne référence dans le guide utilisateur.
+La règle de présentation graduée fait partie du mandat de documentation.
+
+### Tests du logiciel et des générateurs
+
+Python 3.11.9 et 3.13.6 : 886 tests réussis, 11 ignorés et 15 avertissements chacun.
+La couverture est de 90,51 %; les planchers globaux et critiques passent.
+Après la correction du sommaire, les 23 tests LaTeX ciblés passent dans les deux environnements.
+Ruff, le typage progressif des deux modules configurés et la recherche ciblée de secrets passent.
+
+### Contrôles documentaires
+
+Paires bilingues, liens locaux, ancres et reconstructions vérifiés.
+Les 38 XML passent la grammaire RELAX NG officielle DITA 1.3 Base.
+Les quatre pages man reconstruites se rendent sans avertissement avec groff UTF-8.
+Les PDF issus de XeLaTeX comptent 113 pages FR et 109 pages EN.
+Toutes les pages ont un rendu contrôlé; aucun texte ne sort des pages.
+Le dernier journal ne signale ni débordement ni caractère manquant.
+Les preuves sont dans `docs/dita/validation.json` et `docs/latex/validation.json`.
+
+Les essais avec des débutants, les audits complets d'accessibilité et la revue ISO formelle restent ouverts.
+Les contrôles locaux ne prouvent ni publication GitHub ni validation scientifique externe.
+Aucun accès au disque Seestar réel; aucun changement au calcul astronomique.
+
+
+## DOC-M — Revue bilingue du lot catalogues et livraison, 3 décembre 2026
+
+Ce lot révise onze documents français et ajoute leurs onze traductions anglaises complètes.
+Il couvre CHANGELOG, astéroïdes, comètes, actualisations, cache, versionnage, livraison, reproductibilité, qualité, validation et guide des verrous.
+Les historiques restent complets. Les titres de versions et leurs dates restent dans leur ordre initial.
+Les commandes et identifiants gardent leur orthographe. Les explications anglaises ne promettent pas une interface anglaise.
+
+Contrôle local ciblé : vingt-deux documents, liens de paire, 64 liens locaux et 21 blocs de code originaux vérifiés.
+Les titres et les identifiants techniques ont aussi été comparés.
+Le contrôle de politique, versions et fragments réussit. Ruff et le contrôle d'espacement des différences réussissent.
+Le contrôle global du dépôt signale encore des liens vers les guides DITA et les nouveaux dossiers du manuel.
+Ces fichiers relèvent d'autres lots documentaires. Ce relevé ne déclare pas le dépôt entier validé.
+
+La revue vise des phrases courtes et sépare les actions de livraison.
+Les listes techniques historiques conservent leurs détails; les formules et commandes restent exactes, même longues.
+Cette vérification compare les textes. Elle ne réexécute pas les résultats astronomiques ou les tests applicatifs historiques.
+Aucun essai débutant, audit d'accessibilité rendu, certification STE ou revue ISO formelle n'est revendiqué.
+Ces vérifications restent à consigner séparément. Aucun code, verrou de dépendances ou support Seestar réel n'a été modifié par ce lot.
+
 ## Coordonnées satellitaires SATPOS — validation locale
 
-Plan commité avant code : `4b1e6e9`. Les tests géométriques synthétiques
-vérifient que l'azimut et la hauteur sont ceux du même échantillon accepté :
-maximum hors champ azimutal écarté, filtre solaire et plafond appliqués avant
-sélection. Les azimuts diffèrent entre les instants afin de détecter une
+Plan commité avant code : `4b1e6e9`.
+Les tests géométriques synthétiques vérifient que l'azimut et la hauteur proviennent du même échantillon accepté.
+Ils écartent le maximum hors champ azimutal.
+Ils appliquent le filtre solaire et le plafond avant sélection. Les azimuts diffèrent entre les instants afin de détecter une
 confusion avec la position initiale. Aucun nouveau modèle orbital n'est ajouté.
 
-Cinq nouveaux cas testent les sorties publiques écran/TXT/PDF et le formatage :
-deux décimales, zéro distinct d'une absence, coordonnée partielle ou totalement
-absente, heure locale avec secondes et sélection mixte avec un objet fixe.
+Cinq nouveaux cas testent les sorties publiques écran/TXT/PDF et le formatage.
+Ils vérifient deux décimales, zéro distinct d'une absence et les coordonnées partiellement ou totalement absentes.
+Ils vérifient aussi l'heure locale avec secondes et la sélection mixte avec un objet fixe.
 Le TXT est identique à l'écran et le PDF contient les mêmes coordonnées.
 Les vérifications géométriques et du plafond existantes sont enrichies.
 
@@ -122,10 +180,9 @@ Windows/Python 3.13.6 : **564 tests réussis, trois ignorés, 27 avertissements*
 dont **108 nouveaux tests réussis**. Les cas ignorés et avertissements IERS/ERFA
 restent ceux documentés pour ECC-B; aucun avertissement n'a été masqué.
 Les régressions initiales ont prouvé que altitude et magnitude NaN atteignaient
-l'actualisation avant contrôle. Le correctif vérifie aussi les pas infimes ou
-extrêmes, les budgets exacts 2 000/20 000 et leur dépassement, les fenêtres et
-changements d'heure, les types et priorités de configuration ainsi que les API
-vides des objets fixes, petits corps, satellites et Lune.
+l'actualisation avant contrôle. Le correctif vérifie aussi les pas infimes ou extrêmes et les budgets exacts 2 000/20 000, y compris leur dépassement.
+Il vérifie les fenêtres et changements d'heure, ainsi que les types et priorités de configuration.
+Il vérifie aussi les API vides des objets fixes, petits corps, satellites et Lune.
 
 Les tests interdisent l'appel aux actualisations, météo et calculs lorsqu'un
 réglage est invalide. Ils vérifient la préservation du réglage IERS, des rapports
@@ -169,10 +226,10 @@ sont de type IERS/ERFA déjà documenté; un avertissement IERS supplémentaire 
 du nouveau test d'intégration météo qui exécute les calculs hors couverture.
 Aucun avertissement astronomique n'a été masqué pour obtenir ces résultats.
 
-Les régressions couvrent valeurs nulles, booléens, chaînes et nombres non finis,
-domaines, unités, séries incohérentes, dates/chronologies/doublons, décalages UTC,
-heures civiles ambiguës ou inexistantes, seuils de taille, JSON invalide ou à
-clés dupliquées, pannes de transport, et propagation des erreurs inattendues.
+Les régressions couvrent valeurs nulles, booléens, chaînes, nombres non finis, domaines et unités.
+Elles couvrent les séries incohérentes, dates, chronologies, doublons et décalages UTC.
+Elles couvrent aussi les heures civiles ambiguës ou inexistantes et les seuils de taille.
+Elles vérifient JSON invalide ou à clés dupliquées, pannes de transport et propagation des erreurs inattendues.
 La rosée est vérifiée avec valeurs manquantes décalées et absence de trio complet.
 Les tests de rendu vérifient une vraie désignation Messier dans la liste produite
 malgré une panne météo simulée, ainsi que les valeurs et avertissements partagés
@@ -213,10 +270,9 @@ Le plan détaillé a été commité et publié avant les nouveaux tests et le co
 régressions, les contrôles partagés des fichiers et la revue finale locale.
 
 Windows/Python 3.13.6 : **385 tests réussis, trois ignorés, 26 avertissements**.
-Les 35 nouveaux tests réussis couvrent les sept entrées × deux sorties, les
-chemins équivalents, liens physiques et jonctions simulées, refus avant effets,
-protection Seestar malgré `--overwrite`, remplacement explicite, pannes d'écriture
-TXT/PDF et de publication, et créations concurrentes avant/pendant publication.
+Les 35 nouveaux tests réussis couvrent les sept entrées × deux sorties et les chemins équivalents.
+Ils couvrent liens physiques et jonctions simulées, refus avant effets et protection Seestar malgré `--overwrite`.
+Ils vérifient aussi remplacement explicite, pannes d'écriture TXT/PDF et de publication, et créations concurrentes avant ou pendant publication.
 Les trois cas ignorés sont les deux créations de liens symboliques non
 autorisées localement et le test de FIFO réservé à POSIX. Les avertissements
 IERS/ERFA sont ceux des modèles/dates déjà documentés, sans nouveau masquage.
@@ -325,11 +381,10 @@ Aucune mesure CBAT réelle n'a été récupérée : les pages publiques ont éch
 en TLS/passerelle. Le fichier MPC public a été récupéré localement et son
 empreinte est documentée dans COMET_SOURCE.md.
 
-Les huit catalogues évolutifs sont couverts par le registre de mise à jour,
-avec réseau simulé : modes never/if-stale/force, âges par catalogue/fournisseur,
-configuration et priorité des options, délais invalides, pannes, tailles limites,
-générations tronquées/corrompues, intégrité, publication atomique, repli, dates de
-provenance et isolation des caches mémoire. Les générateurs réels sont exercés
+Le registre de mise à jour couvre les huit catalogues évolutifs avec un réseau simulé.
+Les cas vérifient les modes never/if-stale/force, âges par catalogue/fournisseur, configuration et priorité des options.
+Ils vérifient délais invalides, pannes, tailles limites, générations tronquées ou corrompues et intégrité.
+Ils vérifient aussi publication atomique, repli, dates de provenance et isolation des caches mémoire. Les générateurs réels sont exercés
 sur sources synthétiques; les protections Seestar refusent le cache avant écriture.
 `--offline --update-catalogs force` est testé sur les huit catalogues sans connexion.
 
@@ -340,10 +395,10 @@ vérifiés visuellement. Ruff, liens/versions et contenu wheel/sdist réussis.
 Les essais ne prouvent pas la disponibilité future de chaque service réseau.
 Le disque Seestar réel et GitHub n'ont reçu aucune modification de ce lot.
 
-La wheel finale a été installée dans un environnement distinct (Astropy 8,
-ReportLab 4.5) et exécutée hors du dossier source : huit catalogues sélectionnés
-avec mise à jour forcée mais mode hors ligne prioritaire, puis un rapport de
-trois comètes avec exports TXT/PDF. Aucun cache n'a été créé en mode hors ligne;
+La wheel finale a été installée dans un environnement distinct, avec Astropy 8 et ReportLab 4.5.
+Elle a été exécutée hors du dossier source.
+L'essai sélectionne huit catalogues avec mise à jour forcée, mais le mode hors ligne reste prioritaire.
+Il produit ensuite un rapport de trois comètes avec exports TXT/PDF. Aucun cache n'a été créé en mode hors ligne;
 l'extraction du PDF confirme la magnitude totale et l'état des actualisations.
 
 ## Lot astéroïdes

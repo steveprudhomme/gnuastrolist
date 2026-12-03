@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA 1.3 Base Topic//EN" "basetopic.dtd">
+<topic id="topic-en-tutoriel" xml:lang="en"><title>Tutorial: astronomical catalogues and validation</title><prolog><metadata><othermeta name="source" content="docs/TUTORIEL.en.md" /><othermeta name="source-sha256" content="41bd1728bdbe46426045ddc361fe7f2e746c333a0ed85a11a35917acf64441dc" /></metadata></prolog><body><p><xref href="../fr/TUTORIEL.dita#topic-fr-tutoriel" format="dita">Version française</xref></p><section id="s-find-the-help-you-need" outputclass="heading-level-2"><title>Find the help you need</title><p>The <xref href="../../redaction/README.en.md" format="markdown" scope="local">writing guide</xref> explains how we write project documents in French and English.
+The software still shows French labels. This guide explains them in English.</p><p><image href="../../images/documentation-bilingue.svg"><alt>Synthetic diagram: choose a task, read in either language, and check the result</alt></image></p><p>This is an explanatory diagram, not an application screenshot.
+Choose a task, read matching steps in one language, then check the result.
+Documents serve four needs:</p><ol outputclass="start-1"><li><p>To <ph outputclass="strong">learn</ph>, follow a tutorial, like this page.</p></li><li><p>To <ph outputclass="strong">do a task</ph>, follow a how-to guide, such as <xref href="EXPORTS.dita#topic-en-exports" format="dita">exporting reports</xref>.</p></li><li><p>To <ph outputclass="strong">check a detail</ph>, read a reference, such as <xref href="PARAMETRES.dita#topic-en-parametres" format="dita">parameter limits</xref>.</p></li><li><p>To <ph outputclass="strong">understand why</ph>, read an explanation, such as <xref href="ARCHITECTURE.dita#topic-en-architecture" format="dita">the architecture</xref>.</p></li></ol><p>These four needs follow <ph outputclass="strong">Diátaxis</ph>, a way to organise documentation.
+For a problem, start with <xref href="DEPANNAGE.dita#topic-en-depannage" format="dita">troubleshooting by symptom</xref>.
+The diagram may keep French labels. The reading path and four needs are fully explained above in English.
+Older content is being migrated. See the <xref href="../../redaction/MIGRATION.en.md" format="markdown" scope="local">migration tracker</xref>.
+No beginner trial or full accessibility certification is claimed by this translation.</p></section><section id="s-next-improvements-with-ecc" outputclass="heading-level-2"><title>Next improvements with ECC</title><p>ECC provides methods to prepare, test, and check software changes.
+Each work group has a label, from <ph outputclass="strong">ECC-A</ph> to <ph outputclass="strong">ECC-I</ph>.
+These labels appear in the <xref href="../../../ROADMAP.en.md" format="markdown" scope="local">work list</xref>.</p><p><image href="../../images/parcours-ecc.svg"><alt>Choose an ECC step, carry it out, then check it</alt></image></p><p>This explanatory diagram is not an application screenshot.
+It shows the path from an unfinished step to its implementation and checks.</p><ol outputclass="start-1"><li><p>Ask “What is the next step?”</p></li><li><p>Read the answer naming <ph outputclass="strong">use ECC</ph> and the first unfinished label.</p></li><li><p>Find that label in the work list.</p></li><li><p>After changes, check the tests.</p></li><li><p>Explain the result.</p></li><li><p>Tick a step only when it is finished.</p></li></ol><p><ph outputclass="strong">ECC-A</ph> protects files. <ph outputclass="strong">ECC-B</ph> checks weather. <ph outputclass="strong">ECC-C</ph> checks command settings.
+<ph outputclass="strong">ECC-D</ph> makes installation reproducible. <ph outputclass="strong">ECC-E to ECC-I</ph> check tests, caches, calculations, and guides.
+All nine groups are approved. The boxes show completed changes.
+The roadmap records their integration into the main version.
+Developer details are in the <xref href="../../DEVELOPPEMENT_ECC.en.md" format="markdown" scope="local">ECC guide</xref>.</p></section><section id="s-start-here-prepare-an-evening-step-by-step" outputclass="heading-level-2"><title>Start here: prepare an evening, step by step</title></section><section id="s-get-the-same-tools-with-ecc-d" outputclass="heading-level-3"><title>Get the same tools with ECC-D</title><p>An <ph outputclass="strong">environment</ph> is a box containing the software's tools.
+A <ph outputclass="strong">lock file</ph> lists their exact versions.
+This prevents another program's tools from changing our result.</p><p><image href="../../images/environnement-ecc-d.svg"><alt>Create an isolated box using the correct tool list</alt></image></p><p>The diagram is explanatory. It shows a version list leading to an isolated environment and checks.</p><ol outputclass="start-1"><li><p>With someone who knows Python, choose the Windows or Linux list.</p></li><li><p>Create a new box in <ph outputclass="code">local</ph> on the computer, outside the photo disk.</p></li><li><p>Install the selected list.</p></li><li><p>Check the tests before preparing your evening.</p></li></ol><p>The <xref href="../../../requirements/README.en.md" format="markdown" scope="local">installation commands</xref> are in the developer guide.</p></section><section id="s-check-settings-with-ecc-c" outputclass="heading-level-3"><title>Check settings with ECC-C</title><p><ph outputclass="strong">Settings</ph> tell the software where and when to look.
+The <ph outputclass="strong">step</ph> is the time between two calculations.
+A ten-minute step means calculating a position every ten minutes, then checking the interval's end too.</p><p><image href="../../images/parametres-ecc-c.svg"><alt>Check settings before preparing the report</alt></image></p><p>This is a synthetic explanatory diagram, not a screenshot.
+It shows settings being checked before downloads or report creation.</p><ol outputclass="start-1"><li><p>Start with the usual step: <ph outputclass="code">--sample-minutes 10</ph>.</p></li><li><p>If the program reports too many instants, increase this number or shorten the interval.</p></li><li><p>If a setting is invalid, correct the command.</p></li><li><p>Use ordinary numbers, such as <ph outputclass="code">45</ph>, <ph outputclass="code">-73.68</ph>, and <ph outputclass="code">10</ph>.</p></li></ol><p>A smaller step requires more calculations.
+The software rejects invalid settings before downloading catalogues or writing a report. It keeps the older report.
+Do not use <ph outputclass="code">nan</ph> or <ph outputclass="code">inf</ph>. They do not give usable values for your observation.
+Over one hour, a one-minute step gives 61 instants, including start and end.
+Limits are 2,000 instants for slow objects and 20,000 for fast satellites.
+Displaying only three rows does not reduce these calculations.
+The <xref href="PARAMETRES.dita#topic-en-parametres" format="dita">developer details</xref> explain the limits.</p></section><section id="s-understand-incomplete-weather-with-ecc-b" outputclass="heading-level-3"><title>Understand incomplete weather with ECC-B</title><p>Sometimes a weather service sends an empty cell or an incorrect value.
+The software keeps what it can read and shows a <ph outputclass="strong">warning</ph>, a message explaining what is missing.
+A dash does not mean zero.</p><p><image href="../../images/meteo-fiable-ecc-b.svg"><alt>Compare temperature, dew point, and humidity from the same hour</alt></image></p><p>This diagram uses invented values. It is not a real forecast.
+It shows that dew checks use three values from one time, never values borrowed from different hours.</p><ol outputclass="start-1"><li><p>Read values and warnings in the terminal, TXT, or PDF.</p></li><li><p>For dew, check temperature, dew point, and humidity at the same hour.</p></li><li><p>If one is missing, leave the set incomplete.</p></li><li><p>If solar times are missing, read the warning about fallback periods.</p></li></ol><p>The <ph outputclass="strong">dew point</ph> is the temperature at which water in the air can begin forming drops.
+The software does not borrow a missing value from another hour.
+Without a complete set, it leaves risk unknown rather than calling it low.
+Fallback periods are 20:00–23:00 and 03:00–06:00.
+They do not necessarily match real night and dawn.
+Recognised service errors do not prevent preparation of the sky list.
+<ph outputclass="code">--offline</ph> always allows work without requesting weather online.
+The <xref href="METEO.dita#topic-en-meteo" format="dita">weather guide</xref> explains the checks.</p></section><section id="s-protect-files-with-ecc-a" outputclass="heading-level-3"><title>Protect files with ECC-A</title><p>A <ph outputclass="strong">report</ph> is the file containing your sky list.
+An <ph outputclass="strong">input</ph> is a file the software reads to do its work.
+Do not save a report over an input.</p><p><image href="../../images/exports-proteges-ecc-a.svg"><alt>Create a new report or replace an older one without touching photos</alt></image></p><p>This diagram explains choices. It shows no real photo or screenshot.
+It separates new reports, deliberate replacement, and protected inputs or photos.</p><ol outputclass="start-1"><li><p>Store reports in <ph outputclass="code">local</ph> on the computer, as in the example below.</p></li><li><p>Give TXT and PDF different names, such as <ph outputclass="code">soiree.txt</ph> and <ph outputclass="code">soiree.pdf</ph>.</p></li><li><p>If a report already exists, choose a new name to keep both evenings.</p></li><li><p>Before deliberate replacement, check filenames with someone who understands files.</p></li><li><p>Add <ph outputclass="code">--overwrite</ph> only when you want to replace those older reports.</p></li></ol><p>Do not use a catalogue or settings filename as an output.
+New names could be <ph outputclass="code">soiree-2.txt</ph> and <ph outputclass="code">soiree-2.pdf</ph>.
+<ph outputclass="code">--overwrite</ph> allows replacement. It does not protect a personal document mistakenly chosen as a report.
+The software prepares each report beside its destination before publishing it.
+If preparation fails, it keeps the older file.
+TXT and PDF are published separately: one can succeed while the other fails.
+Even with <ph outputclass="code">--overwrite</ph>, declared inputs and photos in the protected Seestar folder are never replaced.
+Keep outputs on the computer, outside the USB disk.
+The <xref href="EXPORTS.dita#topic-en-exports" format="dita">complete rules</xref> give further details.</p><p>GNU Astrolist prepares a list of objects to observe in the sky.
+A <ph outputclass="strong">catalogue</ph> is a list of names and positions. Messier, Caldwell, and NGC are three such lists.
+One object can have two names, such as M31 and NGC224.
+The program puts them on one row when it knows they identify the same object.</p><p><image href="../../images/premiers-pas.svg"><alt>Three steps to prepare your evening</alt></image></p><p>This explanatory diagram shows no personal photo.
+Its steps are opening the project, choosing lists and photo folder, then reading the report.</p></section><section id="s-1-open-the-project-folder" outputclass="heading-level-3"><title>1. Open the project folder</title><p>If needed, follow <xref href="INSTALL.dita#topic-en-install" format="dita">installation instructions</xref> with someone who knows how to install software.
+The next steps use PowerShell, a window where you can paste commands.</p><ol outputclass="start-1"><li><p>Open PowerShell in the project folder on the computer.</p></li><li><p>Check that this is not the photo disk.</p></li><li><p>Create the report folder:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">New-Item -ItemType Directory -Force local
+</pre></li></ol><p>If the window shows <ph outputclass="code">E:\MyWorks</ph>, stop. Open the correct folder instead.
+We create no folder on the photo disk.
+Expected result: <ph outputclass="code">local</ph> exists on the computer. It is not the Seestar disk.
+All reports must stay on the computer, outside the photo disk.</p></section><section id="s-2-choose-lists-and-photo-folder" outputclass="heading-level-3"><title>2. Choose lists and photo folder</title><p>The command below is an example for Laval.
+Its date is an example, not a request to use that exact evening.</p><ol outputclass="start-1"><li><p>Replace <ph outputclass="code">2026-08-15</ph> with your date in year-month-day form.</p></li><li><p>If you observe elsewhere, change latitude and longitude with someone who knows your site.</p></li><li><p>Adapt the photo path if your disk has a different letter.</p></li><li><p>Run the adapted command:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\python -m gnu_astrolist --date 2026-08-15 --time-range 21:00-02:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 15 --az-max 180 --min-altitude 20 --objects messier caldwell ngc --offline --max-magnitude 8 --limit 20 --seestar-path "E:\MyWorks" --output-txt local/soiree.txt --output-pdf local/soiree.pdf
+</pre></li></ol><p><ph outputclass="code">21:00-02:00</ph> means 21:00 until 02:00 the next day.
+The <ph outputclass="strong">time zone</ph> identifies local time.
+Useful command parts:</p><simpletable><sthead><stentry>Command part</stentry><stentry>Meaning</stentry></sthead><strow><stentry><ph outputclass="code">--objects messier caldwell ngc</ph></stentry><stentry>Use all three lists together.</stentry></strow><strow><stentry><ph outputclass="code">--seestar-path "E:\MyWorks"</ph></stentry><stentry>Check this photo folder. Change the path if your disk has another letter.</stentry></strow><strow><stentry><ph outputclass="code">--offline</ph></stentry><stentry>Work without requesting weather online.</stentry></strow><strow><stentry><ph outputclass="code">--limit 20</ph></stentry><stentry>Display at most 20 rows.</stentry></strow><strow><stentry><ph outputclass="code">--max-magnitude 8</ph></stentry><stentry>Keep objects meeting this published brightness limit. Smaller numbers mean brighter objects.</stentry></strow><strow><stentry><ph outputclass="code">--az-min 15 --az-max 180</ph></stentry><stentry>Choose sky directions to search.</stentry></strow><strow><stentry><ph outputclass="code">--min-altitude 20</ph></stentry><stentry>Avoid objects too close to the horizon.</stentry></strow><strow><stentry><ph outputclass="code">--max-altitude 80</ph></stentry><stentry>Set an 80° search ceiling.</stentry></strow><strow><stentry><ph outputclass="code">--output-pdf local/soiree.pdf</ph></stentry><stentry>Store the PDF report on the computer.</stentry></strow></simpletable><p>With a brightness limit, an object missing that value is excluded.
+To retain all objects, remove <ph outputclass="code">--max-magnitude 8</ph>.
+To remove the variable-star limit too, use <ph outputclass="code">--all-magnitudes</ph>.
+The program checks Seestar filenames and file sizes.
+It changes no photo and writes no report to that disk.
+Do not replace <ph outputclass="code">local/soiree.pdf</ph> with an output path on the photo disk.
+If the disk is disconnected, the program shows an error.</p><ol outputclass="start-1"><li><p>Check the cable.</p></li><li><p>Check the path.</p></li><li><p>Retry the command.</p></li></ol><p>To work without that disk, remove <ph outputclass="code">--seestar-path "E:\MyWorks"</ph> from the command.</p></section><section id="s-choose-a-maximum-altitude" outputclass="heading-level-3"><title>Choose a maximum altitude</title><p><image href="../../images/plafond-hauteur.svg"><alt>Explanatory diagram: search between 20 and 80 degrees</alt></image></p><p>The <ph outputclass="strong">zenith</ph> is the point directly overhead. Its altitude is 90°.
+Some telescopes have difficulty pointing there.
+Choose a ceiling suited to your instrument; 80° is an example.
+The synthetic diagram shows a lower boundary of 20°, an upper boundary of 80°, and their centre at 50°.</p><ol outputclass="start-1"><li><p>Keep a lower limit, for example <ph outputclass="code">--min-altitude 20</ph>.</p></li><li><p>Add <ph outputclass="code">--max-altitude 80</ph>.</p></li><li><p>Read <ph outputclass="code">Champ de vision</ph> (“field of view”) in the result.</p></li></ol><p>The zone now runs from 20° to 80°. TXT and PDF show the same limits.
+Without this option, the ceiling stays at 90°.
+Copy this example without a photo disk or weather request:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\python -m gnu_astrolist --date 2026-11-17 --time-range 21:00-22:00 --lat 45 --lon 0 --az-min 0 --az-max 360 --min-altitude 20 --max-altitude 80 --objects messier --offline --limit 20
+</pre><p>Change date and site for your evening.
+Do not add <ph outputclass="code">--alt-center</ph> with this new ceiling. That advanced setting would move the field.
+An object can enter the zone, then leave it.
+Being listed does not mean staying below 80° throughout a photograph.
+The program controls no telescope and touches no photos.</p></section><section id="s-3-read-the-result" outputclass="heading-level-3"><title>3. Read the result</title><ol outputclass="start-1"><li><p>Read the result in the window.</p></li><li><p>Find <ph outputclass="code">soiree.txt</ph> and <ph outputclass="code">soiree.pdf</ph> in <ph outputclass="code">local</ph>.</p></li><li><p>Open the PDF to read the formatted report.</p></li></ol><simpletable><sthead><stentry>French Seestar column</stentry><stentry>How to read it</stentry></sthead><strow><stentry>Fait (empilé)</stentry><stentry>An image combining several exposures was found.</stentry></strow><strow><stentry>Brutes seules</stentry><stentry>Individual exposures were found, but no combined image.</stentry></strow><strow><stentry>Brutes (incomplet)</stentry><stentry>Exposures were found, but part of the folder could not be read.</stentry></strow><strow><stentry>Non trouvé</stentry><stentry>No recognised image was found for this name.</stentry></strow><strow><stentry>Indéterminé</stentry><stentry>The program could not check everything, so it cannot answer.</stentry></strow></simpletable><p><ph outputclass="code">Non trouvé</ph> does not mean “never photographed”. Another name or storage location can escape the search.
+<ph outputclass="code">Fait</ph> does not mean the image succeeded: you still need to inspect it.
+Detailed examples below are invented for tests or clearly identified as trials.</p></section><section id="s-add-artificial-satellites-and-debris" outputclass="heading-level-2"><title>Add artificial satellites and debris</title><p>An <ph outputclass="strong">artificial satellite</ph> is an object built and sent into space.
+<ph outputclass="strong">Debris</ph> can be a detached piece. An old rocket stage is also an object that can be tracked.
+They move quickly across our sky.</p><p><image href="../../images/satellites-identites.svg"><alt>Identity, description, UN register, and calculated path</alt></image></p><p>This explanatory diagram shows no real administrative record.
+It separates international identity, SATCAT description, UN registration, and orbital calculation.</p></section><section id="s-1-choose-objects" outputclass="heading-level-3"><title>1. Choose objects</title><ol outputclass="start-1"><li><p>In the computer's project folder, create <ph outputclass="code">local</ph> as at the start of this guide.</p></li><li><p>Copy this Laval example:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\python -m gnu_astrolist --date 2026-11-17 --time-range 21:00-21:20 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 0 --az-max 360 --min-altitude 10 --objects satellites debris --satellite-step-seconds 5 --offline --limit 5 --output-txt local/satellites.txt --output-pdf local/satellites.pdf
+</pre></li></ol><p><ph outputclass="code">satellites</ph> requests payloads. <ph outputclass="code">debris</ph> adds pieces and rocket bodies.
+The program contains an initial selection, not every object worldwide.
+You can combine these lists with Messier or comets.</p></section><section id="s-2-understand-names-and-passages" outputclass="heading-level-3"><title>2. Understand names and passages</title><p><ph outputclass="strong">COSPAR</ph> gives an international identifier to a launched piece.
+<ph outputclass="strong">SATCAT/NORAD</ph> gives it a number and description.
+The <ph outputclass="strong">UN register</ph> keeps registration information. These are different roles.
+Recent orbital numbers are needed to find the object's place in the sky.
+The program uses them with a method called <ph outputclass="strong">SGP4</ph>.
+In this example, it checks every five seconds.
+A time cell states when the retained position was calculated. It does not guarantee a continuous passage.
+If numbers are too old, the program excludes them and reports this.</p></section><section id="s-3-understand-whether-you-might-see-it" outputclass="heading-level-3"><title>3. Understand whether you might see it</title></section><section id="s-read-its-direction-at-the-stated-time" outputclass="heading-level-4"><title>Read its direction at the stated time</title><p><image href="../../images/satellite-position.svg"><alt>Explanatory diagram with synthetic coordinates</alt></image></p><ol outputclass="start-1"><li><p>Read <ph outputclass="strong">Instant position (local)</ph>, the time in your selected time zone.</p></li><li><p>Read <ph outputclass="strong">Azimut à cet instant</ph>, the direction at that time.</p></li><li><p>Read <ph outputclass="strong">Hauteur à cet instant</ph>, the angle above the horizon at that time.</p></li><li><p>For the invented diagram example at <ph outputclass="strong">18:33:10</ph>, look southwest at azimuth <ph outputclass="strong">231.46°</ph>, altitude <ph outputclass="strong">62.72°</ph>.</p></li><li><p>Use these numbers to prepare framing.</p></li></ol><p>Azimuth is 0° north, 90° east, 180° south, and 270° west.
+Altitude is 0° at the horizon and 90° directly overhead.
+The diagram's values are synthetic, not a real passage prediction.
+The satellite moves quickly. The program neither tracks it with your telescope nor guarantees a photograph.
+These coordinates appear on screen and in text/PDF files.
+The displayed point is the highest calculated point that meets your settings.
+If your ceiling is 80°, a higher point will not be chosen.
+A dash means the coordinate is unavailable.</p><p>An object can cross the field while in Earth's shadow!
+Add <ph outputclass="code">--satellite-optical-only</ph> to retain sunlit instants when the Sun is low enough at your site.
+Its brightness remains unknown. Visibility is not guaranteed.
+To retain objects with missing brightness, remove any <ph outputclass="code">--max-magnitude</ph> setting.</p><ol outputclass="start-1"><li><p>To seek a newer copy at startup, remove <ph outputclass="code">--offline</ph>.</p></li><li><p>Add <ph outputclass="code">--update-catalogs if-stale --catalog-age satellites=6</ph>.</p></li></ol><p>The provider limits request frequency. An error can require a pause; do not retry in a loop.
+New lists stay on the computer.</p></section><section id="s-4-understand-registration-and-older-photos" outputclass="heading-level-3"><title>4. Understand registration and older photos</title><p>The UN register does not give tonight's satellite position.
+No real excerpt is supplied with the program.
+Someone with an authorised excerpt can prepare the local file described in the <xref href="SATELLITES.dita#topic-en-satellites" format="dita">guide</xref>.
+Without data, the program reports unknown status. That does not mean the object is unregistered.
+For Seestar, <ph outputclass="code">NORAD25544</ph> or <ph outputclass="code">1998-067A</ph> is precise.
+A bare number or shared name is insufficient.
+The photo disk stays read-only. Reports go in <ph outputclass="code">local</ph> on the computer.</p></section><section id="s-choose-when-to-refresh-lists" outputclass="heading-level-2"><title>Choose when to refresh lists</title><p>Sky lists change. Numbers describing comet paths are particularly important.
+You can ask the program to check their age at each launch.</p><p><image href="../../images/catalogues-mise-a-jour.svg"><alt>Check lists at startup using your chosen delays</alt></image></p><p>This explanatory diagram shows no private data.
+It shows a startup age check, a validated new copy when needed, and the older valid copy after a failure.</p><ol outputclass="start-1"><li><p>Add <ph outputclass="code">--update-catalogs if-stale</ph> to your usual command.</p></li><li><p>For comets, add <ph outputclass="code">--catalog-age comets=24</ph> to choose 24 hours.</p></li><li><p>For Bayer stars, optionally add <ph outputclass="code">--catalog-age bayer=720</ph> to choose 720 hours, or 30 days.</p></li><li><p>To allow Internet access, remove <ph outputclass="code">--offline</ph>.</p></li><li><p>Read the report notes.</p></li></ol><p><ph outputclass="code">if-stale</ph> means “request a new list only if my copy is too old”.
+Settings work for all offered catalogues.
+To stay offline, keep <ph outputclass="code">--offline</ph>. No new list is downloaded, even with <ph outputclass="code">force</ph>.
+Notes explain whether a recent copy existed, a new copy passed checks, or the older copy was retained.
+Checks happen only at startup. They do not continue after the program closes.
+New lists go in <ph outputclass="code">local/catalog-cache</ph> on the computer, never in the Seestar photo folder.
+An Internet failure must not replace a good copy with a broken file.
+With someone who knows settings files, prepare a configuration to avoid retyping everything.
+The <xref href="CATALOG_UPDATES.dita#topic-en-catalog_updates" format="dita">update guide</xref> gives an example and explains each source's delays.</p></section><section id="s-add-comets" outputclass="heading-level-2"><title>Add comets</title><p>A <ph outputclass="strong">comet</ph> is a small world that can release gas and dust near the Sun.
+It moves among the stars. Its brightness can change greatly.</p><p><image href="../../images/cometes-sources.svg"><alt>Keep MPC paths separate from dated CBAT observations</alt></image></p><p>This diagram explains source roles. It shows no real measurement.
+MPC supports predicted motion; CBAT/ICQ adds separate observations with their own dates and sources.</p></section><section id="s-1-request-the-comet-list" outputclass="heading-level-3"><title>1. Request the comet list</title><ol outputclass="start-1"><li><p>In the computer's project folder, create <ph outputclass="code">local</ph> as at the start of this guide.</p></li><li><p>Copy this Laval example:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\python -m gnu_astrolist --date 2026-11-17 --time-range 21:00-22:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 0 --az-max 360 --min-altitude 10 --objects comets --max-magnitude 18 --offline --limit 20 --output-txt local/cometes.txt --output-pdf local/cometes.pdf
+</pre></li></ol><p>To mix lists, use, for example, <ph outputclass="code">--objects comets asteroids messier</ph>.
+To request newer orbits at startup, remove <ph outputclass="code">--offline</ph>.
+Then add <ph outputclass="code">--update-catalogs if-stale --catalog-age comets=24</ph>.</p></section><section id="s-2-read-the-result" outputclass="heading-level-3"><title>2. Read the result</title><p>The <ph outputclass="strong">MPC</ph> supplies numbers describing the path.
+The program calculates position and brightness for small moments throughout the evening.
+<ph outputclass="strong">≈</ph> means “approximately”. A comet's <ph outputclass="strong">total</ph> brightness is not a measurement in the stars' V band.
+The report states this distinction.
+Some orbits are too old or lack an epoch, their reference date.
+They are not used. The report gives the excluded count.
+A recent download alone does not make old numbers reliable.</p></section><section id="s-3-understand-the-cbat-supplement" outputclass="heading-level-3"><title>3. Understand the CBAT supplement</title><p>The <ph outputclass="strong">CBAT</ph> publishes astronomical announcements and links to ICQ brightness observations.
+An observation states what was seen <ph outputclass="strong">on a specific date</ph>.
+It is not automatically true tonight.
+The site could not be read during this work. No real CBAT measurement is therefore supplied.
+Someone with an authorised excerpt can prepare a local file and add <ph outputclass="code">--cbat-file local/cbat.csv</ph>.
+The <xref href="COMETS.dita#topic-en-comets" format="dita">comet guide</xref> describes its format.
+The measurement appears beside the prediction, with its date and source. The two are not mixed.
+For Seestar, use a full identifier such as <ph outputclass="code">161P</ph> or <ph outputclass="code">C_2023_A3</ph>.
+<ph outputclass="code">ATLAS</ph> alone is insufficient: several comets share that name.
+The photo disk stays read-only. Reports remain in <ph outputclass="code">local</ph>.</p></section><section id="s-search-for-asteroids-a-moving-list" outputclass="heading-level-2"><title>Search for asteroids: a moving list</title><p>An <ph outputclass="strong">asteroid</ph> is a small world orbiting the Sun.
+It changes position among the stars, so its place must be recalculated during the evening.</p><p><image href="../../images/asteroides.svg"><alt>Asteroids move through the chosen field</alt></image></p><p>This is an explanatory drawing, not a real sky map.
+It shows positions being recalculated as an asteroid moves through the field.</p></section><section id="s-1-choose-the-list" outputclass="heading-level-3"><title>1. Choose the list</title><p>The program contains the first 1,000 numbered asteroids.
+Number 1 is Ceres; number 4 is Vesta. These are not all known asteroids.</p><ol outputclass="start-1"><li><p>Open the project folder on the computer.</p></li><li><p>Create <ph outputclass="code">local</ph> as at the start of this tutorial.</p></li><li><p>Copy this command:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\python -m gnu_astrolist --date 2026-11-17 --time-range 21:00-22:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 0 --az-max 360 --min-altitude 10 --objects asteroids --max-magnitude 10 --offline --limit 20 --output-txt local/asteroides.txt --output-pdf local/asteroides.pdf
+</pre></li></ol><p>This evening is an example for Laval.
+Directions <ph outputclass="code">0</ph> to <ph outputclass="code">360</ph> mean “all around us”.
+To restore your usual field, use your own directions.
+To add Messier objects, use <ph outputclass="code">--objects asteroids messier</ph>.</p></section><section id="s-2-read-brightness-and-time" outputclass="heading-level-3"><title>2. Read brightness and time</title><p><ph outputclass="strong">Magnitude</ph> is a number describing brightness. A smaller number means brighter.
+<ph outputclass="strong">≈</ph> means “approximately”: brightness is estimated.
+The <ph outputclass="strong">Instant V estimée (local)</ph> column gives the time associated with that estimate.
+The program retains an object only if it is bright enough while inside the chosen sky region.
+Seasonal-date cells remain empty for these objects. This calculation is not yet offered for asteroids.
+An empty rise/set cell means no crossing was found in the requested hours.</p></section><section id="s-3-keep-elements-current" outputclass="heading-level-3"><title>3. Keep elements current</title><p><ph outputclass="strong">Orbital elements</ph> are numbers describing the path. They age.
+With the supplied copy, choose an evening between June 2025 and early June 2027, avoiding boundary days.
+If newer elements are requested, someone familiar with catalogues can prepare a local JPL file.
+Then add <ph outputclass="code">--asteroids-file local/orbites-sbdb.json</ph>.
+The <xref href="ASTEROIDS.dita#topic-en-asteroids" format="dita">detailed guide</xref> explains the format and exact dates.
+Calculations remain approximate.
+For precise telescope pointing, also check the position in JPL Horizons with someone who knows that service.
+To search older photos, add <ph outputclass="code">--seestar-path "E:\MyWorks"</ph>.
+<ph outputclass="strong">MPC4</ph> means Vesta. <ph outputclass="strong">M4</ph> is a different object in the Messier catalogue!
+The photo disk stays read-only. Reports remain in <ph outputclass="code">local</ph> on the computer.</p></section><section id="s-choose-bayer-and-flamsteed-names" outputclass="heading-level-2"><title>Choose Bayer and Flamsteed names</title><p><image href="../../images/bayer-flamsteed.svg"><alt>Vega with its two labels</alt></image></p><p>A star can have several names.
+<ph outputclass="strong">Bayer</ph> uses, among other things, a Greek letter: <ph outputclass="code">α Lyr</ph> is read “alpha in Lyra”.
+<ph outputclass="strong">Flamsteed</ph> uses a number: the same star is also <ph outputclass="code">3 Lyr</ph>.
+Its common name is Vega. <ph outputclass="code">Lyr</ph> is a short code for the constellation Lyra, a sky region.
+You do not need to type Greek letters. The program writes them for you.
+HYG is the reference list used for these stars.
+The diagram explains these two labels for one star. It is not a Seestar photograph.</p><ol outputclass="start-1"><li><p>In the project installed on your computer, copy this command:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\python -m gnu_astrolist --date 2026-11-17 --time-range 21:00-22:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 0 --az-max 360 --min-altitude 20 --objects bayer flamsteed --offline --limit 3
+</pre></li><li><p>Change the example date and Laval location for your evening.</p></li></ol><p>For one list, replace <ph outputclass="code">bayer flamsteed</ph> with <ph outputclass="code">bayer</ph> or <ph outputclass="code">flamsteed</ph>.
+You can also add <ph outputclass="code">messier</ph> or <ph outputclass="code">ngc</ph> after <ph outputclass="code">--objects</ph>.
+Both labels of one HYG record are combined, without counting that record twice.
+In this recorded real local trial, 1,414 records crossed the chosen field:</p><simpletable><sthead><stentry>Report label</stentry><stentry>Common name</stentry><stentry>Reference brightness</stentry></sthead><strow><stentry>α Lyr / 3 Lyr</stentry><stentry>Vega</stentry><stentry>0.03</stentry></strow><strow><stentry>α Aur / 13 Aur</stentry><stentry>Capella</stentry><stentry>0.08</stentry></strow><strow><stentry>α Ori / 58 Ori</stentry><stentry>Betelgeuse</stentry><stentry>0.45</stentry></strow></simpletable><p>These numbers come from a reference list, not measurements of tonight's sky.
+Some stars vary in brightness. The image above is an explanatory drawing, not a Seestar photograph.
+With <ph outputclass="code">--seestar-path</ph>, the program recognises <ph outputclass="code">Alp Lyr</ph>, <ph outputclass="code">alpha Lyr</ph>, <ph outputclass="code">α Lyr</ph>, <ph outputclass="code">3 Lyr</ph>, and HYG's exact common name.
+For nearby stars sharing a label, a photo with only that name gives <ph outputclass="code">Indéterminé (nom partagé)</ph>.
+This means “undetermined: shared name”. The program does not guess which star was photographed.
+Disk protection is unchanged: no photo is modified.</p></section><section id="s-details-for-checking-the-work" outputclass="heading-level-3"><title>Details for checking the work</title><p>The plan was committed before code (<ph outputclass="code">691f039</ph>), then extended for Greek fonts (<ph outputclass="code">d5c94af</ph>).
+The HYG source is kept locally with its hash, an integrity fingerprint.
+Both catalogues are generated offline from that copy.
+The Vera font did not preserve Greek PDF names. DejaVu Sans and its licence are now bundled.
+Tests check these letters in text extracted from the PDF.
+Historical local validation recorded 102 passing tests, one symbolic-link test skipped for lack of permission, and thirteen IERS warnings.
+Software archives and an installation outside the source tree were checked.
+The example report was generated without opening the real Seestar disk.
+Astronomical warnings are not hidden. Reference data do not become observations.</p></section><section id="s-further-details-operation-and-validation-history" outputclass="heading-level-2"><title>Further details: operation and validation history</title><p>The following sections retain details for checking the work and improving the program.
+Recorded counts and results are historical. This translation does not claim new test runs or new remote checks.</p></section><section id="s-prepare-a-fresh-copy-for-automated-tests" outputclass="heading-level-3"><title>Prepare a fresh copy for automated tests</title><p>Tests use fake photos in a temporary project folder.
+On a fresh copy, the containing folder does not exist yet.
+Preparation therefore creates <ph outputclass="code">.pytest_cache</ph>, then runs tests in <ph outputclass="code">.pytest_cache/ci-tmp</ph>.
+This is like preparing an empty box before storing game cards.
+The box stays in the project. The real photo disk stays read-only.
+This was corrected after a GitHub trial on a fresh copy.
+A long folder path can also split a sentence across two PDF lines.
+The PDF test allows that line wrapping while still checking displayed words and statuses.</p></section><section id="s-mark-existing-seestar-acquisitions" outputclass="heading-level-2"><title>Mark existing Seestar acquisitions</title><p><image href="../../images/seestar-lecture-seule.svg"><alt>Read-only Seestar diagram</alt></image></p><p>The diagram and filename examples below are synthetic.
+They show names and metadata flowing from a read-only source to reports stored on the computer.
+The plan was recorded in commit <ph outputclass="code">a52ad62</ph> before this option was developed.</p><pre xml:space="preserve" outputclass="codeblock language-powershell">gnu-astrolist --date 2026-08-15 --time-range 21:00-02:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 15 --az-max 180 --min-altitude 20 --objects messier ngc --offline --max-magnitude 8 --limit 20 --seestar-path "E:\MyWorks" --output-txt local/soiree.txt --output-pdf local/soiree.pdf
+</pre><p>Create <ph outputclass="code">local/</ph> on the project disk first.
+The software rejects exports to protected archives, even through a relative path or resolved link.
+The temporary PDF stays beside its authorised output destination.
+In the synthetic test scenario:</p><simpletable><sthead><stentry>Synthetic acquisition</stentry><stentry>Report row</stentry><stentry>Expected status</stentry></sthead><strow><stentry><ph outputclass="code">Stacked_20_M 31_10.0s_LP_20260815-210000.fit</ph></stentry><stentry>M31 / NGC224</stentry><stentry>Fait (empilé)</stentry></strow><strow><stentry><ph outputclass="code">Light_NGC 869_10.0s_LP_20260815-210000.fit</ph></stentry><stentry>NGC869</stentry><stentry>Brutes seules</stentry></strow><strow><stentry>No recognised file</stentry><stentry>NGC884</stentry><stentry>Non trouvé</stentry></strow><strow><stentry>Unreadable folder without found evidence</stentry><stentry>Affected object</stentry><stentry>Indéterminé</stentry></strow></simpletable><p>Tests check matching statuses on screen, in TXT, and in PDF-extracted text.
+Personal filenames are not added to the repository.
+An authorised manual trial scanned the real MyWorks using names and metadata only.
+Its reports remain in Git-ignored <ph outputclass="code">local/</ph>.
+That trial created no cache or output on the Seestar disk.
+The <xref href="SEESTAR.dita#topic-en-seestar" format="dita">Seestar documentation</xref> describes recognised filename patterns, aliases, and limits.
+Status does not validate acquisition quality.
+Historical local validation recorded 89 passing tests, one symbolic-link creation test skipped for Windows permissions, and ten IERS warnings.
+Junction behaviour was tested separately through Windows attributes.
+Software archives and an installation outside the source tree were checked.
+Distributions contain no personal acquisition data.</p></section><section id="s-combine-several-catalogues-in-one-command" outputclass="heading-level-2"><title>Combine several catalogues in one command</title><p><image href="../../images/multiple-catalogues.svg"><alt>Multiple-catalogue selection diagram</alt></image></p><p>This diagram describes the procedure and bundled data counts. It is not a screenshot.
+It shows explicit designation grouping before brightness filtering, geometry, sorting, and report display.
+The plan was recorded in commit <ph outputclass="code">02b5c55</ph> before development.</p><pre xml:space="preserve" outputclass="codeblock language-powershell">gnu-astrolist --date 2026-08-15 --time-range 21:00-02:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 15 --az-max 180 --min-altitude 20 --objects messier caldwell ngc --offline --max-magnitude 8 --limit 3
+</pre><p>This recorded real local run found <ph outputclass="strong">80 entries</ph>, with three rows displayed:</p><simpletable><sthead><stentry>Object and aliases</stentry><stentry>V magnitude</stentry><stentry>Retained value's source</stentry></sthead><strow><stentry>M45</stentry><stentry>1.2</stentry><stentry>OpenNGC</stentry></strow><strow><stentry>M31 / NGC224</stentry><stentry>3.44</stentry><stentry>SIMBAD</stentry></strow><strow><stentry>NGC869</stentry><stentry>3.7</stentry><stentry>OpenNGC</stentry></strow></simpletable><p>Before brightness filtering and geometric selection, 8,317 Messier/Caldwell/NGC records become 8,115 by grouping identical designations.
+Values from the priority record are kept.
+Missing values are not silently filled from another record.
+This choice happens before magnitude filtering.
+Groups and components remain distinct. GCVS is not position-matched to deep-sky objects.
+To include variable stars, add <ph outputclass="code">variable_stars</ph> after <ph outputclass="code">--objects</ph>.
+Without an explicit filter, only variables retain a maximum-brightness V limit of 8.
+To remove that limit too, use <ph outputclass="code">--all-magnitudes</ph>.
+The report header describes the limit actually used for each catalogue.
+<ph outputclass="code">--objects messier --objects ngc</ph> produces the same selection as <ph outputclass="code">--objects messier ngc</ph>.
+TXT/PDF exports display the same names and aliases.
+Historical validation recorded 75 passing tests, eight IERS warnings, and successful Ruff, structure, and distribution checks.
+The installed package was tried outside the source folder without a network connection.
+Astronomical precision warnings remain visible. These tests do not validate source measurements.</p></section><section id="s-use-the-new-general-catalogue" outputclass="heading-level-2"><title>Use the New General Catalogue</title><p><image href="../../images/ngc-selection.svg"><alt>Local NGC catalogue selection diagram</alt></image></p><p>This diagram explains the real counts of the pinned OpenNGC copy.
+It is neither a screenshot nor a sky observation.
+It shows the local source being selected into usable NGC entries and report output.
+Commit <ph outputclass="code">3651c6e</ph> recorded the NGC plan before development.</p><pre xml:space="preserve" outputclass="codeblock language-powershell">gnu-astrolist --date 2026-08-15 --time-range 21:00-02:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 15 --az-max 180 --min-altitude 20 --objects ngc --offline --limit 3
+</pre><p>For known V magnitudes ≤ 8 only, add <ph outputclass="code">--max-magnitude 8</ph>.
+For sources, add <ph outputclass="code">--details</ph>.
+After creating <ph outputclass="code">local/</ph>, add <ph outputclass="code">--output-txt local/ngc.txt --output-pdf local/ngc.pdf</ph> to export.
+NGC is larger than Messier.
+<ph outputclass="code">--limit</ph> reduces output, but all candidates are calculated before this final display filter.
+The 8,098 entries include subcomponents.
+They do not represent 8,098 historical numbers or independent physical objects.
+A group and its members can coexist.
+The <xref href="../../../src/gnu_astrolist/data/NGC_SOURCE.md" format="markdown" scope="local">NGC notice</xref> documents these conventions.
+Reconstruction uses only the available local OpenNGC file, with its expected hash.</p><p>Recorded real result of the command above, without a magnitude limit: <ph outputclass="strong">1,975 entries found</ph>, three displayed.</p><simpletable><sthead><stentry>Object</stentry><stentry>OpenNGC type</stentry><stentry>Constellation</stentry><stentry>OpenNGC V magnitude</stentry></sthead><strow><stentry>NGC224</stentry><stentry>G</stentry><stentry>And</stentry><stentry>3.44</stentry></strow><strow><stentry>NGC869</stentry><stentry>OCl</stentry><stentry>Per</stentry><stentry>3.7</stentry></strow><strow><stentry>NGC884</stentry><stentry>OCl</stentry><stentry>Per</stentry><stentry>3.8</stentry></strow></simpletable><p>These rows came from a real local run with the bundled catalogue.
+They are neither observations nor independent photometric validation.
+Photometry is the measurement of brightness.
+An IERS warning precedes the table when available tables do not cover calculated dates with the desired precision.
+Historical NGC validation recorded <ph outputclass="strong">65 passing tests</ph> on Windows/Python 3.13.6, plus successful Ruff, structure, and distribution checks.
+Five IERS warnings remained visible.
+The package was installed without downloads using <ph outputclass="code">pip install --no-index --no-deps</ph> in the existing verification environment.
+Its 8,098 entries and NGC command were checked outside the source folder.
+At this historical stage, the work was not published on GitHub and remote CI had not run.</p></section><section id="s-pre-merge-fix-a-test-independent-of-execution-order" outputclass="heading-level-2"><title>Pre-merge fix: a test independent of execution order</title><p>The first CI passed under Python 3.13 and for distributions.
+CI means automated checks run during integration.
+However, the Caldwell sorting test failed under Python 3.10 on Windows and Linux with IERSRangeError.
+Seasonal calculations use dates outside the bundled tables' coverage.
+The test now temporarily sets offline IERS settings and warning policy, then restores previous values.
+Selection and sorting assertions are unchanged. No astronomical result is changed.
+The <xref href="../../images/validation-locale.svg" format="svg" scope="local">local validation diagram</xref> also applies to this fix.
+It shows a plan in <ph outputclass="code">2f0c0bd</ph>, an isolated test, the local suite, then CI before merging.
+The user then authorised publication and merging.
+The local restriction below records the preceding work package.</p><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\python -m pytest tests/test_caldwell.py::test_visibility_sorts_unknown_magnitude_after_known_values
+</pre><p><image href="../../images/caldwell-parcours.svg"><alt>Local Caldwell path diagram</alt></image></p><p>This image is an explanatory diagram, not a screenshot or measurement.
+It follows Caldwell data through an optional V filter, field selection, sorting, and the three report formats.
+After <xref href="INSTALL.dita#topic-en-install" format="dita">installation</xref>, this command uses public Laval example coordinates without weather requests or IERS updates:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">gnu-astrolist --date 2026-08-15 --time-range 21:00-02:00 --timezone America/Toronto --lat 45.57 --lon -73.68 --az-min 15 --az-max 180 --min-altitude 20 --objects caldwell --offline --limit 10
+</pre><p>The report identifies Caldwell, offline weather unavailability, lunar conventions, and objects crossing the field.
+To inspect size and magnitude sources, add <ph outputclass="code">--details</ph>.
+Sizes use arcminutes, one sixtieth of a degree. Magnitude uses the V band, a visible-light measurement band.
+Recorded result with <ph outputclass="code">--limit 3</ph>, using the wheel installed in a fresh environment: 35 objects found, three displayed.
+A <ph outputclass="strong">wheel</ph> is an installable Python package archive.</p><simpletable><sthead><stentry>Object</stentry><stentry>Type</stentry><stentry>Constellation</stentry><stentry>OpenNGC size</stentry><stentry>OpenNGC V</stentry></sthead><strow><stentry>C28</stentry><stentry>OCl</stentry><stentry>And</stentry><stentry>39′</stentry><stentry>5.7</stentry></strow><strow><stentry>C13</stentry><stentry>OCl</stentry><stentry>Cas</stentry><stentry>7.8′</stentry><stentry>6.4</stentry></strow><strow><stentry>C16</stentry><stentry>OCl</stentry><stentry>Lac</stentry><stentry>15′</stentry><stentry>6.4</stentry></strow></simpletable><p>The flow is:</p><pre xml:space="preserve" outputclass="codeblock language-text">109 public entries → optional V filter → field and time interval
+                   → V sorting (missing values last) → terminal / TXT / PDF
+</pre><p><ph outputclass="code">--max-magnitude 8</ph> keeps only known V magnitudes ≤ 8.
+Without it, objects lacking V remain selectable and show <ph outputclass="code">non disponible</ph> (“unavailable”).
+This does not predict naked-eye visibility.</p><ol outputclass="start-1"><li><p>Create a <ph outputclass="code">local/</ph> folder for your outputs.</p></li><li><p>Add <ph outputclass="code">--output-txt local/soiree.txt --output-pdf local/soiree.pdf</ph> to the command.</p></li></ol><p>The parent folder must already exist.
+These reports contain observing coordinates. Keep them local; do not attach them to a contribution.
+Commands above are reproducible examples, without fabricated screenshots.
+The check scope is described in <xref href="../../VALIDATION.en.md" format="markdown" scope="local">validation</xref>.
+The real pinned-source check reconstructed the catalogue with the bundled file's SHA-256 hash:
+<ph outputclass="code">67bfe8703796713e47a975454848dc55fcaba3e5a1aa1b2be6a005b131fbac90</ph>.
+This checks reproducibility of the transformation. It does not certify source photometric accuracy.</p></section><section id="s-finish-a-work-package-in-the-local-copy-only" outputclass="heading-level-2"><title>Finish a work package in the local copy only</title><p><image href="../../images/validation-locale.svg"><alt>Local validation cycle diagram</alt></image></p><p>This explanatory diagram connects the saved plan, local checks, recorded results, and local commits.
+Planning commit <ph outputclass="code">f737e4d</ph> recorded roadmap substeps before finalisation.
+Caldwell changes already existed before this plan. The commit does not claim to precede them.
+This work reviewed the feature, added two versioned diagrams, and recorded illustration/local-work rules in AGENTS.md.
+The manifest includes SVG files so illustrations remain in the source archive.
+An <ph outputclass="strong">SVG</ph> is a scalable drawing file. A <ph outputclass="strong">manifest</ph> lists files for packaging.
+Checks used already installed tools, without downloading:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">.venv\Scripts\python -m pytest
+.venv\Scripts\python -m ruff check .
+.venv\Scripts\python scripts/check_repository.py
+.venv\Scripts\python -m build --no-isolation
+.venv\Scripts\python scripts/check_distribution.py
+git diff --check
+git status --short --branch
+</pre><p><ph outputclass="code">--no-isolation</ph> reuses installed tools.
+If a build dependency is missing, building fails instead of preparing a new network environment.
+Results are recorded in <xref href="../../VALIDATION.en.md" format="markdown" scope="local">validation</xref>.
+Commits stayed local. GitHub operations and remote CI were deferred during this work package.</p></section><section id="s-results-of-that-finalisation" outputclass="heading-level-3"><title>Results of that finalisation</title><p>All 61 tests passed, as did Ruff, local-link checks, and distribution checks.
+SVG files were included in the source archive.
+Four IERS warnings remained known limits of the tested astronomical cases.
+The first build without isolation failed because <ph outputclass="code">setuptools</ph> was missing.
+Version 84.2.1 was found in the local cache, copied under <ph outputclass="code">local/build-tools/</ph>, then installed with <ph outputclass="code">pip install --no-index --no-deps</ph>.
+Rebuilding then succeeded without downloading.
+Git ignores <ph outputclass="code">local/</ph>. It is not included in distributed archives.</p></section><section id="s-commits-and-local-review" outputclass="heading-level-3"><title>Commits and local review</title><simpletable><sthead><stentry>Commit</stentry><stentry>Recorded result</stentry></sthead><strow><stentry><ph outputclass="code">f737e4d</ph></stentry><stentry>Plan and substeps before finalisation</stentry></strow><strow><stentry><ph outputclass="code">8015cc8</ph></stentry><stentry>Caldwell catalogue, provenance, and tests</stentry></strow><strow><stentry><ph outputclass="code">f308106</ph></stentry><stentry>Open-source framework and illustrated tutorial</stentry></strow></simpletable><p>After these commits, <ph outputclass="code">git status --short --branch</ph> showed no changes on <ph outputclass="code">feat/caldwell-catalog</ph>.
+That documentary closure recorded the check.
+No push, remote PR, merge, or GitHub setting change occurred during that finalisation.
+Weather archive design remained the next proposed roadmap package, without implementation added in this work.</p></section><section id="s-ecc-e--checks-before-sharing" outputclass="heading-level-2"><title>ECC-E — Checks before sharing</title><p><image href="../../images/qualite-ecc-e.svg"><alt>Explanatory diagram of quality checks</alt></image></p><p>This diagram shows tests and quality checks before sharing a change.</p><ol outputclass="start-1"><li><p>Run tests. A test checks behaviour with an example.</p></li><li><p>Read errors. They help locate what needs repair.</p></li><li><p>Wait for checks to pass before sharing the change.</p></li></ol><p><ph outputclass="strong">Coverage</ph> shows the parts reached by tests. A high number does not prove everything is correct.
+The <xref href="../../QUALITE.en.md" format="markdown" scope="local">quality guide</xref> is for developers.</p></section><section id="s-ecc-g--one-result-record-for-reports" outputclass="heading-level-2"><title>ECC-G — One result record for reports</title><p><image href="../../images/ecc-g-application.svg"><alt>Explanatory diagram of service and output formats</alt></image></p><p>This diagram shows one service result feeding screen, text, and PDF output.</p><ol outputclass="start-1"><li><p>Choose your evening with the usual command.</p></li><li><p>Let the program prepare one result record.</p></li><li><p>Read matching results on screen, in text, or in PDF.</p></li></ol><p>IERS supplies numbers useful for locating Earth.
+Temporary settings are restored at the end. You have no new option to learn.
+Developer details are in the <xref href="../../APPLICATION.en.md" format="markdown" scope="local">application guide</xref>.</p></section><section id="s-ecc-h--compare-calculations" outputclass="heading-level-2"><title>ECC-H — Compare calculations</title><p><image href="../../images/ecc-h-reference.svg"><alt>Explanatory comparison diagram</alt></image></p><p>This diagram shows two calculation paths using the same satellite input, then a comparison of their results.</p><ol outputclass="start-1"><li><p>Take the same starting data for a satellite.</p></li><li><p>Calculate through two different paths.</p></li><li><p>Compare the resulting directions.</p></li></ol><p>A difference that is too large fails the test.
+These numbers are calculations, not photos or observations.
+A satellite calculated inside the field can remain invisible.
+The <xref href="../../SCIENCE_SATELLITE_REFERENCES.en.md" format="markdown" scope="local">reference guide</xref> explains limits.
+<xref href="../../PERFORMANCES.en.md" format="markdown" scope="local">Performance measurements</xref> also record time for synthetic examples, without scanning your Seestar disk.</p></section><section id="s-ecc-i--share-without-sharing-personal-information" outputclass="heading-level-2"><title>ECC-I — Share without sharing personal information</title><p><image href="../../images/pratiques-ecc-i.svg"><alt>Explanatory good-practice diagram</alt></image></p><p>This diagram connects beginner guidance, source attribution, and reports kept in local storage.</p><ol outputclass="start-1"><li><p>Read the getting-started guide. Technical details come later.</p></li><li><p>Check sources. They explain where catalogues come from.</p></li><li><p>Keep reports in <ph outputclass="code">local/</ph>. They can contain your site and times.</p></li></ol><p>A <ph outputclass="strong">licence</ph> explains how authors' work may be used.
+An older published file can remain in history even after removal today.
+Ask for help before sharing personal information.</p></section><section id="s-ecc-f--organise-catalogue-copies" outputclass="heading-level-2"><title>ECC-F — Organise catalogue copies</title><p><image href="../../images/cache-ecc-f.svg"><alt>Explanatory cache and lock diagram</alt></image></p><p>A <ph outputclass="strong">cache</ph> is a folder of copies. Your Seestar photos are elsewhere.
+A <ph outputclass="strong">lock</ph> makes competing updates wait instead of working at the same time.
+The diagram separates the protected source, coordinated cache operations, and explicit removal of old cache copies.</p><ol outputclass="start-1"><li><p>Finish commands using the cache.</p></li><li><p>Request a simulation:</p><pre xml:space="preserve" outputclass="codeblock language-powershell">gnu-astrolist-cache --cache-dir local/catalog-cache --keep 2
+</pre></li><li><p>Read <ph outputclass="code">KEEP</ph>: retain this copy.</p></li><li><p>Read <ph outputclass="code">WOULD REMOVE</ph>: this copy would be removed.</p></li><li><p>Ask an adult for help before adding <ph outputclass="code">--apply</ph>.</p></li></ol><p>That option really removes old local cache copies. It is never for photos.
+The program keeps at least one valid copy. See the <xref href="CACHE.dita#topic-en-cache" format="dita">cache guide</xref>.</p></section><section id="s-choose-a-supported-python-version" outputclass="heading-level-3"><title>Choose a supported Python version</title><ol outputclass="start-1"><li><p>Use Python <ph outputclass="strong">3.11 or newer</ph>.</p></li><li><p>If you have Python 3.10, ask for help updating it.</p></li><li><p>Recreate the local toolbox with the correct version list.</p></li></ol><p>Tests cover 3.11 and 3.13.
+This change allows tool security fixes to be used. Your Seestar photos do not change.</p></section><section id="s-bring-verified-versions-together" outputclass="heading-level-2"><title>Bring verified versions together</title><p><image href="../../images/parcours-ecc.svg"><alt>Explanatory ECC verification path</alt></image></p><p>A <ph outputclass="strong">merge</ph> brings two software versions together. It does not change your photos.
+The diagram shows a step followed by checks and recorded completion.</p><ol outputclass="start-1"><li><p>Check tests. All checks must be green.</p></li><li><p>Bring versions together in order: nº 10, then nº 11, then nº 12.</p></li><li><p>Check <ph outputclass="code">main</ph> tests again. This is the main project version.</p></li></ol><p>These are the historical integration steps, not authorisation for new remote operations.
+Merge details remain in the roadmap's technical history.</p></section><section id="s-understand-a-version-number" outputclass="heading-level-2"><title>Understand a version number</title><p><image href="../../images/versionnage.svg"><alt>Explanatory diagram of version numbers by change type</alt></image></p><p>A <ph outputclass="strong">version</ph> is like an edition of the software. Its number helps explain what it contains.
+The synthetic diagram separates fixes, compatible additions, and incompatible changes.</p><ol outputclass="start-1"><li><p>For a fixed <ph outputclass="strong">bug</ph>, an error, 0.11.0 can become 0.11.1.</p></li><li><p>For a compatible <ph outputclass="strong">improvement</ph> or <ph outputclass="strong">new feature</ph>, it can become 0.12.0.</p></li><li><p>For a <ph outputclass="strong">breaking change</ph> requiring old commands to be adapted, it can become 1.0.0.</p></li><li><p>Read the number proposed from the described changes.</p></li></ol><p>Viewing that proposal publishes nothing. The maintainer checks it, then prepares the release.
+An <ph outputclass="strong">issue</ph> is a report to investigate. It might not be a bug.
+Closing that issue does not change the version number.
+Developer commands are in the <xref href="../../VERSIONNAGE.en.md" format="markdown" scope="local">versioning guide</xref>.</p></section></body></topic>

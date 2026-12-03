@@ -1,8 +1,16 @@
 # Développer les lots approuvés avec ECC
 
-Le 17 novembre 2026, le propriétaire a approuvé les neuf suggestions de l'audit
-de développement du commit `db2f48b`, puis demandé le préfixe ECC pour les
-retrouver lors des prochaines étapes. Le plan détaillé est dans
+[English version](DEVELOPPEMENT_ECC.en.md)
+
+Un lot est un groupe de changements planifiés. Un commit enregistre un ensemble de modifications locales.
+Une PR est une demande d’intégration soumise à revue. Replacer une branche sur main change son commit de base.
+Un cache conserve des copies réutilisables. La rétention détermine quelles anciennes copies restent disponibles.
+IERS fournit les données d’orientation terrestre; ERFA fournit des routines de calcul astronomique.
+Le seeing décrit les effets atmosphériques sur la netteté des images.
+Un test de régression détecte le retour d’un ancien défaut.
+
+Le 17 novembre 2026, le propriétaire a approuvé les neuf suggestions de l’audit de développement du commit `db2f48b`.
+Il a ensuite demandé le préfixe ECC pour les retrouver lors des prochaines étapes. Le plan détaillé est dans
 [ROADMAP.md](../ROADMAP.md); les règles persistantes sont dans
 [AGENTS.md](../AGENTS.md).
 

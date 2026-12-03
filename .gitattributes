@@ -3,6 +3,14 @@
 *.md text eol=lf
 *.toml text eol=lf
 *.yml text eol=lf
+*.json text eol=lf
+*.svg text eol=lf
+*.dita text eol=lf
+*.ditamap text eol=lf
+*.1 text eol=lf
+*.tex text eol=lf
+*.cjs text eol=lf
+*.png binary
 *.gz binary
 *.pdf binary
 *.ttf binary

@@ -8,17 +8,17 @@ Demande du propriétaire : appliquer les règles de GNU Rebuild The Sky à
 toute la documentation. Le tutoriel GNU Astrolist reste accessible dès 10 ans.
 Ce plan est enregistré avant les modifications. Travail local uniquement.
 
-- [ ] DOC-R.1 — Inscrire la portée bilingue dans les consignes persistantes.
+- [x] DOC-R.1 — Inscrire la portée bilingue dans les consignes persistantes.
       Couvrir guides, README, notes, formulaires, aide et messages d'erreur.
-- [ ] DOC-R.2 — Confier la charte française et anglaise à un agent de
+- [x] DOC-R.2 — Confier la charte française et anglaise à un agent de
       documentation. Préciser les références, les règles et les preuves exigées.
-- [ ] DOC-R.3 — Examiner le ZIP sans exécuter son script. Documenter les
+- [x] DOC-R.3 — Examiner le ZIP sans exécuter son script. Documenter les
       ressources, leur provenance et les limites de redistribution.
-- [ ] DOC-R.4 — Relier la charte aux points d'entrée, à la contribution,
+- [x] DOC-R.4 — Relier la charte aux points d'entrée, à la contribution,
       au modèle de PR et au tutoriel illustré. Préparer une liste de contrôle.
-- [ ] DOC-R.5 — Vérifier liens, cohérence et limites des affirmations.
+- [x] DOC-R.5 — Vérifier liens, cohérence et limites des affirmations.
       Conserver les preuves locales sans annoncer de conformité formelle.
-- [ ] DOC-R.6 — Inventorier les contenus existants à réviser et à traduire.
+- [x] DOC-R.6 — Inventorier les contenus existants à réviser et à traduire.
       Suivre séparément la migration, les essais débutants et les revues
       d'accessibilité. Ne pas déclarer ces travaux terminés par la seule charte.
 
@@ -33,12 +33,12 @@ Le propriétaire demande aussi de réviser et traduire les contenus existants.
 La migration utilise la charte DOC-R. Les textes juridiques originaux restent
 intacts; des explications bilingues accompagnent ces textes.
 
-- [ ] DOC-M.1 — Réviser les documents racines et créer leurs versions anglaises.
-- [ ] DOC-M.2 — Réviser les guides d'utilisation et de données dans les deux langues.
-- [ ] DOC-M.3 — Réviser les guides techniques et les décisions dans les deux langues.
-- [ ] DOC-M.4 — Réviser les notices de sources et les formulaires GitHub dans les deux langues.
-- [ ] DOC-M.5 — Fournir quatre parcours Diátaxis et le dépannage par symptôme dans les deux langues.
-- [ ] DOC-M.6 — Vérifier les paires, commandes, exemples, images et liens locaux.
+- [x] DOC-M.1 — Réviser les documents racines et créer leurs versions anglaises.
+- [x] DOC-M.2 — Réviser les guides d'utilisation et de données dans les deux langues.
+- [x] DOC-M.3 — Réviser les guides techniques et les décisions dans les deux langues.
+- [x] DOC-M.4 — Réviser les notices de sources et les formulaires GitHub dans les deux langues.
+- [x] DOC-M.5 — Fournir quatre parcours Diátaxis et le dépannage par symptôme dans les deux langues.
+- [x] DOC-M.6 — Vérifier les paires, commandes, exemples, images et liens locaux.
 
 Les traductions expliquent les libellés français réellement affichés.
 Elles ne présentent pas une interface anglaise comme déjà livrée.
@@ -50,27 +50,27 @@ ne peuvent pas être déclarés réussis par une simple traduction.
 Le propriétaire ajoute explicitement OASIS DITA 1.3 au manuel.
 Diátaxis organise les besoins; DITA structure les rubriques et leur assemblage.
 
-- [ ] DOC-D.1 — Ajouter les règles DITA au mandat et à la charte bilingue.
-- [ ] DOC-D.2 — Produire des rubriques françaises et anglaises et leurs cartes.
+- [x] DOC-D.1 — Ajouter les règles DITA au mandat et à la charte bilingue.
+- [x] DOC-D.2 — Produire des rubriques françaises et anglaises et leurs cartes.
       Relier les rubriques aux sources documentaires, sans divergence silencieuse.
-- [ ] DOC-D.3 — Documenter la reconstruction et les limites de la validation.
+- [x] DOC-D.3 — Documenter la reconstruction et les limites de la validation.
       Distinguer XML bien formé et conformité à la grammaire DITA 1.3.
-- [ ] DOC-D.4 — Tester les cartes, identifiants, liens et rubriques produites.
+- [x] DOC-D.4 — Tester les cartes, identifiants, liens et rubriques produites.
       Vérifier les grammaires officielles si disponibles, sans installer de service.
 
 ### Manuels des commandes — DOC-U
 
 Le propriétaire demande des pages `man` adaptées à l'outil en ligne de commande.
 
-- [ ] DOC-U.1 — Écrire les pages françaises et anglaises au format roff man(1).
+- [x] DOC-U.1 — Écrire les pages françaises et anglaises au format roff man(1).
       Couvrir `gnu-astrolist` et `gnu-astrolist-cache` avec leurs options réelles.
-- [ ] DOC-U.2 — Expliquer usages, exemples, fichiers, limites, diagnostics et
+- [x] DOC-U.2 — Expliquer usages, exemples, fichiers, limites, diagnostics et
       protection Seestar. Conserver les options identiques dans les deux langues.
-- [ ] DOC-U.3 — Documenter la consultation et l'installation locale des pages.
+- [x] DOC-U.3 — Documenter la consultation et l'installation locale des pages.
       Ne pas annoncer `man` disponible par défaut dans PowerShell.
-- [ ] DOC-U.4 — Vérifier la couverture des options, les échappements et les liens.
+- [x] DOC-U.4 — Vérifier la couverture des options, les échappements et les liens.
       Distinguer les contrôles statiques d'un rendu avec un outil man installé.
-- [ ] DOC-U.5 — Utiliser des sources DITA 1.3 bilingues pour les pages man.
+- [x] DOC-U.5 — Utiliser des sources DITA 1.3 bilingues pour les pages man.
       Générer le roff depuis ces sources et contrôler les divergences.
       Ne pas maintenir un deuxième texte indépendant pour le même manuel.
 
@@ -79,25 +79,54 @@ Le propriétaire demande des pages `man` adaptées à l'outil en ligne de comman
 Le propriétaire demande aussi des PDF issus de TeX/LaTeX si les outils existent.
 TeX Live 2026 et XeLaTeX sont disponibles sur ce poste; aucune installation n'est nécessaire.
 
-- [ ] DOC-P.1 — Générer le LaTeX français et anglais depuis les cartes DITA.
+- [x] DOC-P.1 — Générer le LaTeX français et anglais depuis les cartes DITA.
       Inclure les guides utilisateur et les deux références de commandes.
-- [ ] DOC-P.2 — Réutiliser les schémas versionnés sans recopier le texte du manuel.
+- [x] DOC-P.2 — Réutiliser les schémas versionnés sans recopier le texte du manuel.
       Documenter les conversions d'images et la reconstruction hors réseau.
-- [ ] DOC-P.3 — Compiler les deux PDF sans shell escape dans le projet local.
+- [x] DOC-P.3 — Compiler les deux PDF sans shell escape dans le projet local.
       Vérifier les pages, les commandes et les caractères scientifiques.
-- [ ] DOC-P.4 — Documenter les limites du format PDF et ses contrôles réels.
+- [x] DOC-P.4 — Documenter les limites du format PDF et ses contrôles réels.
       Une compilation réussie ne vaut pas un audit d'accessibilité.
 
 ### README à présentation graduée — DOC-V
 
 Le propriétaire demande une porte d'entrée compréhensible en moins de 30 secondes.
 
-- [ ] DOC-V.1 — Présenter mission, périmètre et licence dès l'ouverture.
-- [ ] DOC-V.2 — Montrer une sortie réelle, les fonctions livrées, les prérequis
+- [x] DOC-V.1 — Présenter mission, périmètre et licence dès l'ouverture.
+- [x] DOC-V.2 — Montrer une sortie réelle, les fonctions livrées, les prérequis
       et un démarrage rapide reproductible. Identifier les fonctions seulement prévues.
-- [ ] DOC-V.3 — Indiquer maturité, limites, cadence et canaux existants sans les inventer.
-- [ ] DOC-V.4 — Déplacer la référence détaillée vers le manuel sans perdre de contenu.
+- [x] DOC-V.3 — Indiquer maturité, limites, cadence et canaux existants sans les inventer.
+- [x] DOC-V.4 — Déplacer la référence détaillée vers le manuel sans perdre de contenu.
       Maintenir les liens français/anglais, les sources DITA et les exports PDF.
+
+## DOC-R à DOC-V — Bilan local du 3 décembre 2026
+
+Plans enregistrés avant réalisation : `03dee68`, `9229cdd`, `23dfec3`,
+`17bf431`, `52e91dd`, `0d24203` et `61c32ac`.
+Les 59 documents initiaux sont suivis dans l'inventaire de migration.
+Le README progressif conserve son ancienne référence dans le guide utilisateur.
+La règle de présentation graduée fait partie du mandat de documentation.
+
+### Tests du logiciel et des générateurs
+
+Python 3.11.9 et 3.13.6 : 886 tests réussis, 11 ignorés et 15 avertissements chacun.
+La couverture est de 90,51 %; les planchers globaux et critiques passent.
+Après la correction du sommaire, les 23 tests LaTeX ciblés passent dans les deux environnements.
+Ruff, le typage progressif des deux modules configurés et la recherche ciblée de secrets passent.
+
+### Contrôles documentaires
+
+Paires bilingues, liens locaux, ancres et reconstructions vérifiés.
+Les 38 XML passent la grammaire RELAX NG officielle DITA 1.3 Base.
+Les quatre pages man reconstruites se rendent sans avertissement avec groff UTF-8.
+Les PDF issus de XeLaTeX comptent 113 pages FR et 109 pages EN.
+Toutes les pages ont un rendu contrôlé; aucun texte ne sort des pages.
+Le dernier journal ne signale ni débordement ni caractère manquant.
+Les preuves sont dans `docs/dita/validation.json` et `docs/latex/validation.json`.
+
+Les essais avec des débutants, les audits complets d'accessibilité et la revue ISO formelle restent ouverts.
+Les contrôles locaux ne prouvent ni publication GitHub ni validation scientifique externe.
+Aucun accès au disque Seestar réel; aucun changement au calcul astronomique.
 
 ## Coordonnées au maximum satellitaire retenu — SATPOS
 

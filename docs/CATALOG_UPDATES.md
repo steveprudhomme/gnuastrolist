@@ -1,8 +1,11 @@
 # Mises à jour configurables des catalogues
 
-Le programme contrôle les copies **au démarrage d'une commande**, lorsqu'on
-active l'option. Ce n'est pas une tâche de fond : si on ne lance pas le logiciel,
-aucune vérification n'a lieu. Les ressources livrées dans le paquet restent intactes.
+[English version](CATALOG_UPDATES.en.md)
+
+Lorsque l'option est active, le programme contrôle les copies **au démarrage d'une commande**.
+Ce n'est pas une tâche de fond.
+Si on ne lance pas le logiciel, aucune vérification n'a lieu.
+Les ressources livrées dans le paquet restent intactes.
 
 ```text
 --update-catalogs never|if-stale|force
@@ -12,10 +15,12 @@ aucune vérification n'a lieu. Les ressources livrées dans le paquet restent in
 --catalog-config FICHIER_JSON
 ```
 
+Un cache est une copie enregistrée localement.
 Le mode par défaut est `never`. Il peut utiliser un cache valide déjà présent,
 mais ne télécharge rien. `if-stale` actualise une copie absente ou trop ancienne.
 `force` demande une nouvelle copie. **`--offline` interdit toute connexion** dans
-les trois modes; la météo et les mises à jour IERS sont aussi désactivées.
+les trois modes. La météo et les mises à jour IERS sont aussi désactivées.
+Les tables IERS décrivent l'orientation de la Terre.
 Il peut utiliser les copies locales vérifiées. Les orbites gardent leurs propres
 limites scientifiques, indépendamment de la fraîcheur du téléchargement.
 
@@ -79,8 +84,10 @@ Pour travailler sans Internet, ajouter `--offline`. Un fichier JSON facultatif
 }
 ```
 
-Enregistrer ce JSON dans `local/catalogues.json`, puis ajouter
-`--catalog-config local/catalogues.json`. Il n'est pas recherché implicitement.
+1. Enregistrer ce JSON dans `local/catalogues.json`.
+2. Ajouter `--catalog-config local/catalogues.json` à la commande.
+
+Le programme ne recherche pas ce fichier implicitement.
 Les chemins relatifs se rapportent au dossier courant de la commande.
 Les options explicites de mode/cache ont priorité sur le fichier. Le délai
 global en ligne de commande remplace les délais des catalogues; les réglages
@@ -94,15 +101,15 @@ par Git. Ne pas l'installer sur le disque Seestar. Avec `--seestar-path`, les
 destinations sont protégées avant toute création; liens et jonctions sont refusés.
 
 Les téléchargements sont séquentiels, limités en taille et en durée. Une réponse
-est conservée avec URL, date et SHA-256. Les générateurs installés reconstruisent
+est conservée avec URL, date et SHA-256, une empreinte permettant de contrôler son intégrité. Les générateurs installés reconstruisent
 les catalogues et contrôlent coordonnées, bandes, valeurs finies, identifiants,
-effectifs et schémas. Une variation d'effectif supérieure à 20 % de la copie
-embarquée est refusée automatiquement, afin de ne pas activer une réponse tronquée;
-une grande évolution légitime nécessite alors une révision de la copie de référence.
+effectifs et schémas. Le schéma définit la structure attendue des données.
+Une variation d'effectif supérieure à 20 % de la copie embarquée est refusée automatiquement, pour éviter d'activer une réponse tronquée.
+Une grande évolution légitime nécessite alors une révision de la copie de référence.
 Messier et Caldwell doivent rester complets (110 et 109).
 
-Chaque génération validée reçoit ses métadonnées et est publiée atomiquement
-dans le cache. Les anciennes générations sont conservées; il n'y a pas de purge
+Chaque génération validée reçoit ses métadonnées.
+Elle est publiée atomiquement dans le cache : son activation n'expose pas de copie partielle. Les anciennes générations sont conservées; il n'y a pas de purge
 automatique de cet historique. Les appels réutilisent les réponses partagées
 OpenNGC/HYG lorsqu'elles sont nécessaires à plusieurs catalogues dans la même
 commande. Un échec de source n'est pas relancé en boucle.

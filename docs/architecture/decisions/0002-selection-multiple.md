@@ -1,5 +1,9 @@
 # ADR 0002 — Sélection de plusieurs catalogues
 
+[English version](0002-selection-multiple.en.md)
+
+Une ADR consigne une décision d’architecture. La magnitude mesure la luminosité; V désigne la bande photométrique visuelle.
+
 Statut : implémenté localement, soumis à revue.
 
 ## Interface et compatibilité
@@ -10,10 +14,10 @@ garde ses règles, ses valeurs et ses libellés précédents.
 
 ## Identité et choix des valeurs
 
-Les fiches du ciel profond sont réunies seulement si elles possèdent la même
-désignation explicite, après normalisation des zéros initiaux NGC/IC/C et de
-la casse. Les suffixes restent distincts. Une désignation absente ne prouve
-jamais l'identité; aucune fusion n'est fondée sur la position ou le nom courant.
+Les fiches du ciel profond sont réunies seulement si elles possèdent la même désignation explicite.
+Cette comparaison normalise les zéros initiaux NGC/IC/C et la casse des lettres. Les suffixes restent distincts.
+Une désignation absente ne prouve jamais l’identité.
+Aucune fusion n’est fondée sur la position ou le nom courant.
 
 L'ordre de priorité est fixe : Messier, Caldwell, NGC. La fiche prioritaire est
 conservée intégralement, avec coordonnées, dimensions, magnitude et provenance.

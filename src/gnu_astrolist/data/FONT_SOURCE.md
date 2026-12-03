@@ -1,5 +1,10 @@
 # Polices PDF
 
+[English version](FONT_SOURCE.en.md)
+
+Une police définit l'apparence des caractères. Un glyphe est le dessin d'un caractère.
+Une empreinte SHA-256 permet de vérifier le contenu d'un fichier.
+
 Les fichiers `fonts/DejaVuSans.ttf` et `fonts/DejaVuSans-Bold.ttf` sont copiés
 sans modification depuis `matplotlib/mpl-data/fonts/ttf/` de l'installation
 locale Matplotlib 3.10.8. Matplotlib n'est pas une dépendance d'exécution ajoutée.
