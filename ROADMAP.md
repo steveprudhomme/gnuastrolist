@@ -25,6 +25,24 @@ les repères scolaires du Québec, Simple French et ASD-STE100 édition 9.
 Diátaxis organise les parcours; le dépannage reste accessible par symptôme.
 La revue formelle ISO/IEC/IEEE 26514:2022 reste ouverte sans texte intégral.
 
+### Migration existante autorisée — DOC-M
+
+Le propriétaire demande aussi de réviser et traduire les contenus existants.
+La migration utilise la charte DOC-R. Les textes juridiques originaux restent
+intacts; des explications bilingues accompagnent ces textes.
+
+- [ ] DOC-M.1 — Réviser les documents racines et créer leurs versions anglaises.
+- [ ] DOC-M.2 — Réviser les guides d'utilisation et de données dans les deux langues.
+- [ ] DOC-M.3 — Réviser les guides techniques et les décisions dans les deux langues.
+- [ ] DOC-M.4 — Réviser les notices de sources et les formulaires GitHub dans les deux langues.
+- [ ] DOC-M.5 — Fournir quatre parcours Diátaxis et le dépannage par symptôme dans les deux langues.
+- [ ] DOC-M.6 — Vérifier les paires, commandes, exemples, images et liens locaux.
+
+Les traductions expliquent les libellés français réellement affichés.
+Elles ne présentent pas une interface anglaise comme déjà livrée.
+La revue ISO formelle, les essais débutants et les audits de chaque format
+ne peuvent pas être déclarés réussis par une simple traduction.
+
 ## Coordonnées au maximum satellitaire retenu — SATPOS
 
 Demande du propriétaire : faciliter le repérage photographique en affichant
