@@ -2,6 +2,30 @@
 
 [English](ROADMAP.en.md)
 
+## Publication DITA sans LaTeX — DOC-PUB
+
+Demande du propriétaire : publier les deux langues depuis les mêmes rubriques DITA
+en PDF, HTML5, pages man et GNU Info. Les outils portables locaux sont autorisés.
+Ce plan doit être enregistré dans un commit avant l'implémentation.
+
+- [ ] DOC-PUB.1 — Comparer l'ancien manuel LaTeX aux rubriques DITA et préserver
+      procédures, exemples, tableaux, illustrations, descriptions et références utiles.
+- [ ] DOC-PUB.2 — Créer une carte de publication par langue et une commande unique.
+      Employer PDF2 avec Apache FOP et HTML5 de DITA Open Toolkit, sans LaTeX.
+- [ ] DOC-PUB.3 — Réutiliser les rubriques de commandes pour le roff et générer
+      Texinfo puis GNU Info avec Top, menus, hiérarchie, renvois et descriptions d'images.
+- [ ] DOC-PUB.4 — Tester les refus de sortie, les erreurs de générateur et les
+      modifications de rubrique. Une publication incomplète doit échouer explicitement.
+- [ ] DOC-PUB.5 — Générer dans un dossier neuf; vérifier XML et grammaire DITA
+      séparément, ouvrir PDF/HTML/man/Info et consigner les contrôles par langue.
+- [ ] DOC-PUB.6 — Après vérification du nouveau PDF, retirer uniquement la chaîne
+      LaTeX du manuel. Préserver les autres usages éventuels et les anciens résultats historiques.
+- [ ] DOC-PUB.7 — Actualiser contribution, publication, consignes, MD, CI et tutoriel
+      illustré dès 10 ans. Exécuter pytest, Ruff et les contrôles applicables; commit local.
+
+Les outils restent dans `local/`, sans modification système ni publication distante.
+Les archives Seestar restent sources en lecture seule et ne sont pas utilisées ici.
+
 ## Règles de rédaction bilingue et accessible — DOC-R
 
 Demande du propriétaire : appliquer les règles de GNU Rebuild The Sky à

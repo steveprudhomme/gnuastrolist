@@ -2,6 +2,30 @@
 
 [Version française](ROADMAP.md)
 
+## DITA publication without LaTeX — DOC-PUB
+
+Owner's request: publish both languages from the same DITA topics as PDF, HTML5,
+man pages, and GNU Info. Local portable tools are authorised.
+Record this plan in a commit before implementation.
+
+- [ ] DOC-PUB.1 — Compare the previous LaTeX manual with DITA topics and preserve
+      useful procedures, examples, tables, illustrations, descriptions, and references.
+- [ ] DOC-PUB.2 — Create one publication map per language and one build command.
+      Use DITA Open Toolkit PDF2 with Apache FOP and HTML5, without LaTeX.
+- [ ] DOC-PUB.3 — Reuse command topics for roff and generate Texinfo, then GNU Info,
+      preserving Top, menus, hierarchy, cross-references, and image descriptions.
+- [ ] DOC-PUB.4 — Test output refusals, generator failures, and topic changes.
+      Incomplete publication must fail explicitly.
+- [ ] DOC-PUB.5 — Generate in a fresh directory; check XML and the DITA grammar
+      separately, open PDF/HTML/man/Info, and record checks for each language.
+- [ ] DOC-PUB.6 — After checking the new PDF, remove only the manual's LaTeX
+      pipeline. Preserve other uses, if any, and historical validation records.
+- [ ] DOC-PUB.7 — Update contribution, publication, instructions, Markdown, CI,
+      and the illustrated age-10 tutorial. Run pytest, Ruff, and applicable checks; commit locally.
+
+Keep tools in `local/`, without system changes or remote publication.
+Seestar archives remain read-only sources and are not used here.
+
 ## Bilingual and accessible writing rules — DOC-R
 
 Owner's request: apply the GNU Rebuild The Sky rules to all documentation.
