@@ -56,6 +56,19 @@ Diátaxis organise les besoins; DITA structure les rubriques et leur assemblage.
 - [ ] DOC-D.4 — Tester les cartes, identifiants, liens et rubriques produites.
       Vérifier les grammaires officielles si disponibles, sans installer de service.
 
+### Manuels des commandes — DOC-U
+
+Le propriétaire demande des pages `man` adaptées à l'outil en ligne de commande.
+
+- [ ] DOC-U.1 — Écrire les pages françaises et anglaises au format roff man(1).
+      Couvrir `gnu-astrolist` et `gnu-astrolist-cache` avec leurs options réelles.
+- [ ] DOC-U.2 — Expliquer usages, exemples, fichiers, limites, diagnostics et
+      protection Seestar. Conserver les options identiques dans les deux langues.
+- [ ] DOC-U.3 — Documenter la consultation et l'installation locale des pages.
+      Ne pas annoncer `man` disponible par défaut dans PowerShell.
+- [ ] DOC-U.4 — Vérifier la couverture des options, les échappements et les liens.
+      Distinguer les contrôles statiques d'un rendu avec un outil man installé.
+
 ## Coordonnées au maximum satellitaire retenu — SATPOS
 
 Demande du propriétaire : faciliter le repérage photographique en affichant
